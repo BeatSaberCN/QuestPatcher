@@ -923,6 +923,9 @@
     <data name="Tools_Option_ModSource" xml:space="preserve">
         <value>更多Mod数据源:</value>
     </data>
+    <data name="Tools_Option_ModSource_Default" xml:space="preserve">
+        <value>默认 (跟随语言)</value>
+    </data>
     <data name="Tools_Option_ModSource_BSQMods" xml:space="preserve">
         <value>mods.bsquest.xyz (国际)</value>
     </data>

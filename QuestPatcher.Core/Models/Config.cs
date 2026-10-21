@@ -57,7 +57,7 @@ namespace QuestPatcher.Core.Models
                     NotifyPropertyChanged();
                 }
             }
-        } = ExternalModSource.BSQModsCN;
+        } = ExternalModSource.Default;
 
         public bool ExpertMode
         {

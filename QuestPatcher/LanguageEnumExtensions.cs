@@ -28,5 +28,11 @@ namespace QuestPatcher
 
             return false;
         }
+
+        /// <inheritdoc cref="IsSimplifiedChinese(CultureInfo)"/>
+        public static bool IsSimplifiedChinese(this Language language)
+        {
+            return language.ToCultureInfo().IsSimplifiedChinese();
+        }
     }
 }

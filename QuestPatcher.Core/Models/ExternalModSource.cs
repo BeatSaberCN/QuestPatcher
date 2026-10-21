@@ -3,6 +3,11 @@
     public enum ExternalModSource
     {
         /// <summary>
+        ///     given by the UI language: BSQModsCN if the language is Simplified Chinese, BSQMods otherwise
+        /// </summary>
+        Default,
+
+        /// <summary>
         ///     https://github.com/QuestPackageManager/bsqmods
         /// </summary>
         BSQMods,

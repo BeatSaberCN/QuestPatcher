@@ -2561,6 +2561,15 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Default (based on language).
+        /// </summary>
+        public static string Tools_Option_ModSource_Default {
+            get {
+                return ResourceManager.GetString("Tools_Option_ModSource_Default", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Theming.
         /// </summary>
         public static string Tools_Option_Theme {

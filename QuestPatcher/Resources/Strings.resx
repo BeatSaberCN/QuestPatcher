@@ -1036,6 +1036,9 @@ Changing them may cause the game to crash or mods to not load properly</value>
   <data name="Tools_Option_ModSource" xml:space="preserve">
     <value>Mod Browser source:</value>
   </data>
+  <data name="Tools_Option_ModSource_Default" xml:space="preserve">
+    <value>Default (based on language)</value>
+  </data>
   <data name="Tools_Option_ModSource_BSQMods" xml:space="preserve">
     <value>mods.bsquest.xyz (International)</value>
   </data>

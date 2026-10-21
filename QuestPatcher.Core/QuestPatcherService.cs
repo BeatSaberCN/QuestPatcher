@@ -71,7 +71,7 @@ namespace QuestPatcher.Core
             PatchingManager = new PatchingManager(Config, DebugBridge, SpecialFolders, FilesDownloader, Prompter,
                 ModManager, InstallManager, DowngradeManger, CoreModManager);
             InfoDumper = new InfoDumper(SpecialFolders, DebugBridge, ModManager, _configManager, InstallManager);
-            ExternalModManager = new ExternalModManager(Config, FilesDownloader, InstallManager, ModManager);
+            ExternalModManager = new ExternalModManager(Config, FilesDownloader, InstallManager, ModManager, GetDefaultModSource);
 
             Log.Debug("QuestPatcherService constructed (QuestPatcher version {QuestPatcherVersion})", VersionUtil.QuestPatcherVersion);
         }
@@ -109,6 +109,12 @@ namespace QuestPatcher.Core
         /// Only called when a name is read.
         /// </summary>
         protected abstract (string Singular, string Plural) GetFileCopyTypeName(BuiltInFileCopyType type);
+
+        /// <summary>
+        /// Gets the mod source to use when <see cref="Config.ExternalModSource"/> is <see cref="ExternalModSource.Default"/>.
+        /// Only called when mods are fetched.
+        /// </summary>
+        protected abstract ExternalModSource GetDefaultModSource();
 
         /// <summary>
         /// Should be called upon application exit, cleans up temporary files.

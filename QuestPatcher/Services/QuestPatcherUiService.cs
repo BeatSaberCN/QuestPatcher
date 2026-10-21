@@ -351,6 +351,11 @@ namespace QuestPatcher.Services
             _appLifetime.Shutdown();
         }
 
+        protected override ExternalModSource GetDefaultModSource()
+        {
+            return Config.Language.IsSimplifiedChinese() ? ExternalModSource.BSQModsCN : ExternalModSource.BSQMods;
+        }
+
         protected override (string Singular, string Plural) GetFileCopyTypeName(BuiltInFileCopyType type)
         {
             return type switch

@@ -79,6 +79,7 @@
         <StackPanel Orientation="Horizontal" Spacing="10">
           <TextBlock VerticalAlignment="Center" FontSize="14" Text="{x:Static res:Strings.Tools_Option_ModSource}" />
           <ComboBox SelectedIndex="{Binding Config.ExternalModSource}">
+            <ComboBoxItem Content="{x:Static res:Strings.Tools_Option_ModSource_Default}" />
             <ComboBoxItem Content="{x:Static res:Strings.Tools_Option_ModSource_BSQMods}" />
             <ComboBoxItem Content="{x:Static res:Strings.Tools_Option_ModSource_BSQModsCN}" />
           </ComboBox>

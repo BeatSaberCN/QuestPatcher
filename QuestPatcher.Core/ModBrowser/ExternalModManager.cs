@@ -20,6 +20,7 @@ namespace QuestPatcher.Core.ModBrowser
 
         private string VersionModUrlBase => _config.ExternalModSource switch
         {
+            ExternalModSource.Default => _getDefaultModSource() == ExternalModSource.BSQModsCN ? BsqModsCnUrl : BsqModsUrl,
             ExternalModSource.BSQMods => BsqModsUrl,
             ExternalModSource.BSQModsCN => BsqModsCnUrl,
             _ => BsqModsUrl
@@ -35,13 +36,18 @@ namespace QuestPatcher.Core.ModBrowser
         private readonly HttpClient _httpClient = WebUtils.HttpClient;
         private readonly Dictionary<string, List<ExternalMod>> _modCache = new Dictionary<string, List<ExternalMod>>();
 
+        private readonly Func<ExternalModSource> _getDefaultModSource;
+
+        /// <param name="getDefaultModSource">Gets the source used when <see cref="Config.ExternalModSource"/> is <see cref="ExternalModSource.Default"/>.
+        /// Only called when mods are fetched, not during construction.</param>
         public ExternalModManager(Config config, ExternalFilesDownloader filesDownloader, InstallManager installManager,
-            ModManager modManager)
+            ModManager modManager, Func<ExternalModSource> getDefaultModSource)
         {
             _config = config;
             _filesDownloader = filesDownloader;
             _installManager = installManager;
             _modManager = modManager;
+            _getDefaultModSource = getDefaultModSource;
 
             _config.PropertyChanged += (_, args) =>
             {
