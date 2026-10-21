@@ -145,10 +145,10 @@ namespace QuestPatcher.ViewModels
         {
             DialogBuilder builder1 = new()
             {
-                Title = "更换游戏版本",
-                Text = "换版本会删除所有的Mod，但不会影响您的歌曲、模型资源。降级完成后您可以把对应版本的Mod重新装回去，即可继续使用这些资源。\n\n点击继续并选择目标版本的游戏APK和可选OBB即可完成更换版本",
+                Title = Strings.Tools_SwitchVersion_Title,
+                Text = Strings.Tools_SwitchVersion_Text,
             };
-            builder1.OkButton.Text = "继续";
+            builder1.OkButton.Text = Strings.Generic_Continue;
 
             if (!await builder1.OpenDialogue(_mainWindow)) return;
 
@@ -165,13 +165,13 @@ namespace QuestPatcher.ViewModels
                     Text = Strings.Tools_Tool_UninstallApp_Text,
                 };
                 builder.OkButton.Text = Strings.Tools_Tool_UninstallApp_Confirm;
-                builder.CancelButton.Text = "算了，我再想想";
+                builder.CancelButton.Text = Strings.Tools_NeverMind;
                 if (await builder.OpenDialogue(_mainWindow))
                 {
                     Locker.StartOperation();
                     try
                     {
-                        Log.Information("正在卸载 . . .");
+                        Log.Information("Uninstalling . . .");
                         await _installManager.UninstallApp();
                     }
                     finally
@@ -182,7 +182,7 @@ namespace QuestPatcher.ViewModels
             }
             catch (Exception ex)
             {
-                Log.Error(ex, "卸载失败！");
+                Log.Error(ex, "Failed to uninstall app");
             }
         }
 
@@ -190,23 +190,23 @@ namespace QuestPatcher.ViewModels
         {
             DialogBuilder builder = new()
             {
-                Title = "你确定要删除所有Mod吗？此操作不可恢复!",
-                Text = "删除后，你可以通过Mod管理页面的“检查核心Mod”按钮来重新安装核心Mod，\n 歌曲、模型等资源不会受到任何影响，在装好版本匹配的Mod之后即可继续使用。"
+                Title = Strings.Tools_DeleteAllMods_Title,
+                Text = Strings.Tools_DeleteAllMods_Text
             };
-            builder.OkButton.Text = "好的，删掉";
-            builder.CancelButton.Text = "算了，我再想想";
+            builder.OkButton.Text = Strings.Tools_DeleteAllMods_Confirm;
+            builder.CancelButton.Text = Strings.Tools_NeverMind;
             if (!await builder.OpenDialogue(_mainWindow)) return;
 
             Locker.StartOperation();
             try
             {
-                Log.Information("开始删除所有MOD！");
+                Log.Information("Deleting all mods");
                 //TODO Sky: Check result and prompt retry if failed
                 await _modManager.DeleteAllMods();
             }
             catch (Exception ex)
             {
-                Log.Error(ex, "删除所有Mod竟然失败了！");
+                Log.Error(ex, "Failed to delete all mods");
                 await _modManager.SaveMods();
             }
             finally
@@ -386,8 +386,8 @@ namespace QuestPatcher.ViewModels
 
         public async Task<bool> ConfirmEnableExpertMode()
         {
-            var builder = new DialogBuilder { Title = "启用专家模式", Text = "专家模式允许更改一些高级设置\n更改这些设置可能会导致游戏黑屏崩溃或Mod无法正常加载" };
-            builder.OkButton.Text = "启用(不推荐)";
+            var builder = new DialogBuilder { Title = Strings.Tools_ExpertMode_Title, Text = Strings.Tools_ExpertMode_Text };
+            builder.OkButton.Text = Strings.Tools_ExpertMode_Confirm;
             return await builder.OpenDialogue(_mainWindow);
         }
     }

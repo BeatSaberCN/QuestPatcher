@@ -6,6 +6,7 @@ using QuestPatcher.Core;
 using QuestPatcher.Core.Modding;
 using QuestPatcher.Core.Utils;
 using QuestPatcher.Models;
+using QuestPatcher.Resources;
 using QuestPatcher.Utils;
 using ReactiveUI;
 
@@ -19,7 +20,7 @@ namespace QuestPatcher.ViewModels.Modding
 
         public bool ShowDownloadLocalization
         {
-            get;
+            get => field && Util.IsUiSimplifiedChinese;
             private set
             {
                 field = value;

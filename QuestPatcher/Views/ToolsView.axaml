@@ -18,20 +18,20 @@
           <TextBlock FontSize="10" VerticalAlignment="Bottom" FontWeight="Light" Text="{x:Static res:Strings.Tools_Section_Tools_Description}"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="10" IsEnabled="{Binding Locker.IsFree}">
-          <Button Command="{Binding DowngradeApp}" IsEnabled="{Binding PatchDowngradeAvailable }">一键降级</Button>
-          <TextBlock VerticalAlignment="Center" FontSize="12">通过差异文件来降级游戏，游戏必须为1.34.2以上版本并且未打补丁</TextBlock>
+          <Button Command="{Binding DowngradeApp}" IsEnabled="{Binding PatchDowngradeAvailable }" Content="{x:Static res:Strings.Tools_Tool_Downgrade}" />
+          <TextBlock VerticalAlignment="Center" FontSize="12" Text="{x:Static res:Strings.Tools_Tool_Downgrade_Description}" />
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="10">
-          <Button Command="{Binding UninstallAndInstall}" IsEnabled="{Binding Locker.IsFree}">更换游戏版本</Button>
-          <TextBlock VerticalAlignment="Center" FontSize="12">卸载游戏，然后安装指定的游戏APK</TextBlock>
+          <Button Command="{Binding UninstallAndInstall}" IsEnabled="{Binding Locker.IsFree}" Content="{x:Static res:Strings.Tools_SwitchVersion_Title}" />
+          <TextBlock VerticalAlignment="Center" FontSize="12" Text="{x:Static res:Strings.Tools_Tool_SwitchVersion_Description}" />
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="10">
           <Button Command="{Binding UninstallApp}" IsEnabled="{Binding Locker.IsFree}" Content="{x:Static res:Strings.Tools_Tool_UninstallApp}"/>
           <TextBlock VerticalAlignment="Center" FontSize="12" Text="{x:Static res:Strings.Tools_Tool_UninstallApp_Description}"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="10">
-          <Button Command="{Binding DeleteAllMods}" IsEnabled="{Binding Locker.IsFree}">删除所有Mod</Button>
-          <TextBlock VerticalAlignment="Center" FontSize="12">可用于解决Mod出现兼容问题等原因导致的游戏闪退无法打开。把Mod删干净，重新装Mod。</TextBlock>
+          <Button Command="{Binding DeleteAllMods}" IsEnabled="{Binding Locker.IsFree}" Content="{x:Static res:Strings.Tools_Tool_DeleteAllMods}" />
+          <TextBlock VerticalAlignment="Center" FontSize="12" Text="{x:Static res:Strings.Tools_Tool_DeleteAllMods_Description}" />
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="10">
           <Button Command="{Binding RestartApp}" IsEnabled="{Binding Locker.IsFree}" Content="{x:Static res:Strings.Tools_Tool_RestartApp}"/>
@@ -73,23 +73,21 @@
           </ComboBox>
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="10">
-          <ToggleButton IsChecked="{Binding Config.UseMirrorDownload}" IsEnabled="False">使用下载镜像</ToggleButton>
-          <TextBlock VerticalAlignment="Center" FontSize="12">
-            通过镜像来加速内容下载 (暂不可用)
-          </TextBlock>
+          <ToggleButton IsChecked="{Binding Config.UseMirrorDownload}" IsEnabled="False" Content="{x:Static res:Strings.Tools_Option_MirrorDownload}" />
+          <TextBlock VerticalAlignment="Center" FontSize="12" Text="{x:Static res:Strings.Tools_Option_MirrorDownload_Description}" />
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="10">
-          <TextBlock VerticalAlignment="Center" FontSize="14" Text="更多Mod数据源:" />
+          <TextBlock VerticalAlignment="Center" FontSize="14" Text="{x:Static res:Strings.Tools_Option_ModSource}" />
           <ComboBox SelectedIndex="{Binding Config.ExternalModSource}">
-            <ComboBoxItem Content="mods.bsquest.xyz (国际)" />
-            <ComboBoxItem Content="qmods.bsaber.cn (中文)" />
+            <ComboBoxItem Content="{x:Static res:Strings.Tools_Option_ModSource_BSQMods}" />
+            <ComboBoxItem Content="{x:Static res:Strings.Tools_Option_ModSource_BSQModsCN}" />
           </ComboBox>
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="10">
-          <ToggleButton Name="ExpertModeToggle" IsThreeState="False" Content="专家模式"
+          <ToggleButton Name="ExpertModeToggle" IsThreeState="False" Content="{x:Static res:Strings.Tools_Option_ExpertMode}"
                         IsChecked="{Binding Config.ExpertMode, Mode=OneWay}"
                         IsCheckedChanged="ExpertModeToggle_OnIsCheckedChanged" />
-          <TextBlock VerticalAlignment="Center" FontSize="12" Text="允许更改一些高级设置" />
+          <TextBlock VerticalAlignment="Center" FontSize="12" Text="{x:Static res:Strings.Tools_Option_ExpertMode_Description}" />
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="10" IsEnabled="{Binding Config.ExpertMode}">
           <ToggleButton IsChecked="{Binding Config.AllowModDowngrade}" Content="{x:Static res:Strings.Tools_Option_AllowModDowngrade}" />

@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:res="clr-namespace:QuestPatcher.Resources"
              xmlns:modBrowserVMs="clr-namespace:QuestPatcher.ViewModels.ModBrowser"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="QuestPatcher.Views.ModBrowser.BrowseModView">
@@ -17,12 +18,12 @@
     <UserControl DockPanel.Dock="Top" Margin="0 0 0 20" Content="{Binding ProgressView}" />
     <DockPanel>
       <Panel DockPanel.Dock="Top">
-        <TextBlock FontSize="18" Text="更多Mod" VerticalAlignment="Center" />
+        <TextBlock FontSize="18" Text="{x:Static res:Strings.BrowseMod_Title}" VerticalAlignment="Center" />
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8"
                     IsVisible="{Binding IsModListLoaded}"
                     IsEnabled="{Binding Locker.IsFree}">
           <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
-            <TextBlock VerticalAlignment="Center" Text="批量操作"/>
+            <TextBlock VerticalAlignment="Center" Text="{x:Static res:Strings.BrowseMod_BatchMode}"/>
             <ToggleSwitch VerticalAlignment="Center" IsChecked="{Binding ShowBatchInstall}" OnContent="" OffContent="" />
           </StackPanel>
         </StackPanel>
@@ -30,7 +31,7 @@
       <Panel>
         <StackPanel IsVisible="{Binding IsModLoading}" Spacing="8"
                     VerticalAlignment="Center" HorizontalAlignment="Center">
-          <TextBlock HorizontalAlignment="Center" TextAlignment="Center" Text="Mod加载中..." />
+          <TextBlock HorizontalAlignment="Center" TextAlignment="Center" Text="{x:Static res:Strings.BrowseMod_Loading}" />
           <ProgressBar Width="240" IsIndeterminate="True" />
         </StackPanel>
         <Panel IsVisible="{Binding !IsModLoading}">
@@ -43,16 +44,16 @@
                      ScrollViewer.HorizontalScrollBarVisibility="Auto" />
             <Button IsVisible="{Binding IsModLoadError}" IsEnabled="{Binding !IsModLoading}"
                     HorizontalAlignment="Center"
-                    Command="{Binding LoadMods}" Content="重试" />
+                    Command="{Binding LoadMods}" Content="{x:Static res:Strings.Generic_Retry}" />
           </StackPanel>
           <DockPanel Margin="0 8 0 0" IsVisible="{Binding IsModListLoaded}" Background="{DynamicResource ModListBackground}">
             <DockPanel DockPanel.Dock="Top" Margin="8 4 8 4" IsEnabled="{Binding Locker.IsFree}" IsVisible="{Binding ShowBatchInstall}" HorizontalAlignment="Stretch">
               <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
-                <CheckBox Content="全选 (不推荐)" IsChecked="{Binding IsAllModsSelected}"/>
+                <CheckBox Content="{x:Static res:Strings.BrowseMod_SelectAll}" IsChecked="{Binding IsAllModsSelected}"/>
               </StackPanel>
               <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                 <Button HorizontalAlignment="Right" Name="BatchInstallButton" IsEnabled="{Binding IsAnyModSelected}"
-                        Command="{Binding OnBatchInstallClicked}" Content="安装/更新" />
+                        Command="{Binding OnBatchInstallClicked}" Content="{x:Static res:Strings.BrowseMod_InstallUpdate}" />
               </StackPanel>
               <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding SelectedModsCountText}"/>
             </DockPanel>

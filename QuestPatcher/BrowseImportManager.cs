@@ -280,7 +280,7 @@ namespace QuestPatcher
                 builder.Text = Strings.BrowseImport_ImportFailed_Multiple_Text;
                 foreach (var pair in failedFiles)
                 {
-                    Log.Error("{FileName} 安装失败：{Error}", Path.GetFileName(pair.Key), pair.Value.Message);
+                    Log.Error("Failed to install {FileName}: {Error}", Path.GetFileName(pair.Key), pair.Value.Message);
                     Log.Debug(pair.Value, "Full error");
                 }
             }
@@ -428,7 +428,7 @@ namespace QuestPatcher
                 return;
             }
 
-            string message = extension == ".qmod" ? "qmod文件可能损坏" : $"未知文件类型 {extension}";
+            string message = extension == ".qmod" ? Strings.BrowseImport_CorruptQmod : string.Format(Strings.BrowseImport_UnknownFileType, extension);
             throw new InstallationException(message);
         }
 
@@ -479,7 +479,7 @@ namespace QuestPatcher
                 {
                     DialogBuilder builder = new()
                     {
-                        Title = "核心Mod安装正确！", Text = "恭喜你，你已经装好了核心Mod！", HideCancelButton = true
+                        Title = Strings.CoreMods_AllInstalled_Title, Text = Strings.CoreMods_AllInstalled_Text, HideCancelButton = true
                     };
                     await builder.OpenDialogue(_mainWindow);
                 }
@@ -506,7 +506,7 @@ namespace QuestPatcher
                 Log.Error(e, "Failed to check core mods");
                 var builder = new DialogBuilder
                 {
-                    Title = "无法检查核心Mod", Text = "检查核心Mod时发生了意料之外的错误", HideCancelButton = true
+                    Title = Strings.CoreMods_CheckFailed_Title, Text = Strings.CoreMods_CheckFailed_Text, HideCancelButton = true
                 };
                 builder.WithException(e);
                 await builder.OpenDialogue(_mainWindow);
@@ -518,13 +518,11 @@ namespace QuestPatcher
                 // no core mods at all 
                 var builder = new DialogBuilder
                 {
-                    Title = "未找到该版本的核心Mod！",
-                    Text =
-                        $"你当前安装的游戏版本为{_installManager.InstalledApp?.Version ?? "null"}，但核心Mod还没有更新，还没有适配该版本，所以无法安装核心Mod。\n" +
-                        $"你可以先降级游戏再重新打补丁装Mod。\n如需降级请在工具页面点击 “一键降级”",
+                    Title = Strings.CoreMods_NotAvailable_Title,
+                    Text = string.Format(Strings.CoreMods_NotAvailable_Text, _installManager.InstalledApp?.Version ?? "null"),
                     HideCancelButton = manualCheck
                 };
-                builder.OkButton.Text = manualCheck ? "我知道了！" : "仍然安装";
+                builder.OkButton.Text = manualCheck ? Strings.CoreMods_NotAvailable_GotIt : Strings.CoreMods_NotAvailable_InstallAnyway;
                 bool accepted = await builder.OpenDialogue(_mainWindow);
                 // if manual check, always return false because there are no core mods at all
                 return !manualCheck && accepted;
@@ -539,12 +537,10 @@ namespace QuestPatcher
             Log.Warning("Core Mods Missing: {Mods}", missingCoreMods);
             var builder1 = new DialogBuilder
             {
-                Title = "缺失核心Mod",
-                Text = "你缺少了必须要安装的一些核心Mod，这会导致许多第三方Mod无法运行，因为他们均依赖核心Mod。\n" +
-                       "而自定义歌曲等基础功能，也是由核心Mod来实现的。\n" +
-                       "是否补全核心Mod？"
+                Title = Strings.CoreMods_Missing_Title,
+                Text = Strings.CoreMods_Missing_Text
             };
-            builder1.OkButton.Text = "帮我补全";
+            builder1.OkButton.Text = Strings.CoreMods_Missing_Install;
 
             if (!await builder1.OpenDialogue(_mainWindow))
             {
@@ -562,7 +558,7 @@ namespace QuestPatcher
                 Log.Error(e, "Failed to install core mods");
                 var builder2 = new DialogBuilder
                 {
-                    Title = "出错了", Text = "安装核心Mod时发生了意料之外的错误", HideCancelButton = true
+                    Title = Strings.Generic_Error, Text = Strings.CoreMods_InstallFailed_Text, HideCancelButton = true
                 };
                 builder2.WithException(e);
                 await builder2.OpenDialogue(_mainWindow);

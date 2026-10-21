@@ -60,6 +60,33 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Original Project.
+        /// </summary>
+        public static string About_OriginalSourceCode {
+            get {
+                return ResourceManager.GetString("About_OriginalSourceCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Source Code.
+        /// </summary>
+        public static string About_SourceCode {
+            get {
+                return ResourceManager.GetString("About_SourceCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to About.
+        /// </summary>
+        public static string About_Title {
+            get {
+                return ResourceManager.GetString("About_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The server at {0} did not provide a valid file extension, and so QuestPatcher doesn&apos;t know how the import the file..
         /// </summary>
         public static string BrowseImport_BadUrl_Text {
@@ -74,6 +101,15 @@ namespace QuestPatcher.Resources {
         public static string BrowseImport_BadUrl_Title {
             get {
                 return ResourceManager.GetString("BrowseImport_BadUrl_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The qmod file may be corrupted.
+        /// </summary>
+        public static string BrowseImport_CorruptQmod {
+            get {
+                return ResourceManager.GetString("BrowseImport_CorruptQmod", resourceCulture);
             }
         }
         
@@ -150,6 +186,544 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Unrecognised file type {0}.
+        /// </summary>
+        public static string BrowseImport_UnknownFileType {
+            get {
+                return ResourceManager.GetString("BrowseImport_UnknownFileType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Batch Mode.
+        /// </summary>
+        public static string BrowseMod_BatchMode {
+            get {
+                return ResourceManager.GetString("BrowseMod_BatchMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to QuestPatcher could not download the files needed to install {0}. Please check your internet connection, then try again..
+        /// </summary>
+        public static string BrowseMod_FileDownloadFailed_Text {
+            get {
+                return ResourceManager.GetString("BrowseMod_FileDownloadFailed_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install.
+        /// </summary>
+        public static string BrowseMod_Install {
+            get {
+                return ResourceManager.GetString("BrowseMod_Install", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Installed.
+        /// </summary>
+        public static string BrowseMod_Installed {
+            get {
+                return ResourceManager.GetString("BrowseMod_Installed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (Installed {0}).
+        /// </summary>
+        public static string BrowseMod_InstalledVersion {
+            get {
+                return ResourceManager.GetString("BrowseMod_InstalledVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An unexpected error occurred while installing mods.
+        /// </summary>
+        public static string BrowseMod_InstallError {
+            get {
+                return ResourceManager.GetString("BrowseMod_InstallError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to install {0}, check the logs for more information.
+        ///Continue installing the other mods?.
+        /// </summary>
+        public static string BrowseMod_InstallFailed_Continue_Text {
+            get {
+                return ResourceManager.GetString("BrowseMod_InstallFailed_Continue_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to install the mod {0}, check the logs for more information..
+        /// </summary>
+        public static string BrowseMod_InstallFailed_Text {
+            get {
+                return ResourceManager.GetString("BrowseMod_InstallFailed_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install Failed.
+        /// </summary>
+        public static string BrowseMod_InstallFailed_Title {
+            get {
+                return ResourceManager.GetString("BrowseMod_InstallFailed_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install/Update.
+        /// </summary>
+        public static string BrowseMod_InstallUpdate {
+            get {
+                return ResourceManager.GetString("BrowseMod_InstallUpdate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An unexpected error occurred while loading the mod list.
+        /// </summary>
+        public static string BrowseMod_LoadError {
+            get {
+                return ResourceManager.GetString("BrowseMod_LoadError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Loading mods....
+        /// </summary>
+        public static string BrowseMod_Loading {
+            get {
+                return ResourceManager.GetString("BrowseMod_Loading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Something went wrong!
+        ///Failed to load the mod list, please check your internet connection and try again.
+        /// </summary>
+        public static string BrowseMod_NetworkError {
+            get {
+                return ResourceManager.GetString("BrowseMod_NetworkError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are no mods available for game version {0} yet.
+        /// </summary>
+        public static string BrowseMod_NoMods {
+            get {
+                return ResourceManager.GetString("BrowseMod_NoMods", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (Not installed).
+        /// </summary>
+        public static string BrowseMod_NotInstalled {
+            get {
+                return ResourceManager.GetString("BrowseMod_NotInstalled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select All (Not Recommended).
+        /// </summary>
+        public static string BrowseMod_SelectAll {
+            get {
+                return ResourceManager.GetString("BrowseMod_SelectAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} mod(s) selected.
+        /// </summary>
+        public static string BrowseMod_SelectedCount {
+            get {
+                return ResourceManager.GetString("BrowseMod_SelectedCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mod Browser.
+        /// </summary>
+        public static string BrowseMod_Title {
+            get {
+                return ResourceManager.GetString("BrowseMod_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update.
+        /// </summary>
+        public static string BrowseMod_Update {
+            get {
+                return ResourceManager.GetString("BrowseMod_Update", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All core mods are installed!.
+        /// </summary>
+        public static string CoreMods_AllInstalled_Text {
+            get {
+                return ResourceManager.GetString("CoreMods_AllInstalled_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Core Mods Installed Correctly!.
+        /// </summary>
+        public static string CoreMods_AllInstalled_Title {
+            get {
+                return ResourceManager.GetString("CoreMods_AllInstalled_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An unexpected error occurred while checking core mods.
+        /// </summary>
+        public static string CoreMods_CheckFailed_Text {
+            get {
+                return ResourceManager.GetString("CoreMods_CheckFailed_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to Check Core Mods.
+        /// </summary>
+        public static string CoreMods_CheckFailed_Title {
+            get {
+                return ResourceManager.GetString("CoreMods_CheckFailed_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An unexpected error occurred while installing core mods.
+        /// </summary>
+        public static string CoreMods_InstallFailed_Text {
+            get {
+                return ResourceManager.GetString("CoreMods_InstallFailed_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install Them.
+        /// </summary>
+        public static string CoreMods_Missing_Install {
+            get {
+                return ResourceManager.GetString("CoreMods_Missing_Install", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Some required core mods are missing. Many mods won&apos;t work without them, since they depend on the core mods.
+        ///Basic features such as custom songs are also provided by core mods.
+        ///Install the missing core mods?.
+        /// </summary>
+        public static string CoreMods_Missing_Text {
+            get {
+                return ResourceManager.GetString("CoreMods_Missing_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Missing Core Mods.
+        /// </summary>
+        public static string CoreMods_Missing_Title {
+            get {
+                return ResourceManager.GetString("CoreMods_Missing_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Got it!.
+        /// </summary>
+        public static string CoreMods_NotAvailable_GotIt {
+            get {
+                return ResourceManager.GetString("CoreMods_NotAvailable_GotIt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install Anyway.
+        /// </summary>
+        public static string CoreMods_NotAvailable_InstallAnyway {
+            get {
+                return ResourceManager.GetString("CoreMods_NotAvailable_InstallAnyway", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your installed game version is {0}, but the core mods haven&apos;t been updated for it yet, so they can&apos;t be installed.
+        ///You can downgrade the game first, then repatch and install mods.
+        ///To downgrade, press &quot;Downgrade Game&quot; on the Tools page.
+        /// </summary>
+        public static string CoreMods_NotAvailable_Text {
+            get {
+                return ResourceManager.GetString("CoreMods_NotAvailable_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No Core Mods for This Version!.
+        /// </summary>
+        public static string CoreMods_NotAvailable_Title {
+            get {
+                return ResourceManager.GetString("CoreMods_NotAvailable_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downgrade.
+        /// </summary>
+        public static string Downgrade_Button {
+            get {
+                return ResourceManager.GetString("Downgrade_Button", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downgrade Failed.
+        /// </summary>
+        public static string Downgrade_Failed_Title {
+            get {
+                return ResourceManager.GetString("Downgrade_Failed_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to QuestPatcher could not download the files needed to downgrade. Please check your internet connection, then try again..
+        /// </summary>
+        public static string Downgrade_FileDownloadFailed_Text {
+            get {
+                return ResourceManager.GetString("Downgrade_FileDownloadFailed_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to load the available downgrade versions.
+        /// </summary>
+        public static string Downgrade_LoadFailed_Text {
+            get {
+                return ResourceManager.GetString("Downgrade_LoadFailed_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is no downgrade available for {0} yet
+        ///Newly released game versions may take some time before a downgrade is available.
+        /// </summary>
+        public static string Downgrade_NotAvailable_Text {
+            get {
+                return ResourceManager.GetString("Downgrade_NotAvailable_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can&apos;t Downgrade.
+        /// </summary>
+        public static string Downgrade_NotAvailable_Title {
+            get {
+                return ResourceManager.GetString("Downgrade_NotAvailable_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Refresh Versions.
+        /// </summary>
+        public static string Downgrade_Refresh {
+            get {
+                return ResourceManager.GetString("Downgrade_Refresh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select the target version.
+        /// </summary>
+        public static string Downgrade_SelectVersion {
+            get {
+                return ResourceManager.GetString("Downgrade_SelectVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You can now patch the game and install mods!.
+        /// </summary>
+        public static string Downgrade_Success_Text {
+            get {
+                return ResourceManager.GetString("Downgrade_Success_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downgrade Successful.
+        /// </summary>
+        public static string Downgrade_Success_Title {
+            get {
+                return ResourceManager.GetString("Downgrade_Success_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downgrade App.
+        /// </summary>
+        public static string Downgrade_WindowTitle {
+            get {
+                return ResourceManager.GetString("Downgrade_WindowTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to APK File:.
+        /// </summary>
+        public static string GameInstaller_ApkFile {
+            get {
+                return ResourceManager.GetString("GameInstaller_ApkFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Browse APK.
+        /// </summary>
+        public static string GameInstaller_BrowseApk {
+            get {
+                return ResourceManager.GetString("GameInstaller_BrowseApk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Press OK to restart QuestPatcher.
+        /// </summary>
+        public static string GameInstaller_Complete_Text {
+            get {
+                return ResourceManager.GetString("GameInstaller_Complete_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install.
+        /// </summary>
+        public static string GameInstaller_Install {
+            get {
+                return ResourceManager.GetString("GameInstaller_Install", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An unexpected error occurred while installing the game, check the logs for details.
+        /// </summary>
+        public static string GameInstaller_InstallFailed_Text {
+            get {
+                return ResourceManager.GetString("GameInstaller_InstallFailed_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to None.
+        /// </summary>
+        public static string GameInstaller_None {
+            get {
+                return ResourceManager.GetString("GameInstaller_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to OBB Files (Optional):.
+        /// </summary>
+        public static string GameInstaller_ObbFiles {
+            get {
+                return ResourceManager.GetString("GameInstaller_ObbFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to OBB Files.
+        /// </summary>
+        public static string GameInstaller_ObbFileType {
+            get {
+                return ResourceManager.GetString("GameInstaller_ObbFileType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Note: game versions newer than 1.34.2 need their OBB files to run properly.
+        /// </summary>
+        public static string GameInstaller_ObbHint {
+            get {
+                return ResourceManager.GetString("GameInstaller_ObbHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} selected.
+        /// </summary>
+        public static string GameInstaller_ObbSelectedCount {
+            get {
+                return ResourceManager.GetString("GameInstaller_ObbSelectedCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selected OBB files:.
+        /// </summary>
+        public static string GameInstaller_SelectedObbFiles {
+            get {
+                return ResourceManager.GetString("GameInstaller_SelectedObbFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select OBB.
+        /// </summary>
+        public static string GameInstaller_SelectObb {
+            get {
+                return ResourceManager.GetString("GameInstaller_SelectObb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An unexpected error occurred while switching the game version, check the logs for details.
+        /// </summary>
+        public static string GameInstaller_SwitchFailed_Text {
+            get {
+                return ResourceManager.GetString("GameInstaller_SwitchFailed_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install Game.
+        /// </summary>
+        public static string GameInstaller_WindowTitle {
+            get {
+                return ResourceManager.GetString("GameInstaller_WindowTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file you selected is not an APK, please select again..
+        /// </summary>
+        public static string GameInstaller_WrongFile_Text {
+            get {
+                return ResourceManager.GetString("GameInstaller_WrongFile_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wrong File Selected.
+        /// </summary>
+        public static string GameInstaller_WrongFile_Title {
+            get {
+                return ResourceManager.GetString("GameInstaller_WrongFile_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Browse.
         /// </summary>
         public static string Generic_Browse {
@@ -164,6 +738,15 @@ namespace QuestPatcher.Resources {
         public static string Generic_Cancel {
             get {
                 return ResourceManager.GetString("Generic_Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check the logs for more information.
+        /// </summary>
+        public static string Generic_CheckLogs {
+            get {
+                return ResourceManager.GetString("Generic_CheckLogs", resourceCulture);
             }
         }
         
@@ -245,6 +828,24 @@ namespace QuestPatcher.Resources {
         public static string Generic_Enabled {
             get {
                 return ResourceManager.GetString("Generic_Enabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Something went wrong!.
+        /// </summary>
+        public static string Generic_Error {
+            get {
+                return ResourceManager.GetString("Generic_Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Installation Complete!.
+        /// </summary>
+        public static string Generic_InstallComplete {
+            get {
+                return ResourceManager.GetString("Generic_InstallComplete", resourceCulture);
             }
         }
         
@@ -339,6 +940,25 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Installing may take around two minutes. The window can&apos;t be used during that time, please be patient.
+        ///Press OK below to start installing..
+        /// </summary>
+        public static string InstallApk_Starting_Text {
+            get {
+                return ResourceManager.GetString("InstallApk_Starting_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to About to Install.
+        /// </summary>
+        public static string InstallApk_Starting_Title {
+            get {
+                return ResourceManager.GetString("InstallApk_Starting_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to APK is 32 bit.
         /// </summary>
         public static string LoadedAPKStatus_32bit {
@@ -407,6 +1027,61 @@ namespace QuestPatcher.Resources {
         public static string Loading_CriticalError_Title {
             get {
                 return ResourceManager.GetString("Loading_CriticalError_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The installed copy of Beat Saber doesn&apos;t look right,
+        ///it may be pirated. QuestPatcher does not support pirated copies, please buy the game!.
+        /// </summary>
+        public static string Loading_GameCracked_Text {
+            get {
+                return ResourceManager.GetString("Loading_GameCracked_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not an Original Copy of Beat Saber!.
+        /// </summary>
+        public static string Loading_GameCracked_Title {
+            get {
+                return ResourceManager.GetString("Loading_GameCracked_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Uninstall Current Version.
+        /// </summary>
+        public static string Loading_GameCracked_Uninstall {
+            get {
+                return ResourceManager.GetString("Loading_GameCracked_Uninstall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install APK.
+        /// </summary>
+        public static string Loading_GameNotInstalled_InstallApk {
+            get {
+                return ResourceManager.GetString("Loading_GameNotInstalled_InstallApk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please install a legitimate copy of Beat Saber first!.
+        /// </summary>
+        public static string Loading_GameNotInstalled_Text {
+            get {
+                return ResourceManager.GetString("Loading_GameNotInstalled_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Beat Saber Not Installed.
+        /// </summary>
+        public static string Loading_GameNotInstalled_Title {
+            get {
+                return ResourceManager.GetString("Loading_GameNotInstalled_Title", resourceCulture);
             }
         }
         
@@ -510,6 +1185,15 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Mod Loader Mismatch.
+        /// </summary>
+        public static string Mod_ModLoaderMismatch_Title {
+            get {
+                return ResourceManager.GetString("Mod_ModLoaderMismatch_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enable Now.
         /// </summary>
         public static string Mod_OutdatedMod_EnableNow {
@@ -588,6 +1272,15 @@ namespace QuestPatcher.Resources {
         public static string Mod_WrongModLoader_Title {
             get {
                 return ResourceManager.GetString("Mod_WrongModLoader_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check Core Mods.
+        /// </summary>
+        public static string ModList_CheckCoreMods {
+            get {
+                return ResourceManager.GetString("ModList_CheckCoreMods", resourceCulture);
             }
         }
         
@@ -736,6 +1429,15 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Advanced Options.
+        /// </summary>
+        public static string Patching_AdvancedOptions {
+            get {
+                return ResourceManager.GetString("Patching_AdvancedOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Before you install mods, QuestPatcher must patch your app.
         ///This may take several minutes depending on your internet connection.
         ///Make sure that your internet does not go offline during patching..
@@ -743,6 +1445,25 @@ namespace QuestPatcher.Resources {
         public static string Patching_BeforeStartMessage {
             get {
                 return ResourceManager.GetString("Patching_BeforeStartMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The patching option &quot;Clean Up Mods&quot; is not enabled
+        ///Leftover old mods won&apos;t be cleaned up, which can stop the game from working properly..
+        /// </summary>
+        public static string Patching_CleanUpModsDisabled_Text {
+            get {
+                return ResourceManager.GetString("Patching_CleanUpModsDisabled_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current game version {0}.
+        /// </summary>
+        public static string Patching_CurrentVersion {
+            get {
+                return ResourceManager.GetString("Patching_CurrentVersion", resourceCulture);
             }
         }
         
@@ -770,6 +1491,54 @@ namespace QuestPatcher.Resources {
         public static string Patching_InProgress {
             get {
                 return ResourceManager.GetString("Patching_InProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mod Loader.
+        /// </summary>
+        public static string Patching_ModLoader {
+            get {
+                return ResourceManager.GetString("Patching_ModLoader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game version {0} doesn&apos;t have core mods yet
+        ///Are you sure you want to continue patching?.
+        /// </summary>
+        public static string Patching_NoCoreMods_Text {
+            get {
+                return ResourceManager.GetString("Patching_NoCoreMods_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No Core Mods.
+        /// </summary>
+        public static string Patching_NoCoreMods_Title {
+            get {
+                return ResourceManager.GetString("Patching_NoCoreMods_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game version {0} doesn&apos;t have core mods yet,
+        ///and there is no downgrade to a version with core mods either.
+        ///Newly released game versions may take some time before a downgrade is available.
+        /// </summary>
+        public static string Patching_NoVersionAvailable_Text {
+            get {
+                return ResourceManager.GetString("Patching_NoVersionAvailable_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No Version Available.
+        /// </summary>
+        public static string Patching_NoVersionAvailable_Title {
+            get {
+                return ResourceManager.GetString("Patching_NoVersionAvailable_Title", resourceCulture);
             }
         }
         
@@ -831,6 +1600,24 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Game version {0} has core mods available, but you can also downgrade to another version with core mods.
+        /// </summary>
+        public static string Patching_SelectVersion_CoreModsAvailable {
+            get {
+                return ResourceManager.GetString("Patching_SelectVersion_CoreModsAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game version {0} doesn&apos;t have core mods yet, but there are multiple versions with core mods to downgrade to.
+        /// </summary>
+        public static string Patching_SelectVersion_CoreModsUnavailable {
+            get {
+                return ResourceManager.GetString("Patching_SelectVersion_CoreModsUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Custom Splash Screen:.
         /// </summary>
         public static string Patching_SplashScreen {
@@ -858,11 +1645,48 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Mods for game version {0} need the {1} mod loader, but you selected {2}.
+        ///Mods won&apos;t load and you will need to repatch..
+        /// </summary>
+        public static string Patching_WrongModLoader_Text {
+            get {
+                return ResourceManager.GetString("Patching_WrongModLoader_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow Downgrade.
+        /// </summary>
+        public static string PatchingOption_AllowDowngrade {
+            get {
+                return ResourceManager.GetString("PatchingOption_AllowDowngrade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto Downgrade.
+        /// </summary>
+        public static string PatchingOption_AutoDowngrade {
+            get {
+                return ResourceManager.GetString("PatchingOption_AutoDowngrade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enable body-tracking.
         /// </summary>
         public static string PatchingOption_BodyTracking {
             get {
                 return ResourceManager.GetString("PatchingOption_BodyTracking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clean Up Mods.
+        /// </summary>
+        public static string PatchingOption_CleanUpMods {
+            get {
+                return ResourceManager.GetString("PatchingOption_CleanUpMods", resourceCulture);
             }
         }
         
@@ -917,6 +1741,15 @@ namespace QuestPatcher.Resources {
         public static string PatchingOption_HandTracking_V2 {
             get {
                 return ResourceManager.GetString("PatchingOption_HandTracking_V2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install Core Mods.
+        /// </summary>
+        public static string PatchingOption_InstallCoreMods {
+            get {
+                return ResourceManager.GetString("PatchingOption_InstallCoreMods", resourceCulture);
             }
         }
         
@@ -1092,6 +1925,15 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to https://sidequestvr.com/setup-howto.
+        /// </summary>
+        public static string Prompt_AdbDisconnect_NoDevice_SideQuest_Link {
+            get {
+                return ResourceManager.GetString("Prompt_AdbDisconnect_NoDevice_SideQuest_Link", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to QuestPatcher could not detect your Quest.
         ///Make sure that your Quest is plugged in, and that you have setup developer mode as per the SideQuest installation instructions..
         /// </summary>
@@ -1148,6 +1990,27 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The file
+        ///{0}
+        ///cannot be verified because its CRC data is missing.
+        ///Continue downgrading anyway?.
+        /// </summary>
+        public static string Prompt_MissingCrc_Text {
+            get {
+                return ResourceManager.GetString("Prompt_MissingCrc_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Missing CRC Data.
+        /// </summary>
+        public static string Prompt_MissingCrc_Title {
+            get {
+                return ResourceManager.GetString("Prompt_MissingCrc_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No unstripped libunity.so is available for the app you have selected. This may mean that certain mods will not work correctly until one is added to the index. Proceed with caution - if you&apos;re updating from an older version, it is wise to wait for the latest version of your app to be added..
         /// </summary>
         public static string Prompt_NoUnstrippedUnity_Text {
@@ -1198,6 +2061,55 @@ namespace QuestPatcher.Resources {
         public static string Prompt_UnknownModLoader_Title {
             get {
                 return ResourceManager.GetString("Prompt_UnknownModLoader_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download from GitHub (Recommended).
+        /// </summary>
+        public static string Prompt_Update_GitHub {
+            get {
+                return ResourceManager.GetString("Prompt_Update_GitHub", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to **You may run into problems if you don&apos;t update, updating to the latest version is strongly recommended**
+        ///Outdated versions are not supported and may have security issues
+        ///
+        ///Your version - v{0}
+        ///Latest version - v{1}.
+        /// </summary>
+        public static string Prompt_Update_Text {
+            get {
+                return ResourceManager.GetString("Prompt_Update_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update Available!.
+        /// </summary>
+        public static string Prompt_Update_Title {
+            get {
+                return ResourceManager.GetString("Prompt_Update_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please check for updates manually.
+        /// </summary>
+        public static string Prompt_UpdateCheckFailed_Text {
+            get {
+                return ResourceManager.GetString("Prompt_UpdateCheckFailed_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to check for updates.
+        /// </summary>
+        public static string Prompt_UpdateCheckFailed_Title {
+            get {
+                return ResourceManager.GetString("Prompt_UpdateCheckFailed_Title", resourceCulture);
             }
         }
         
@@ -1269,6 +2181,24 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to About.
+        /// </summary>
+        public static string SideBarHeader_About {
+            get {
+                return ResourceManager.GetString("SideBarHeader_About", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mod Browser.
+        /// </summary>
+        public static string SideBarHeader_ModBrowser {
+            get {
+                return ResourceManager.GetString("SideBarHeader_ModBrowser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Mod Management.
         /// </summary>
         public static string SideBarHeader_ModManage {
@@ -1305,6 +2235,71 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Yes, Delete Them.
+        /// </summary>
+        public static string Tools_DeleteAllMods_Confirm {
+            get {
+                return ResourceManager.GetString("Tools_DeleteAllMods_Confirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Afterwards, you can reinstall the core mods with the &quot;Check Core Mods&quot; button on the mod management page.
+        ///Songs, models and other content won&apos;t be affected, and can be used again once mods matching your game version are installed..
+        /// </summary>
+        public static string Tools_DeleteAllMods_Text {
+            get {
+                return ResourceManager.GetString("Tools_DeleteAllMods_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to delete all mods? This can&apos;t be undone!.
+        /// </summary>
+        public static string Tools_DeleteAllMods_Title {
+            get {
+                return ResourceManager.GetString("Tools_DeleteAllMods_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable (Not Recommended).
+        /// </summary>
+        public static string Tools_ExpertMode_Confirm {
+            get {
+                return ResourceManager.GetString("Tools_ExpertMode_Confirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Expert mode allows changing some advanced settings
+        ///Changing them may cause the game to crash or mods to not load properly.
+        /// </summary>
+        public static string Tools_ExpertMode_Text {
+            get {
+                return ResourceManager.GetString("Tools_ExpertMode_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable Expert Mode.
+        /// </summary>
+        public static string Tools_ExpertMode_Title {
+            get {
+                return ResourceManager.GetString("Tools_ExpertMode_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Never Mind.
+        /// </summary>
+        public static string Tools_NeverMind {
+            get {
+                return ResourceManager.GetString("Tools_NeverMind", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Allow Mod Downgrades.
         /// </summary>
         public static string Tools_Option_AllowModDowngrade {
@@ -1319,6 +2314,24 @@ namespace QuestPatcher.Resources {
         public static string Tools_Option_AllowModDowngrade_Description {
             get {
                 return ResourceManager.GetString("Tools_Option_AllowModDowngrade_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Expert Mode.
+        /// </summary>
+        public static string Tools_Option_ExpertMode {
+            get {
+                return ResourceManager.GetString("Tools_Option_ExpertMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allows changing some advanced settings.
+        /// </summary>
+        public static string Tools_Option_ExpertMode_Description {
+            get {
+                return ResourceManager.GetString("Tools_Option_ExpertMode_Description", resourceCulture);
             }
         }
         
@@ -1355,6 +2368,51 @@ namespace QuestPatcher.Resources {
         public static string Tools_Option_Language_Title {
             get {
                 return ResourceManager.GetString("Tools_Option_Language_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Download Mirror.
+        /// </summary>
+        public static string Tools_Option_MirrorDownload {
+            get {
+                return ResourceManager.GetString("Tools_Option_MirrorDownload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Speeds up downloads by using a mirror (currently unavailable).
+        /// </summary>
+        public static string Tools_Option_MirrorDownload_Description {
+            get {
+                return ResourceManager.GetString("Tools_Option_MirrorDownload_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mod Browser source:.
+        /// </summary>
+        public static string Tools_Option_ModSource {
+            get {
+                return ResourceManager.GetString("Tools_Option_ModSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to mods.bsquest.xyz (International).
+        /// </summary>
+        public static string Tools_Option_ModSource_BSQMods {
+            get {
+                return ResourceManager.GetString("Tools_Option_ModSource_BSQMods", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to qmods.bsaber.cn (Chinese).
+        /// </summary>
+        public static string Tools_Option_ModSource_BSQModsCN {
+            get {
+                return ResourceManager.GetString("Tools_Option_ModSource_BSQModsCN", resourceCulture);
             }
         }
         
@@ -1431,6 +2489,26 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Switching versions deletes all mods, but your songs and models are not affected. Afterwards you can reinstall the mods for that version to keep using them.
+        ///
+        ///Press Continue and select the game APK and optional OBB files of the version you want to switch to.
+        /// </summary>
+        public static string Tools_SwitchVersion_Text {
+            get {
+                return ResourceManager.GetString("Tools_SwitchVersion_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Switch Game Version.
+        /// </summary>
+        public static string Tools_SwitchVersion_Title {
+            get {
+                return ResourceManager.GetString("Tools_SwitchVersion_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Create Dump.
         /// </summary>
         public static string Tools_Tool_CreateDump {
@@ -1463,6 +2541,42 @@ namespace QuestPatcher.Resources {
         public static string Tools_Tool_CreateDump_Failed_Title {
             get {
                 return ResourceManager.GetString("Tools_Tool_CreateDump_Failed_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete All Mods.
+        /// </summary>
+        public static string Tools_Tool_DeleteAllMods {
+            get {
+                return ResourceManager.GetString("Tools_Tool_DeleteAllMods", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Useful when the game crashes on launch because of incompatible mods. Removes every mod so you can reinstall them..
+        /// </summary>
+        public static string Tools_Tool_DeleteAllMods_Description {
+            get {
+                return ResourceManager.GetString("Tools_Tool_DeleteAllMods_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downgrade Game.
+        /// </summary>
+        public static string Tools_Tool_Downgrade {
+            get {
+                return ResourceManager.GetString("Tools_Tool_Downgrade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downgrades the game using diff files. The game must be newer than 1.34.2 and not patched..
+        /// </summary>
+        public static string Tools_Tool_Downgrade_Description {
+            get {
+                return ResourceManager.GetString("Tools_Tool_Downgrade_Description", resourceCulture);
             }
         }
         
@@ -1575,6 +2689,15 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Uninstalls the game, then installs the selected game APK..
+        /// </summary>
+        public static string Tools_Tool_SwitchVersion_Description {
+            get {
+                return ResourceManager.GetString("Tools_Tool_SwitchVersion_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Starts an ADB log - you must keep your quest plugged in while you use this..
         /// </summary>
         public static string Tools_Tool_ToggleADB_Description {
@@ -1643,6 +2766,33 @@ namespace QuestPatcher.Resources {
         public static string Tools_Tool_UninstallApp_Title {
             get {
                 return ResourceManager.GetString("Tools_Tool_UninstallApp_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Don&apos;t downgrade.
+        /// </summary>
+        public static string VersionSelect_NoDowngrade {
+            get {
+                return ResourceManager.GetString("VersionSelect_NoDowngrade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select downgrade version:.
+        /// </summary>
+        public static string VersionSelect_SelectDowngrade {
+            get {
+                return ResourceManager.GetString("VersionSelect_SelectDowngrade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select Version.
+        /// </summary>
+        public static string VersionSelect_Title {
+            get {
+                return ResourceManager.GetString("VersionSelect_Title", resourceCulture);
             }
         }
     }

@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System;
+using System.Globalization;
 using QuestPatcher.Core.Models;
 
 namespace QuestPatcher
@@ -13,6 +14,19 @@ namespace QuestPatcher
                 Language.ChineseSimplified => new CultureInfo("zh-hans"),
                 _ => CultureInfo.InstalledUICulture,
             };
+        }
+
+        /// <summary>
+        /// Whether the culture resolves to Simplified Chinese.
+        /// </summary>
+        public static bool IsSimplifiedChinese(this CultureInfo cultureInfo)
+        {
+            for (var culture = cultureInfo; !Equals(culture, CultureInfo.InvariantCulture); culture = culture.Parent)
+            {
+                if (culture.Name.Equals("zh-Hans", StringComparison.OrdinalIgnoreCase)) return true;
+            }
+
+            return false;
         }
     }
 }

@@ -14,11 +14,11 @@
       <UserControl Width="500" Margin="0 15 0 15" VerticalAlignment="Top" Content="{Binding ProgressView}"
                  HorizontalAlignment="Center" DockPanel.Dock="Top" />
       <StackPanel Spacing="12">
-        <TextBlock FontSize="20">教程/关于</TextBlock>
+        <TextBlock FontSize="20" Text="{x:Static res:Strings.About_Title}"/>
         <StackPanel Spacing="16" Orientation="Horizontal">
-          <Button Command="{Binding ShowTutorial}" VerticalAlignment="Center" FontSize="12" Padding="8" Content="查看教程"/>
-          <Button Command="{Binding OpenSourcePage}" VerticalAlignment="Center" FontSize="12" Padding="8" Content="开源地址"/>
-          <Button Command="{Binding OpenOriginalSourcePage}" VerticalAlignment="Center" FontSize="12" Padding="8" Content="原项目地址"/>
+          <Button Command="{Binding ShowTutorial}" IsVisible="{Binding ShowTutorialButton}" VerticalAlignment="Center" FontSize="12" Padding="8" Content="查看教程"/>
+          <Button Command="{Binding OpenSourcePage}" VerticalAlignment="Center" FontSize="12" Padding="8" Content="{x:Static res:Strings.About_SourceCode}"/>
+          <Button Command="{Binding OpenOriginalSourcePage}" VerticalAlignment="Center" FontSize="12" Padding="8" Content="{x:Static res:Strings.About_OriginalSourceCode}"/>
           <Button Command="{Binding OpenQePage}" VerticalAlignment="Center" FontSize="12" Padding="8"
                   Content="@qe201020335" />
         </StackPanel>

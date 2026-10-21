@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -163,10 +164,10 @@ namespace QuestPatcher.Services
                 case StartupResult.GameNotInstalled:
                     builder = new DialogBuilder
                     {
-                        Title = "尚未安装BeatSaber",
-                        Text = "请先安装正版BeatSaber！",
+                        Title = Strings.Loading_GameNotInstalled_Title,
+                        Text = Strings.Loading_GameNotInstalled_Text,
                         HideCancelButton = true,
-                        OkButton = { Text = "安装APK" }
+                        OkButton = { Text = Strings.Loading_GameNotInstalled_InstallApk }
                     };
 
                     bool success = await builder.OpenDialogue(_mainWindow) && await OpenGameInstallerMenu(false);
@@ -179,32 +180,34 @@ namespace QuestPatcher.Services
                 case StartupResult.GameIsCracked:
                     builder = new DialogBuilder
                     {
-                        Title = "非原版BeatSaber！",
-                        Text = "检测到已安装的BeatSaber版本可能存在异常，\n" +
-                               "你安装的游戏有可能是盗版，QuestPatcher不兼容盗版，请支持正版！",
+                        Title = Strings.Loading_GameCracked_Title,
+                        Text = Strings.Loading_GameCracked_Text,
                         HideOkButton = true,
                         CancelButton = { Text = Strings.Generic_OK }
                     };
 
-                    var button1 = new ButtonInfo
+                    var buttons = new List<ButtonInfo>();
+                    if (Util.IsUiSimplifiedChinese)
                     {
-                        Text = "为何不兼容盗版？",
-                        CloseDialogue = false,
-                        ReturnValue = false,
-                        OnClick = () => Util.OpenWebpage("https://bs.wgzeyu.com/oq-guide-qp/#sbwc8866")
-                    };
+                        buttons.Add(new ButtonInfo
+                        {
+                            Text = "为何不兼容盗版？",
+                            CloseDialogue = false,
+                            ReturnValue = false,
+                            OnClick = () => Util.OpenWebpage("https://bs.wgzeyu.com/oq-guide-qp/#sbwc8866")
+                        });
+                        buttons.Add(new ButtonInfo
+                        {
+                            Text = "如何购买正版？",
+                            CloseDialogue = false,
+                            ReturnValue = false,
+                            OnClick = () => Util.OpenWebpage("https://bs.wgzeyu.com/buy/#bs_quest")
+                        });
+                    }
 
-                    var button2 = new ButtonInfo
-                    {
-                        Text = "如何购买正版？",
-                        CloseDialogue = false,
-                        ReturnValue = false,
-                        OnClick = () => Util.OpenWebpage("https://bs.wgzeyu.com/buy/#bs_quest")
-                    };
+                    buttons.Add(new ButtonInfo { Text = Strings.Loading_GameCracked_Uninstall, CloseDialogue = true, ReturnValue = true });
 
-                    var button3 = new ButtonInfo { Text = "卸载当前版本", CloseDialogue = true, ReturnValue = true };
-
-                    builder.WithButtons(button1, button2, button3);
+                    builder.WithButtons(buttons);
 
                     if (await builder.OpenDialogue(_mainWindow))
                     {
@@ -301,8 +304,8 @@ namespace QuestPatcher.Services
             {
                 DialogBuilder builder1 = new()
                 {
-                    Title = "安装已完成！",
-                    Text = "点击确定以重启QuestPatcher",
+                    Title = Strings.Generic_InstallComplete,
+                    Text = Strings.GameInstaller_Complete_Text,
                     HideCancelButton = true
                 };
                 await builder1.OpenDialogue(_mainWindow);

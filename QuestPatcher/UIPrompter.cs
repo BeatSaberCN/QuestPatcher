@@ -27,36 +27,12 @@ namespace QuestPatcher
         {
             DialogBuilder builder = new()
             {
-                Title = "有更新！",
-                Text = $"**不更新软件，可能会遇到未知问题，强烈建议更新至最新版**\n" +
-                       $"同时，非最新版本将不受支持且不保证没有安全问题\n\n" +
-                       $"您的版本 - v{VersionUtil.QuestPatcherVersion}\n" +
-                       $"最新版本 - v{latest}",
+                Title = Strings.Prompt_Update_Title,
+                Text = string.Format(Strings.Prompt_Update_Text, VersionUtil.QuestPatcherVersion, latest),
                 HideOkButton = true,
                 HideCancelButton = true
             };
-            builder.WithButtons(
-                new ButtonInfo
-                {
-                    Text = "进入GitHub下载(推荐)",
-                    CloseDialogue = true,
-                    ReturnValue = true,
-                    OnClick = () => Util.OpenWebpage("https://github.com/BeatSaberCN/QuestPatcher/releases/latest")
-                },
-                new ButtonInfo
-                {
-                    Text = "进入网盘下载",
-                    CloseDialogue = true,
-                    ReturnValue = true,
-                    OnClick = () => Util.OpenWebpage("https://bs.wgzeyu.com/drive/")
-                },
-                new ButtonInfo
-                {
-                    Text = "进入QP教程",
-                    CloseDialogue = true,
-                    ReturnValue = true,
-                    OnClick = () => Util.OpenWebpage("https://bs.wgzeyu.com/oq-guide-qp/#install_qp")
-                });
+            builder.WithButtons(GetUpdateButtons());
 
             await builder.OpenDialogue(_mainWindow);
         }
@@ -65,38 +41,51 @@ namespace QuestPatcher
         {
             DialogBuilder builder = new()
             {
-                Title = "检查更新失败",
-                Text = "请手动检查更新",
+                Title = Strings.Prompt_UpdateCheckFailed_Title,
+                Text = Strings.Prompt_UpdateCheckFailed_Text,
                 HideCancelButton = true
             };
-            builder.WithButtons(
-                new ButtonInfo
-                {
-                    Text = "进入GitHub下载(推荐)",
-                    CloseDialogue = true,
-                    ReturnValue = true,
-                    OnClick = () => Util.OpenWebpage("https://github.com/BeatSaberCN/QuestPatcher/releases/latest")
-                },
-                new ButtonInfo
-                {
-                    Text = "进入网盘下载",
-                    CloseDialogue = true,
-                    ReturnValue = true,
-                    OnClick = () => Util.OpenWebpage("https://bs.wgzeyu.com/drive/")
-                },
-                new ButtonInfo
-                {
-                    Text = "进入QP教程",
-                    CloseDialogue = true,
-                    ReturnValue = true,
-                    OnClick = () => Util.OpenWebpage("https://bs.wgzeyu.com/oq-guide-qp/#install_qp")
-                });
+            builder.WithButtons(GetUpdateButtons());
             if (exception != null)
             {
                 builder.WithException(exception);
             }
 
             await builder.OpenDialogue(_mainWindow);
+        }
+
+        private static List<ButtonInfo> GetUpdateButtons()
+        {
+            var buttons = new List<ButtonInfo>
+            {
+                new()
+                {
+                    Text = Strings.Prompt_Update_GitHub,
+                    CloseDialogue = true,
+                    ReturnValue = true,
+                    OnClick = () => Util.OpenWebpage("https://github.com/BeatSaberCN/QuestPatcher/releases/latest")
+                }
+            };
+
+            if (Util.IsUiSimplifiedChinese)
+            {
+                buttons.Add(new ButtonInfo
+                {
+                    Text = "进入网盘下载",
+                    CloseDialogue = true,
+                    ReturnValue = true,
+                    OnClick = () => Util.OpenWebpage("https://bs.wgzeyu.com/drive/")
+                });
+                buttons.Add(new ButtonInfo
+                {
+                    Text = "进入QP教程",
+                    CloseDialogue = true,
+                    ReturnValue = true,
+                    OnClick = () => Util.OpenWebpage("https://bs.wgzeyu.com/oq-guide-qp/#install_qp")
+                });
+            }
+
+            return buttons;
         }
 
         public Task<bool> PromptAdbDisconnect(DisconnectionType type)
@@ -112,8 +101,8 @@ namespace QuestPatcher
                     builder.WithButtons(
                         new ButtonInfo
                         {
-                            Text = "BeatSaber新手教程",
-                            OnClick = () => Util.OpenWebpage("https://bs.wgzeyu.com/oq-guide-qp/")
+                            Text = Strings.Prompt_AdbDisconnect_NoDevice_SideQuest,
+                            OnClick = () => Util.OpenWebpage(Strings.Prompt_AdbDisconnect_NoDevice_SideQuest_Link)
                         }
                     );
                     break;
@@ -197,7 +186,7 @@ namespace QuestPatcher
 
         public Task<bool> PromptMissingDowngradeAssetCrc(string fileName)
         {
-            var builder = new DialogBuilder { Title = "CRC数据缺失", Text = $"由于CRC数据缺失无法校验文件\n{fileName}\n要继续降级吗？" };
+            var builder = new DialogBuilder { Title = Strings.Prompt_MissingCrc_Title, Text = string.Format(Strings.Prompt_MissingCrc_Text, fileName) };
             builder.OkButton.Text = Strings.Generic_Continue;
 
             return builder.OpenDialogue(_mainWindow);

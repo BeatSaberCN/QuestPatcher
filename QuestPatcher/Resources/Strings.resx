@@ -360,6 +360,9 @@ Make sure that your Quest is plugged in, and that you have setup developer mode 
   <data name="Prompt_AdbDisconnect_NoDevice_SideQuest" xml:space="preserve">
     <value>SideQuest Instructions</value>
   </data>
+  <data name="Prompt_AdbDisconnect_NoDevice_SideQuest_Link" xml:space="preserve">
+    <value>https://sidequestvr.com/setup-howto</value>
+  </data>
   <data name="Prompt_AdbDisconnect_Offline_Title" xml:space="preserve">
     <value>Device Offline</value>
   </data>
@@ -653,5 +656,402 @@ NOTE: If you see a restore app prompt inside your headset, just press close. The
   </data>
   <data name="Mod_DependencyConflict_Detail" xml:space="preserve">
     <value>Dependency of mod {0} requires version range {1} of {2}, however the version of {2} being upgraded to ({3}) does not intersect this range</value>
+  </data>
+  <data name="Prompt_Update_Title" xml:space="preserve">
+    <value>Update Available!</value>
+  </data>
+  <data name="Prompt_Update_Text" xml:space="preserve">
+    <value>**You may run into problems if you don't update, updating to the latest version is strongly recommended**
+Outdated versions are not supported and may have security issues
+
+Your version - v{0}
+Latest version - v{1}</value>
+  </data>
+  <data name="Prompt_UpdateCheckFailed_Title" xml:space="preserve">
+    <value>Failed to check for updates</value>
+  </data>
+  <data name="Prompt_UpdateCheckFailed_Text" xml:space="preserve">
+    <value>Please check for updates manually</value>
+  </data>
+  <data name="Prompt_MissingCrc_Title" xml:space="preserve">
+    <value>Missing CRC Data</value>
+  </data>
+  <data name="Prompt_MissingCrc_Text" xml:space="preserve">
+    <value>The file
+{0}
+cannot be verified because its CRC data is missing.
+Continue downgrading anyway?</value>
+  </data>
+  <data name="Loading_GameNotInstalled_Title" xml:space="preserve">
+    <value>Beat Saber Not Installed</value>
+  </data>
+  <data name="Loading_GameNotInstalled_Text" xml:space="preserve">
+    <value>Please install a legitimate copy of Beat Saber first!</value>
+  </data>
+  <data name="Loading_GameNotInstalled_InstallApk" xml:space="preserve">
+    <value>Install APK</value>
+  </data>
+  <data name="Loading_GameCracked_Title" xml:space="preserve">
+    <value>Not an Original Copy of Beat Saber!</value>
+  </data>
+  <data name="Loading_GameCracked_Text" xml:space="preserve">
+    <value>The installed copy of Beat Saber doesn't look right,
+it may be pirated. QuestPatcher does not support pirated copies, please buy the game!</value>
+  </data>
+  <data name="Loading_GameCracked_Uninstall" xml:space="preserve">
+    <value>Uninstall Current Version</value>
+  </data>
+  <data name="Generic_InstallComplete" xml:space="preserve">
+    <value>Installation Complete!</value>
+  </data>
+  <data name="GameInstaller_Complete_Text" xml:space="preserve">
+    <value>Press OK to restart QuestPatcher</value>
+  </data>
+  <data name="Generic_Error" xml:space="preserve">
+    <value>Something went wrong!</value>
+  </data>
+  <data name="InstallApk_Starting_Title" xml:space="preserve">
+    <value>About to Install</value>
+  </data>
+  <data name="InstallApk_Starting_Text" xml:space="preserve">
+    <value>Installing may take around two minutes. The window can't be used during that time, please be patient.
+Press OK below to start installing.</value>
+  </data>
+  <data name="BrowseImport_CorruptQmod" xml:space="preserve">
+    <value>The qmod file may be corrupted</value>
+  </data>
+  <data name="BrowseImport_UnknownFileType" xml:space="preserve">
+    <value>Unrecognised file type {0}</value>
+  </data>
+  <data name="CoreMods_AllInstalled_Title" xml:space="preserve">
+    <value>Core Mods Installed Correctly!</value>
+  </data>
+  <data name="CoreMods_AllInstalled_Text" xml:space="preserve">
+    <value>All core mods are installed!</value>
+  </data>
+  <data name="CoreMods_CheckFailed_Title" xml:space="preserve">
+    <value>Failed to Check Core Mods</value>
+  </data>
+  <data name="CoreMods_CheckFailed_Text" xml:space="preserve">
+    <value>An unexpected error occurred while checking core mods</value>
+  </data>
+  <data name="CoreMods_NotAvailable_Title" xml:space="preserve">
+    <value>No Core Mods for This Version!</value>
+  </data>
+  <data name="CoreMods_NotAvailable_Text" xml:space="preserve">
+    <value>Your installed game version is {0}, but the core mods haven't been updated for it yet, so they can't be installed.
+You can downgrade the game first, then repatch and install mods.
+To downgrade, press "Downgrade Game" on the Tools page</value>
+  </data>
+  <data name="CoreMods_NotAvailable_GotIt" xml:space="preserve">
+    <value>Got it!</value>
+  </data>
+  <data name="CoreMods_NotAvailable_InstallAnyway" xml:space="preserve">
+    <value>Install Anyway</value>
+  </data>
+  <data name="CoreMods_Missing_Title" xml:space="preserve">
+    <value>Missing Core Mods</value>
+  </data>
+  <data name="CoreMods_Missing_Text" xml:space="preserve">
+    <value>Some required core mods are missing. Many mods won't work without them, since they depend on the core mods.
+Basic features such as custom songs are also provided by core mods.
+Install the missing core mods?</value>
+  </data>
+  <data name="CoreMods_Missing_Install" xml:space="preserve">
+    <value>Install Them</value>
+  </data>
+  <data name="CoreMods_InstallFailed_Text" xml:space="preserve">
+    <value>An unexpected error occurred while installing core mods</value>
+  </data>
+  <data name="Mod_ModLoaderMismatch_Title" xml:space="preserve">
+    <value>Mod Loader Mismatch</value>
+  </data>
+  <data name="Generic_CheckLogs" xml:space="preserve">
+    <value>Check the logs for more information</value>
+  </data>
+  <data name="PatchingOption_CleanUpMods" xml:space="preserve">
+    <value>Clean Up Mods</value>
+  </data>
+  <data name="Patching_CurrentVersion" xml:space="preserve">
+    <value>Current game version {0}</value>
+  </data>
+  <data name="Patching_NoVersionAvailable_Title" xml:space="preserve">
+    <value>No Version Available</value>
+  </data>
+  <data name="Patching_NoVersionAvailable_Text" xml:space="preserve">
+    <value>Game version {0} doesn't have core mods yet,
+and there is no downgrade to a version with core mods either.
+Newly released game versions may take some time before a downgrade is available</value>
+  </data>
+  <data name="Patching_SelectVersion_CoreModsAvailable" xml:space="preserve">
+    <value>Game version {0} has core mods available, but you can also downgrade to another version with core mods</value>
+  </data>
+  <data name="Patching_SelectVersion_CoreModsUnavailable" xml:space="preserve">
+    <value>Game version {0} doesn't have core mods yet, but there are multiple versions with core mods to downgrade to</value>
+  </data>
+  <data name="Patching_CleanUpModsDisabled_Text" xml:space="preserve">
+    <value>The patching option "Clean Up Mods" is not enabled
+Leftover old mods won't be cleaned up, which can stop the game from working properly.</value>
+  </data>
+  <data name="Patching_WrongModLoader_Text" xml:space="preserve">
+    <value>Mods for game version {0} need the {1} mod loader, but you selected {2}.
+Mods won't load and you will need to repatch.</value>
+  </data>
+  <data name="Patching_NoCoreMods_Title" xml:space="preserve">
+    <value>No Core Mods</value>
+  </data>
+  <data name="Patching_NoCoreMods_Text" xml:space="preserve">
+    <value>Game version {0} doesn't have core mods yet
+Are you sure you want to continue patching?</value>
+  </data>
+  <data name="Downgrade_LoadFailed_Text" xml:space="preserve">
+    <value>Failed to load the available downgrade versions</value>
+  </data>
+  <data name="Downgrade_NotAvailable_Title" xml:space="preserve">
+    <value>Can't Downgrade</value>
+  </data>
+  <data name="Downgrade_NotAvailable_Text" xml:space="preserve">
+    <value>There is no downgrade available for {0} yet
+Newly released game versions may take some time before a downgrade is available</value>
+  </data>
+  <data name="Downgrade_Success_Title" xml:space="preserve">
+    <value>Downgrade Successful</value>
+  </data>
+  <data name="Downgrade_Success_Text" xml:space="preserve">
+    <value>You can now patch the game and install mods!</value>
+  </data>
+  <data name="Downgrade_FileDownloadFailed_Text" xml:space="preserve">
+    <value>QuestPatcher could not download the files needed to downgrade. Please check your internet connection, then try again.</value>
+  </data>
+  <data name="Downgrade_Failed_Title" xml:space="preserve">
+    <value>Downgrade Failed</value>
+  </data>
+  <data name="GameInstaller_WrongFile_Title" xml:space="preserve">
+    <value>Wrong File Selected</value>
+  </data>
+  <data name="GameInstaller_WrongFile_Text" xml:space="preserve">
+    <value>The file you selected is not an APK, please select again.</value>
+  </data>
+  <data name="GameInstaller_ObbFileType" xml:space="preserve">
+    <value>OBB Files</value>
+  </data>
+  <data name="GameInstaller_SwitchFailed_Text" xml:space="preserve">
+    <value>An unexpected error occurred while switching the game version, check the logs for details</value>
+  </data>
+  <data name="GameInstaller_InstallFailed_Text" xml:space="preserve">
+    <value>An unexpected error occurred while installing the game, check the logs for details</value>
+  </data>
+  <data name="BrowseMod_SelectedCount" xml:space="preserve">
+    <value>{0} mod(s) selected</value>
+  </data>
+  <data name="BrowseMod_NetworkError" xml:space="preserve">
+    <value>Something went wrong!
+Failed to load the mod list, please check your internet connection and try again</value>
+  </data>
+  <data name="BrowseMod_NoMods" xml:space="preserve">
+    <value>There are no mods available for game version {0} yet</value>
+  </data>
+  <data name="BrowseMod_LoadError" xml:space="preserve">
+    <value>An unexpected error occurred while loading the mod list</value>
+  </data>
+  <data name="BrowseMod_InstallError" xml:space="preserve">
+    <value>An unexpected error occurred while installing mods</value>
+  </data>
+  <data name="BrowseMod_InstallFailed_Title" xml:space="preserve">
+    <value>Install Failed</value>
+  </data>
+  <data name="BrowseMod_InstallFailed_Text" xml:space="preserve">
+    <value>Failed to install the mod {0}, check the logs for more information.</value>
+  </data>
+  <data name="BrowseMod_InstallFailed_Continue_Text" xml:space="preserve">
+    <value>Failed to install {0}, check the logs for more information.
+Continue installing the other mods?</value>
+  </data>
+  <data name="BrowseMod_FileDownloadFailed_Text" xml:space="preserve">
+    <value>QuestPatcher could not download the files needed to install {0}. Please check your internet connection, then try again.</value>
+  </data>
+  <data name="BrowseMod_Install" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="BrowseMod_Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="BrowseMod_Installed" xml:space="preserve">
+    <value>Installed</value>
+  </data>
+  <data name="BrowseMod_NotInstalled" xml:space="preserve">
+    <value>(Not installed)</value>
+  </data>
+  <data name="BrowseMod_InstalledVersion" xml:space="preserve">
+    <value>(Installed {0})</value>
+  </data>
+  <data name="Tools_SwitchVersion_Title" xml:space="preserve">
+    <value>Switch Game Version</value>
+  </data>
+  <data name="Tools_SwitchVersion_Text" xml:space="preserve">
+    <value>Switching versions deletes all mods, but your songs and models are not affected. Afterwards you can reinstall the mods for that version to keep using them.
+
+Press Continue and select the game APK and optional OBB files of the version you want to switch to</value>
+  </data>
+  <data name="Tools_NeverMind" xml:space="preserve">
+    <value>Never Mind</value>
+  </data>
+  <data name="Tools_DeleteAllMods_Title" xml:space="preserve">
+    <value>Are you sure you want to delete all mods? This can't be undone!</value>
+  </data>
+  <data name="Tools_DeleteAllMods_Text" xml:space="preserve">
+    <value>Afterwards, you can reinstall the core mods with the "Check Core Mods" button on the mod management page.
+Songs, models and other content won't be affected, and can be used again once mods matching your game version are installed.</value>
+  </data>
+  <data name="Tools_DeleteAllMods_Confirm" xml:space="preserve">
+    <value>Yes, Delete Them</value>
+  </data>
+  <data name="Tools_ExpertMode_Title" xml:space="preserve">
+    <value>Enable Expert Mode</value>
+  </data>
+  <data name="Tools_ExpertMode_Text" xml:space="preserve">
+    <value>Expert mode allows changing some advanced settings
+Changing them may cause the game to crash or mods to not load properly</value>
+  </data>
+  <data name="Tools_ExpertMode_Confirm" xml:space="preserve">
+    <value>Enable (Not Recommended)</value>
+  </data>
+  <data name="Downgrade_WindowTitle" xml:space="preserve">
+    <value>Downgrade App</value>
+  </data>
+  <data name="Downgrade_Button" xml:space="preserve">
+    <value>Downgrade</value>
+  </data>
+  <data name="Downgrade_SelectVersion" xml:space="preserve">
+    <value>Select the target version</value>
+  </data>
+  <data name="Downgrade_Refresh" xml:space="preserve">
+    <value>Refresh Versions</value>
+  </data>
+  <data name="GameInstaller_WindowTitle" xml:space="preserve">
+    <value>Install Game</value>
+  </data>
+  <data name="GameInstaller_ApkFile" xml:space="preserve">
+    <value>APK File:</value>
+  </data>
+  <data name="GameInstaller_BrowseApk" xml:space="preserve">
+    <value>Browse APK</value>
+  </data>
+  <data name="GameInstaller_ObbFiles" xml:space="preserve">
+    <value>OBB Files (Optional):</value>
+  </data>
+  <data name="GameInstaller_ObbSelectedCount" xml:space="preserve">
+    <value>{0} selected</value>
+  </data>
+  <data name="GameInstaller_SelectedObbFiles" xml:space="preserve">
+    <value>Selected OBB files:</value>
+  </data>
+  <data name="GameInstaller_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="GameInstaller_SelectObb" xml:space="preserve">
+    <value>Select OBB</value>
+  </data>
+  <data name="GameInstaller_ObbHint" xml:space="preserve">
+    <value>Note: game versions newer than 1.34.2 need their OBB files to run properly</value>
+  </data>
+  <data name="GameInstaller_Install" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="SideBarHeader_ModBrowser" xml:space="preserve">
+    <value>Mod Browser</value>
+  </data>
+  <data name="SideBarHeader_About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="BrowseMod_Title" xml:space="preserve">
+    <value>Mod Browser</value>
+  </data>
+  <data name="BrowseMod_BatchMode" xml:space="preserve">
+    <value>Batch Mode</value>
+  </data>
+  <data name="BrowseMod_Loading" xml:space="preserve">
+    <value>Loading mods...</value>
+  </data>
+  <data name="BrowseMod_SelectAll" xml:space="preserve">
+    <value>Select All (Not Recommended)</value>
+  </data>
+  <data name="BrowseMod_InstallUpdate" xml:space="preserve">
+    <value>Install/Update</value>
+  </data>
+  <data name="PatchingOption_AutoDowngrade" xml:space="preserve">
+    <value>Auto Downgrade</value>
+  </data>
+  <data name="Patching_AdvancedOptions" xml:space="preserve">
+    <value>Advanced Options</value>
+  </data>
+  <data name="PatchingOption_InstallCoreMods" xml:space="preserve">
+    <value>Install Core Mods</value>
+  </data>
+  <data name="PatchingOption_AllowDowngrade" xml:space="preserve">
+    <value>Allow Downgrade</value>
+  </data>
+  <data name="Patching_ModLoader" xml:space="preserve">
+    <value>Mod Loader</value>
+  </data>
+  <data name="VersionSelect_Title" xml:space="preserve">
+    <value>Select Version</value>
+  </data>
+  <data name="VersionSelect_SelectDowngrade" xml:space="preserve">
+    <value>Select downgrade version:</value>
+  </data>
+  <data name="VersionSelect_NoDowngrade" xml:space="preserve">
+    <value>Don't downgrade</value>
+  </data>
+  <data name="Tools_Tool_Downgrade" xml:space="preserve">
+    <value>Downgrade Game</value>
+  </data>
+  <data name="Tools_Tool_Downgrade_Description" xml:space="preserve">
+    <value>Downgrades the game using diff files. The game must be newer than 1.34.2 and not patched.</value>
+  </data>
+  <data name="Tools_Tool_SwitchVersion_Description" xml:space="preserve">
+    <value>Uninstalls the game, then installs the selected game APK.</value>
+  </data>
+  <data name="Tools_Tool_DeleteAllMods" xml:space="preserve">
+    <value>Delete All Mods</value>
+  </data>
+  <data name="Tools_Tool_DeleteAllMods_Description" xml:space="preserve">
+    <value>Useful when the game crashes on launch because of incompatible mods. Removes every mod so you can reinstall them.</value>
+  </data>
+  <data name="Tools_Option_MirrorDownload" xml:space="preserve">
+    <value>Use Download Mirror</value>
+  </data>
+  <data name="Tools_Option_MirrorDownload_Description" xml:space="preserve">
+    <value>Speeds up downloads by using a mirror (currently unavailable)</value>
+  </data>
+  <data name="Tools_Option_ExpertMode" xml:space="preserve">
+    <value>Expert Mode</value>
+  </data>
+  <data name="Tools_Option_ExpertMode_Description" xml:space="preserve">
+    <value>Allows changing some advanced settings</value>
+  </data>
+  <data name="ModList_CheckCoreMods" xml:space="preserve">
+    <value>Check Core Mods</value>
+  </data>
+  <data name="Tools_Option_ModSource" xml:space="preserve">
+    <value>Mod Browser source:</value>
+  </data>
+  <data name="Tools_Option_ModSource_BSQMods" xml:space="preserve">
+    <value>mods.bsquest.xyz (International)</value>
+  </data>
+  <data name="Tools_Option_ModSource_BSQModsCN" xml:space="preserve">
+    <value>qmods.bsaber.cn (Chinese)</value>
+  </data>
+  <data name="Prompt_Update_GitHub" xml:space="preserve">
+    <value>Download from GitHub (Recommended)</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="About_SourceCode" xml:space="preserve">
+    <value>Source Code</value>
+  </data>
+  <data name="About_OriginalSourceCode" xml:space="preserve">
+    <value>Original Project</value>
   </data>
 </root>
