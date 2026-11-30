@@ -512,6 +512,9 @@
     <data name="PatchingOption_BodyTracking" xml:space="preserve">
         <value>启用身体追踪</value>
     </data>
+    <data name="PatchingOption_MrcWorkaround" xml:space="preserve">
+        <value>启用MRC修复</value>
+    </data>
   <data name="PatchingStage_CleanUpMods" xml:space="preserve">
         <value>(7/8) 清理旧版Mod</value>
     </data>
