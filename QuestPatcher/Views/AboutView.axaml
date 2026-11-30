@@ -19,8 +19,8 @@
           <Button Command="{Binding ShowTutorial}" VerticalAlignment="Center" FontSize="12" Padding="8" Content="查看教程"/>
           <Button Command="{Binding OpenSourcePage}" VerticalAlignment="Center" FontSize="12" Padding="8" Content="开源地址"/>
           <Button Command="{Binding OpenOriginalSourcePage}" VerticalAlignment="Center" FontSize="12" Padding="8" Content="原项目地址"/>
-          <Button Command="{Binding OpenMbPage}" VerticalAlignment="Center" FontSize="12" Padding="8" Content="@MicroBlock"/>
-          <Button Command="{Binding OpenSkyQePage}" VerticalAlignment="Center" FontSize="12" Padding="8" Content="@Sky·Qe"/>
+          <Button Command="{Binding OpenQePage}" VerticalAlignment="Center" FontSize="12" Padding="8"
+                  Content="@qe201020335" />
         </StackPanel>
       </StackPanel>
     </StackPanel>

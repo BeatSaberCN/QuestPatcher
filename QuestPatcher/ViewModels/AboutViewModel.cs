@@ -10,30 +10,25 @@ namespace QuestPatcher.ViewModels
         {
             ProgressView = progressView;
         }
-        
+
         public static void ShowTutorial()
         {
             Util.OpenWebpage("https://bs.wgzeyu.com/oq-guide-qp/");
         }
-        
+
         public static void OpenSourcePage()
         {
             Util.OpenWebpage("https://github.com/BeatSaberCN/QuestPatcher");
         }
-        
+
         public static void OpenOriginalSourcePage()
         {
             Util.OpenWebpage("https://github.com/Lauriethefish/QuestPatcher");
         }
-        
-        public static void OpenMbPage()
-        {
-            Util.OpenWebpage("https://space.bilibili.com/413164365");
-        }
 
-        public static void OpenSkyQePage()
+        public static void OpenQePage()
         {
-            Util.OpenWebpage("https://space.bilibili.com/3744764");
+            Util.OpenWebpage("https://github.com/qe201020335");
         }
     }
 }
