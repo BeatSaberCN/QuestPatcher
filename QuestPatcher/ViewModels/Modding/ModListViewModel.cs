@@ -4,6 +4,7 @@ using System.Linq;
 using Avalonia.Controls;
 using QuestPatcher.Core;
 using QuestPatcher.Core.Modding;
+using QuestPatcher.Core.Utils;
 using QuestPatcher.Models;
 using QuestPatcher.Utils;
 using ReactiveUI;
@@ -15,23 +16,25 @@ namespace QuestPatcher.ViewModels.Modding
         public string Title { get; }
 
         public bool ShowBrowse { get; }
-        
-        private bool _showDownloadLocalization = true;
 
         public bool ShowDownloadLocalization
         {
-            get => _showDownloadLocalization;
+            get;
             private set
             {
-                _showDownloadLocalization = value;
+                field = value;
                 this.RaisePropertyChanged();
             }
-        }
+        } = true;
 
         public OperationLocker Locker { get; }
         public ObservableCollection<ModViewModel> DisplayedMods { get; } = new();
 
         private readonly BrowseImportManager _browseManager;
+
+        private readonly InstallManager _installManager;
+
+        private readonly Window _mainWindow;
 
         public ModListViewModel(string title, bool showBrowse, ObservableCollection<IMod> mods, ModManager modManager, InstallManager installManager, Window mainWindow, OperationLocker locker, BrowseImportManager browseManager)
         {
@@ -39,6 +42,8 @@ namespace QuestPatcher.ViewModels.Modding
             ShowBrowse = showBrowse;
             Locker = locker;
             _browseManager = browseManager;
+            _installManager = installManager;
+            _mainWindow = mainWindow;
 
             // There's probably a better way to create my ModViewModel for the mods in this ObservableCollection
             // If there if, please tell me/PR it.
@@ -48,19 +53,19 @@ namespace QuestPatcher.ViewModels.Modding
                 if (args.Action == NotifyCollectionChangedAction.Reset)
                 {
                     DisplayedMods.Clear();
-                    ShowDownloadLocalization = false;
+                    ShowDownloadLocalization = true;
                     return;
                 }
 
-                bool newItemsContainsPolyglot = false;
+                var newItemsContainsLocalization = false;
                 if (args.NewItems != null)
                 {
                     foreach (IMod mod in args.NewItems)
                     {
-                        if (mod.Id == "PolyglotInject")
+                        if (mod.Id == SharedConstants.LocalizationModId)
                         {
                             ShowDownloadLocalization = false;
-                            newItemsContainsPolyglot = true;
+                            newItemsContainsLocalization = true;
                         }
                         DisplayedMods.Add(new ModViewModel(mod, modManager, installManager, mainWindow, locker));
                     }
@@ -69,7 +74,7 @@ namespace QuestPatcher.ViewModels.Modding
                 {
                     foreach (IMod mod in args.OldItems)
                     {
-                        if (!newItemsContainsPolyglot && mod.Id == "PolyglotInject") // it may be moved so it is still in the collections
+                        if (!newItemsContainsLocalization && mod.Id == SharedConstants.LocalizationModId)
                         {
                             ShowDownloadLocalization = true;
                         }
@@ -83,7 +88,7 @@ namespace QuestPatcher.ViewModels.Modding
         {
             await _browseManager.ShowModsBrowse();
         }
-        
+
         public async void OnCheckCoreModsClick()
         {
             await _browseManager.CheckCoreMods();
@@ -91,7 +96,19 @@ namespace QuestPatcher.ViewModels.Modding
 
         public void OnDownloadLocalizationClick()
         {
-            Util.OpenWebpage("https://github.com/qe201020335/PolyglotInject/releases");
+            var version = _installManager.InstalledApp?.SemVersion;
+            if (version is null || version < SharedConstants.LoqolizerSupportVersion)
+            {
+                Util.OpenWebpage("https://github.com/qe201020335/PolyglotInject/releases");
+                return;
+            }
+
+            _ = new DialogBuilder
+            {
+                Title = "社区翻译",
+                Text = "PolyglotInject 已被 Loqolizer 替代\n\n在 更多Mod 中安装 Loqolizer 即可获得社区翻译！",
+                HideCancelButton = true
+            }.OpenDialogue(_mainWindow);
         }
     }
 }

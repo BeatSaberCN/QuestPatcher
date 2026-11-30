@@ -9,12 +9,13 @@
   <Design.DataContext>
     <moddingViewModels:ModListViewModel />
   </Design.DataContext>
-  
+
   <DockPanel>
     <Panel DockPanel.Dock="Top">
       <TextBlock FontSize="18" Text="{Binding Title}" VerticalAlignment="Center" />
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" IsVisible="{Binding ShowBrowse}" IsEnabled="{Binding Locker.IsFree}">
-        <Button VerticalAlignment="Center" IsVisible="{Binding ShowDownloadLocalization}" Command="{Binding OnDownloadLocalizationClick}" Content="下载汉化Mod"/>
+        <Button VerticalAlignment="Center" IsVisible="{Binding ShowDownloadLocalization}"
+                Command="{Binding OnDownloadLocalizationClick}" Content="下载社区翻译" />
         <Button VerticalAlignment="Center" Command="{Binding OnCheckCoreModsClick}" Content="检查核心Mod"/>
         <Button VerticalAlignment="Center" Command="{Binding OnBrowseClick}" Content="{x:Static res:Strings.Generic_Browse}"/>
       </StackPanel>
