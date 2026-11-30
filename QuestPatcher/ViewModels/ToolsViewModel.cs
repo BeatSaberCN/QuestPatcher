@@ -38,6 +38,9 @@ namespace QuestPatcher.ViewModels
                     string newCultureName = value.ToCultureInfo().Name;
                     string oldCultureName = Config.Language.ToCultureInfo().Name;
 
+                    // Update the config first so the dialog uses the new language
+                    Config.Language = value;
+
                     // If the culture name is different AND at least one of the cultures isn't English, make the change
                     // QuestPatcher doesn't differentiate between US and UK (real) English so we don't want to prompt
                     // an app reload if both are English.
@@ -45,8 +48,6 @@ namespace QuestPatcher.ViewModels
                     {
                         ShowLanguageChangeDialog();
                     }
-
-                    Config.Language = value;
                 }
             }
         }
