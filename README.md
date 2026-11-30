@@ -1,5 +1,8 @@
-# 简介
-QuestPatcher是给游戏打补丁装Mod的工具，有了它才能安装第三方Mod、才能通过Mod给游戏添加诸如自定义歌曲等功能，它的功能类似于BMBF和MBF，只不过是一个PC软件，比BMBF更简单（对于国内用户）。
+简体中文 | [English](README.en.md)
+
+# QuestPatcher
+
+QuestPatcher是给游戏打补丁装Mod的工具，有了它才能安装第三方Mod、才能通过Mod给游戏添加诸如自定义歌曲等功能，它的功能类似于BMBF和MBF，只不过是一个PC软件。
 ![QP](https://github.com/WGzeyu/BeatSaberGuide/blob/pages/oq-guide/img/qp-mod.png)
 
 该版本是给BeatSaber专用的修改版本，其修改的内容如下
@@ -14,10 +17,11 @@ QuestPatcher是给游戏打补丁装Mod的工具，有了它才能安装第三�
 - 8.浏览和安装更多Mod
 - 9.修复某些Bug
 
-# 如何下载
-| 下载方式           | 下载链接                                                                      |
-|----------------|---------------------------------------------------------------------------|
-| Github Release | [ Releases ](https://github.com/BeatSaberCN/QuestPatcher/releases/latest) |
-| Github Actions | [ Github Actions ](https://github.com/BeatSaberCN/QuestPatcher/actions)   |
+## 如何下载
 
-Thanks for using!
+| 下载方式       | 下载链接                                                                  |
+|----------------|---------------------------------------------------------------------------|
+| GitHub Release | [ Releases ](https://github.com/BeatSaberCN/QuestPatcher/releases/latest) |
+| GitHub Actions | [ GitHub Actions ](https://github.com/BeatSaberCN/QuestPatcher/actions)   |
+
+感谢使用!
