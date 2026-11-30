@@ -26,10 +26,6 @@
           <TextBlock VerticalAlignment="Center" FontSize="12">卸载游戏，然后安装指定的游戏APK</TextBlock>
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="10">
-          <Button Command="{Binding InstallServerSwitcher}" IsEnabled="{Binding Locker.IsFree}">安装Icey</Button>
-          <TextBlock VerticalAlignment="Center" FontSize="12">将Icey安装到Quest</TextBlock>
-        </StackPanel>
-        <StackPanel Orientation="Horizontal" Spacing="10">
           <Button Command="{Binding UninstallApp}" IsEnabled="{Binding Locker.IsFree}" Content="{x:Static res:Strings.Tools_Tool_UninstallApp}"/>
           <TextBlock VerticalAlignment="Center" FontSize="12" Text="{x:Static res:Strings.Tools_Tool_UninstallApp_Description}"/>
         </StackPanel>
