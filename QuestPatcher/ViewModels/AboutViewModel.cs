@@ -6,6 +6,9 @@ namespace QuestPatcher.ViewModels
     {
         public ProgressViewModel ProgressView { get; }
 
+        // The tutorial is only for the Chinese community
+        public bool ShowTutorialButton { get; } = Util.IsUiSimplifiedChinese;
+
         public AboutViewModel(ProgressViewModel progressView)
         {
             ProgressView = progressView;

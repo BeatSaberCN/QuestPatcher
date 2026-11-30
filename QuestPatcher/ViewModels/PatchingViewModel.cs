@@ -114,7 +114,7 @@ namespace QuestPatcher.ViewModels
                 Log.Debug("Multiple versions available, asking to select version");
                 var versions = new List<AppDiff?>(downgrades);
                 versions.Insert(0, null);
-                string message1 = $"当前游戏版本 {curVer}";
+                string message1 = string.Format(Strings.Patching_CurrentVersion, curVer);
                 return await VersionSelectViewModel.ShowDialog(_mainWindow, versions, message1);
             }
 
@@ -129,9 +129,8 @@ namespace QuestPatcher.ViewModels
                 Log.Warning("No core mods and no moddable downgrades available for {Version}", curVer);
                 var dialog = new DialogBuilder
                 {
-                    Title = "暂无可用版本",
-                    Text = $"当前游戏版本 {apk.Version} 暂时还没有可用的核心MOD,\n" +
-                           "也暂时没有有核心Mod的降级版本\n刚刚更新的最新版游戏可能需要一些时间才会有可用降级",
+                    Title = Strings.Patching_NoVersionAvailable_Title,
+                    Text = string.Format(Strings.Patching_NoVersionAvailable_Text, apk.Version),
                     HideCancelButton = true
                 };
 
@@ -155,8 +154,8 @@ namespace QuestPatcher.ViewModels
             // let user select a moddable version
             Log.Debug("Multiple moddable versions available, asking to select version");
             string message = coreAvailableForCur
-                ? $"当前游戏版本 {apk.Version} 有可用的核心MOD，但也可以选择降级到其他有核心Mod的版本"
-                : $"当前游戏版本 {apk.Version} 暂时还没有可用的核心MOD，但有多个有核心Mod的版本可以降级";
+                ? string.Format(Strings.Patching_SelectVersion_CoreModsAvailable, apk.Version)
+                : string.Format(Strings.Patching_SelectVersion_CoreModsUnavailable, apk.Version);
             return await VersionSelectViewModel.ShowDialog(_mainWindow, moddable, message);
         }
 
@@ -175,8 +174,8 @@ namespace QuestPatcher.ViewModels
             {
                 var builder = new DialogBuilder
                 {
-                    Title = "清理Mod", 
-                    Text = "补丁选项 “清理Mod” 未启用\n这会跳过清理残留的旧版Mod导致游戏无法正常运行。"
+                    Title = Strings.PatchingOption_CleanUpMods,
+                    Text = Strings.Patching_CleanUpModsDisabled_Text
                 };
                 
                 builder.OkButton.Text = Strings.Generic_ContinueAnyway;
@@ -194,18 +193,18 @@ namespace QuestPatcher.ViewModels
                 string? text = null;
                 if (modLoader == ModLoader.QuestLoader && apkSemVer > SharedConstants.BeatSaberLastQuestLoaderVersion)
                 {
-                    text = $"当前游戏版本 {apkSemVer.BaseVersion()} 的Mod需要 Scotland2 Mod注入器，而您选择了 QuestLoader。\n这会导致Mod无法加载并且需要重新打补丁。";
+                    text = string.Format(Strings.Patching_WrongModLoader_Text, apkSemVer.BaseVersion(), "Scotland2", "QuestLoader");
                 }
                 else if (modLoader == ModLoader.Scotland2 && apkSemVer <= SharedConstants.BeatSaberLastQuestLoaderVersion)
                 {
-                    text = $"当前游戏版本 {apkSemVer.BaseVersion()} 的Mod需要 QuestLoader Mod注入器，而您选择了 Scotland2。\n这会导致Mod无法加载并且需要重新打补丁。";
+                    text = string.Format(Strings.Patching_WrongModLoader_Text, apkSemVer.BaseVersion(), "QuestLoader", "Scotland2");
                 }
 
                 if (text != null)
                 {
                     var builder = new DialogBuilder
                     {
-                        Title = "不匹配的Mod注入器",
+                        Title = Strings.Mod_ModLoaderMismatch_Title,
                         Text = text
                     };
                 
@@ -297,7 +296,7 @@ namespace QuestPatcher.ViewModels
                     Log.Warning("Trying to patch game without available core mods!");
                     var builder = new DialogBuilder
                     {
-                        Title = "没有核心MOD", Text = $"当前游戏版本 {version} 暂时还没有可用的核心MOD\n确定要继续打补丁吗？"
+                        Title = Strings.Patching_NoCoreMods_Title, Text = string.Format(Strings.Patching_NoCoreMods_Text, version)
                     };
 
                     builder.OkButton.Text = Strings.Generic_ContinueAnyway;

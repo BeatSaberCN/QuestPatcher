@@ -6,6 +6,7 @@ using System.Threading;
 using QuestPatcher.Core.ModBrowser.Models;
 using QuestPatcher.Core.Modding;
 using QuestPatcher.Models;
+using QuestPatcher.Resources;
 using ReactiveUI;
 using Serilog;
 
@@ -22,7 +23,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
         public string Id => Mod.Id;
         public string Name => Mod.Name;
         public string Description => Mod.Description;
-        public string Author => $"(作者: {Mod.Author})";
+        public string Author => string.Format(Strings.Mod_Author, Mod.Author);
         public string Version => Mod.VersionString;
 
         private bool _isChecked;
@@ -38,7 +39,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
             }
         }
 
-        private string _installButtonText = "安装";
+        private string _installButtonText = Strings.BrowseMod_Install;
 
         public string InstallButtonText
         {
@@ -54,7 +55,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
         
         public bool ShouldEnableButton => _locker.IsFree && !IsLatestInstalled;
         
-        public string InstalledVersionText => _installedMod == null ? "(未安装)" : $"(已安装 {_installedMod.Version})";
+        public string InstalledVersionText => _installedMod == null ? Strings.BrowseMod_NotInstalled : string.Format(Strings.BrowseMod_InstalledVersion, _installedMod.Version);
 
         private readonly object _installedModLock = new();
         private IMod? _installedMod;
@@ -103,7 +104,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
 
                 current = _installedMod;
 
-                InstallButtonText = current == null ? "安装" : (Mod.Version > current.Version ? "更新" : "已安装");
+                InstallButtonText = current == null ? Strings.BrowseMod_Install : (Mod.Version > current.Version ? Strings.BrowseMod_Update : Strings.BrowseMod_Installed);
                 this.RaisePropertyChanged(nameof(ShouldEnableButton));
                 this.RaisePropertyChanged(nameof(IsLatestInstalled));
                 this.RaisePropertyChanged(nameof(InstalledVersionText));

@@ -9,6 +9,7 @@ using QuestPatcher.Core.Downgrading;
 using QuestPatcher.Core.Downgrading.Models;
 using QuestPatcher.Core.Models;
 using QuestPatcher.Models;
+using QuestPatcher.Resources;
 using ReactiveUI;
 using Serilog;
 
@@ -84,8 +85,8 @@ namespace QuestPatcher.ViewModels
                 IsLoading = false;
                 var dialog = new DialogBuilder
                 {
-                    Title = "出错了",
-                    Text = "无法加载可用的降级版本",
+                    Title = Strings.Generic_Error,
+                    Text = Strings.Downgrade_LoadFailed_Text,
                     HideCancelButton = true
                 };
                 dialog.WithException(e);
@@ -99,8 +100,8 @@ namespace QuestPatcher.ViewModels
                 IsLoading = false;
                 var dialog = new DialogBuilder
                 {
-                    Title = "无法降级",
-                    Text = $"{_installManager.InstalledApp?.Version ?? "null"} 暂无可用的降级版本\n刚刚更新的最新版游戏可能需要一些时间才会有可用降级",
+                    Title = Strings.Downgrade_NotAvailable_Title,
+                    Text = string.Format(Strings.Downgrade_NotAvailable_Text, _installManager.InstalledApp?.Version ?? "null"),
                     HideCancelButton = true
                 };
                 _ = dialog.OpenDialogue(_mainWindow);
@@ -139,7 +140,7 @@ namespace QuestPatcher.ViewModels
                 bool result = await _downgradeManger.DowngradeApp(SelectedPath);
                 if (result)
                 {
-                    dialog = new DialogBuilder { Title = "降级成功", Text = "现在可以给游戏打补丁装Mod了！", HideCancelButton = true };
+                    dialog = new DialogBuilder { Title = Strings.Downgrade_Success_Title, Text = Strings.Downgrade_Success_Text, HideCancelButton = true };
                 }
             }
             catch (FileDownloadFailedException e)
@@ -148,8 +149,8 @@ namespace QuestPatcher.ViewModels
 
                 dialog = new DialogBuilder
                 {
-                    Title = "无法下载文件",
-                    Text = "QuestPatcher 无法下载降级所需的文件。请检查您的互联网连接，然后重试。",
+                    Title = Strings.Patching_FileDownloadFailed_Title,
+                    Text = Strings.Downgrade_FileDownloadFailed_Text,
                     HideCancelButton = true
                 };
             }
@@ -158,8 +159,8 @@ namespace QuestPatcher.ViewModels
                 Log.Error(e, "Downgrade failed with exception: {Exception}", e.Message);
                 dialog = new DialogBuilder
                 {
-                    Title = "降级失败",
-                    Text = "检查日志以获取更多信息",
+                    Title = Strings.Downgrade_Failed_Title,
+                    Text = Strings.Generic_CheckLogs,
                     HideCancelButton = true
                 };
                 

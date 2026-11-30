@@ -91,7 +91,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
             }
         }
         
-        public string SelectedModsCountText => _selectedMods.Count == 0 ? "" : $"已选择 {_selectedMods.Count} 个Mod";
+        public string SelectedModsCountText => _selectedMods.Count == 0 ? "" : string.Format(Strings.BrowseMod_SelectedCount, _selectedMods.Count);
         
         public bool IsAllModsSelected
         {
@@ -149,11 +149,11 @@ namespace QuestPatcher.ViewModels.ModBrowser
                 if (mods == null)
                 {
                     // network error
-                    SetListState(ModListState.LoadError, "出错了！\n无法加载Mod列表，请检查网络连接并重试");
+                    SetListState(ModListState.LoadError, Strings.BrowseMod_NetworkError);
                 }
                 else if (mods.Count == 0)
                 {
-                    SetListState(ModListState.Empty, $"当前游戏版本 {version} 暂无可用Mod");
+                    SetListState(ModListState.Empty, string.Format(Strings.BrowseMod_NoMods, version));
                 }
                 else
                 {
@@ -170,7 +170,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
             {
                 // unexpected error
                 Log.Error("Unexpected error when loading mods: {Message}", e.Message);
-                SetListState(ModListState.LoadError, "加载Mod列表时发生了意外错误", e);
+                SetListState(ModListState.LoadError, Strings.BrowseMod_LoadError, e);
             }
             finally
             {
@@ -320,7 +320,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
             catch (Exception e)
             {
                 Log.Error(e, "Failed to install selected mods: {Message}", e.Message);
-                var dialog = new DialogBuilder { Title = "出错了！", Text = "安装Mod时发生了意料之外错误", HideCancelButton = true };
+                var dialog = new DialogBuilder { Title = Strings.Generic_Error, Text = Strings.BrowseMod_InstallError, HideCancelButton = true };
                 dialog.WithException(e);
                 await dialog.OpenDialogue(_window);
                 return false;
@@ -345,15 +345,15 @@ namespace QuestPatcher.ViewModels.ModBrowser
                 DialogBuilder dialog;
                 if (isSingle)
                 {
-                    dialog = new DialogBuilder { Title = "安装失败", Text = $"无法安装Mod {mod.Name}，检查日志以获取更多信息。" };
+                    dialog = new DialogBuilder { Title = Strings.BrowseMod_InstallFailed_Title, Text = string.Format(Strings.BrowseMod_InstallFailed_Text, mod.Name) };
                 }
                 else
                 {
                     dialog = new DialogBuilder
                     {
-                        Title = "安装失败", Text = $"无法安装 {mod.Name}，检查日志以获取更多信息。\n要继续安装其他Mod吗？"
+                        Title = Strings.BrowseMod_InstallFailed_Title, Text = string.Format(Strings.BrowseMod_InstallFailed_Continue_Text, mod.Name)
                     };
-                    dialog.OkButton.Text = "继续";
+                    dialog.OkButton.Text = Strings.Generic_Continue;
                 }
 
                 return await dialog.OpenDialogue(_window);
@@ -397,8 +397,8 @@ namespace QuestPatcher.ViewModels.ModBrowser
                 Log.Error(e, "Failed to download files when installing mod {Mod}: {Message}", mod.Name, e.Message);
                 var dialog = new DialogBuilder
                 {
-                    Title = "无法下载文件",
-                    Text = $"QuestPatcher 无法下载安装 {mod.Name} 所需的文件。请检查您的互联网连接，然后重试。",
+                    Title = Strings.Patching_FileDownloadFailed_Title,
+                    Text = string.Format(Strings.BrowseMod_FileDownloadFailed_Text, mod.Name),
                     HideCancelButton = true
                 };
                 await dialog.OpenDialogue(_window);

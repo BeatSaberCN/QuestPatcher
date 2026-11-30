@@ -234,7 +234,10 @@
 请检查你的 Quest 是否插入了电脑, 并且是否已按照 SideQuest 安装说明设置开发人员模式。</value>
     </data>
     <data name="Prompt_AdbDisconnect_NoDevice_SideQuest" xml:space="preserve">
-        <value>SideQuest 安装说明</value>
+        <value>BeatSaber新手教程</value>
+    </data>
+    <data name="Prompt_AdbDisconnect_NoDevice_SideQuest_Link" xml:space="preserve">
+        <value>https://bs.wgzeyu.com/oq-guide-qp/</value>
     </data>
     <data name="Prompt_AdbDisconnect_Offline_Title" xml:space="preserve">
         <value>设备离线</value>
@@ -541,5 +544,449 @@
     </data>
     <data name="Mod_DependencyConflict_Detail" xml:space="preserve">
         <value>{0}依赖于{1}版本范围的{2}，然而正要安装的{2}在升级到{3}后将不再属于该范围，无法兼容{0}。</value>
+    </data>
+    <data name="Prompt_Update_Title" xml:space="preserve">
+        <value>有更新！</value>
+    </data>
+    <data name="Prompt_Update_Text" xml:space="preserve">
+        <value>**不更新软件，可能会遇到未知问题，强烈建议更新至最新版**
+同时，非最新版本将不受支持且不保证没有安全问题
+
+您的版本 - v{0}
+最新版本 - v{1}</value>
+    </data>
+    <data name="Prompt_UpdateCheckFailed_Title" xml:space="preserve">
+        <value>检查更新失败</value>
+    </data>
+    <data name="Prompt_UpdateCheckFailed_Text" xml:space="preserve">
+        <value>请手动检查更新</value>
+    </data>
+    <data name="Prompt_MissingCrc_Title" xml:space="preserve">
+        <value>CRC数据缺失</value>
+    </data>
+    <data name="Prompt_MissingCrc_Text" xml:space="preserve">
+        <value>由于CRC数据缺失无法校验文件
+{0}
+要继续降级吗？</value>
+    </data>
+    <data name="Loading_GameNotInstalled_Title" xml:space="preserve">
+        <value>尚未安装BeatSaber</value>
+    </data>
+    <data name="Loading_GameNotInstalled_Text" xml:space="preserve">
+        <value>请先安装正版BeatSaber！</value>
+    </data>
+    <data name="Loading_GameNotInstalled_InstallApk" xml:space="preserve">
+        <value>安装APK</value>
+    </data>
+    <data name="Loading_GameCracked_Title" xml:space="preserve">
+        <value>非原版BeatSaber！</value>
+    </data>
+    <data name="Loading_GameCracked_Text" xml:space="preserve">
+        <value>检测到已安装的BeatSaber版本可能存在异常，
+你安装的游戏有可能是盗版，QuestPatcher不兼容盗版，请支持正版！</value>
+    </data>
+    <data name="Loading_GameCracked_Uninstall" xml:space="preserve">
+        <value>卸载当前版本</value>
+    </data>
+    <data name="Generic_InstallComplete" xml:space="preserve">
+        <value>安装已完成！</value>
+    </data>
+    <data name="GameInstaller_Complete_Text" xml:space="preserve">
+        <value>点击“好的”以重启QuestPatcher</value>
+    </data>
+    <data name="Generic_Error" xml:space="preserve">
+        <value>出错了！</value>
+    </data>
+    <data name="InstallApk_Starting_Title" xml:space="preserve">
+        <value>即将开始安装</value>
+    </data>
+    <data name="InstallApk_Starting_Text" xml:space="preserve">
+        <value>安装可能需要两分钟左右，该过程中将暂时无法点击软件窗口，请耐心等待，
+点击下方“好的”按钮，即可开始安装。</value>
+    </data>
+    <data name="BrowseImport_CorruptQmod" xml:space="preserve">
+        <value>qmod文件可能损坏</value>
+    </data>
+    <data name="BrowseImport_UnknownFileType" xml:space="preserve">
+        <value>未知文件类型 {0}</value>
+    </data>
+    <data name="CoreMods_AllInstalled_Title" xml:space="preserve">
+        <value>核心Mod安装正确！</value>
+    </data>
+    <data name="CoreMods_AllInstalled_Text" xml:space="preserve">
+        <value>恭喜你，你已经装好了核心Mod！</value>
+    </data>
+    <data name="CoreMods_CheckFailed_Title" xml:space="preserve">
+        <value>无法检查核心Mod</value>
+    </data>
+    <data name="CoreMods_CheckFailed_Text" xml:space="preserve">
+        <value>检查核心Mod时发生了意料之外的错误</value>
+    </data>
+    <data name="CoreMods_NotAvailable_Title" xml:space="preserve">
+        <value>未找到该版本的核心Mod！</value>
+    </data>
+    <data name="CoreMods_NotAvailable_Text" xml:space="preserve">
+        <value>你当前安装的游戏版本为{0}，但核心Mod还没有更新，还没有适配该版本，所以无法安装核心Mod。
+你可以先降级游戏再重新打补丁装Mod。
+如需降级请在工具页面点击 “一键降级”</value>
+    </data>
+    <data name="CoreMods_NotAvailable_GotIt" xml:space="preserve">
+        <value>我知道了！</value>
+    </data>
+    <data name="CoreMods_NotAvailable_InstallAnyway" xml:space="preserve">
+        <value>仍然安装</value>
+    </data>
+    <data name="CoreMods_Missing_Title" xml:space="preserve">
+        <value>缺失核心Mod</value>
+    </data>
+    <data name="CoreMods_Missing_Text" xml:space="preserve">
+        <value>你缺少了必须要安装的一些核心Mod，这会导致许多第三方Mod无法运行，因为他们均依赖核心Mod。
+而自定义歌曲等基础功能，也是由核心Mod来实现的。
+是否补全核心Mod？</value>
+    </data>
+    <data name="CoreMods_Missing_Install" xml:space="preserve">
+        <value>帮我补全</value>
+    </data>
+    <data name="CoreMods_InstallFailed_Text" xml:space="preserve">
+        <value>安装核心Mod时发生了意料之外的错误</value>
+    </data>
+    <data name="Mod_ModLoaderMismatch_Title" xml:space="preserve">
+        <value>不匹配的Mod注入器</value>
+    </data>
+    <data name="Generic_CheckLogs" xml:space="preserve">
+        <value>检查日志以获取更多信息</value>
+    </data>
+    <data name="PatchingOption_CleanUpMods" xml:space="preserve">
+        <value>清理Mod</value>
+    </data>
+    <data name="Patching_CurrentVersion" xml:space="preserve">
+        <value>当前游戏版本 {0}</value>
+    </data>
+    <data name="Patching_NoVersionAvailable_Title" xml:space="preserve">
+        <value>暂无可用版本</value>
+    </data>
+    <data name="Patching_NoVersionAvailable_Text" xml:space="preserve">
+        <value>当前游戏版本 {0} 暂时还没有可用的核心MOD,
+也暂时没有有核心Mod的降级版本
+刚刚更新的最新版游戏可能需要一些时间才会有可用降级</value>
+    </data>
+    <data name="Patching_SelectVersion_CoreModsAvailable" xml:space="preserve">
+        <value>当前游戏版本 {0} 有可用的核心MOD，但也可以选择降级到其他有核心Mod的版本</value>
+    </data>
+    <data name="Patching_SelectVersion_CoreModsUnavailable" xml:space="preserve">
+        <value>当前游戏版本 {0} 暂时还没有可用的核心MOD，但有多个有核心Mod的版本可以降级</value>
+    </data>
+    <data name="Patching_CleanUpModsDisabled_Text" xml:space="preserve">
+        <value>补丁选项 “清理Mod” 未启用
+这会跳过清理残留的旧版Mod导致游戏无法正常运行。</value>
+    </data>
+    <data name="Patching_WrongModLoader_Text" xml:space="preserve">
+        <value>当前游戏版本 {0} 的Mod需要 {1} Mod注入器，而您选择了 {2}。
+这会导致Mod无法加载并且需要重新打补丁。</value>
+    </data>
+    <data name="Patching_NoCoreMods_Title" xml:space="preserve">
+        <value>没有核心MOD</value>
+    </data>
+    <data name="Patching_NoCoreMods_Text" xml:space="preserve">
+        <value>当前游戏版本 {0} 暂时还没有可用的核心MOD
+确定要继续打补丁吗？</value>
+    </data>
+    <data name="Downgrade_LoadFailed_Text" xml:space="preserve">
+        <value>无法加载可用的降级版本</value>
+    </data>
+    <data name="Downgrade_NotAvailable_Title" xml:space="preserve">
+        <value>无法降级</value>
+    </data>
+    <data name="Downgrade_NotAvailable_Text" xml:space="preserve">
+        <value>{0} 暂无可用的降级版本
+刚刚更新的最新版游戏可能需要一些时间才会有可用降级</value>
+    </data>
+    <data name="Downgrade_Success_Title" xml:space="preserve">
+        <value>降级成功</value>
+    </data>
+    <data name="Downgrade_Success_Text" xml:space="preserve">
+        <value>现在可以给游戏打补丁装Mod了！</value>
+    </data>
+    <data name="Downgrade_FileDownloadFailed_Text" xml:space="preserve">
+        <value>QuestPatcher 无法下载降级所需的文件。请检查您的互联网连接，然后重试。</value>
+    </data>
+    <data name="Downgrade_Failed_Title" xml:space="preserve">
+        <value>降级失败</value>
+    </data>
+    <data name="GameInstaller_WrongFile_Title" xml:space="preserve">
+        <value>你选择的文件有误</value>
+    </data>
+    <data name="GameInstaller_WrongFile_Text" xml:space="preserve">
+        <value>你选择的文件有误，请重新选择。</value>
+    </data>
+    <data name="GameInstaller_ObbFileType" xml:space="preserve">
+        <value>Obb 文件</value>
+    </data>
+    <data name="GameInstaller_SwitchFailed_Text" xml:space="preserve">
+        <value>更换版本的过程中发生了意料之外的错误，检查日志以获取详细信息</value>
+    </data>
+    <data name="GameInstaller_InstallFailed_Text" xml:space="preserve">
+        <value>在安装游戏时发生了意料之外的错误，检查日志以获取详细信息</value>
+    </data>
+    <data name="BrowseMod_SelectedCount" xml:space="preserve">
+        <value>已选择 {0} 个Mod</value>
+    </data>
+    <data name="BrowseMod_NetworkError" xml:space="preserve">
+        <value>出错了！
+无法加载Mod列表，请检查网络连接并重试</value>
+    </data>
+    <data name="BrowseMod_NoMods" xml:space="preserve">
+        <value>当前游戏版本 {0} 暂无可用Mod</value>
+    </data>
+    <data name="BrowseMod_LoadError" xml:space="preserve">
+        <value>加载Mod列表时发生了意外错误</value>
+    </data>
+    <data name="BrowseMod_InstallError" xml:space="preserve">
+        <value>安装Mod时发生了意料之外错误</value>
+    </data>
+    <data name="BrowseMod_InstallFailed_Title" xml:space="preserve">
+        <value>安装失败</value>
+    </data>
+    <data name="BrowseMod_InstallFailed_Text" xml:space="preserve">
+        <value>无法安装Mod {0}，检查日志以获取更多信息。</value>
+    </data>
+    <data name="BrowseMod_InstallFailed_Continue_Text" xml:space="preserve">
+        <value>无法安装 {0}，检查日志以获取更多信息。
+要继续安装其他Mod吗？</value>
+    </data>
+    <data name="BrowseMod_FileDownloadFailed_Text" xml:space="preserve">
+        <value>QuestPatcher 无法下载安装 {0} 所需的文件。请检查您的互联网连接，然后重试。</value>
+    </data>
+    <data name="BrowseMod_Install" xml:space="preserve">
+        <value>安装</value>
+    </data>
+    <data name="BrowseMod_Update" xml:space="preserve">
+        <value>更新</value>
+    </data>
+    <data name="BrowseMod_Installed" xml:space="preserve">
+        <value>已安装</value>
+    </data>
+    <data name="BrowseMod_NotInstalled" xml:space="preserve">
+        <value>(未安装)</value>
+    </data>
+    <data name="BrowseMod_InstalledVersion" xml:space="preserve">
+        <value>(已安装 {0})</value>
+    </data>
+    <data name="Tools_SwitchVersion_Title" xml:space="preserve">
+        <value>更换游戏版本</value>
+    </data>
+    <data name="Tools_SwitchVersion_Text" xml:space="preserve">
+        <value>换版本会删除所有的Mod，但不会影响您的歌曲、模型资源。降级完成后您可以把对应版本的Mod重新装回去，即可继续使用这些资源。
+
+点击继续并选择目标版本的游戏APK和可选OBB即可完成更换版本</value>
+    </data>
+    <data name="Tools_NeverMind" xml:space="preserve">
+        <value>算了，我再想想</value>
+    </data>
+    <data name="Tools_DeleteAllMods_Title" xml:space="preserve">
+        <value>你确定要删除所有Mod吗？此操作不可恢复!</value>
+    </data>
+    <data name="Tools_DeleteAllMods_Text" xml:space="preserve">
+        <value>删除后，你可以通过Mod管理页面的“检查核心Mod”按钮来重新安装核心Mod，
+ 歌曲、模型等资源不会受到任何影响，在装好版本匹配的Mod之后即可继续使用。</value>
+    </data>
+    <data name="Tools_DeleteAllMods_Confirm" xml:space="preserve">
+        <value>好的，删掉</value>
+    </data>
+    <data name="Tools_ExpertMode_Title" xml:space="preserve">
+        <value>启用专家模式</value>
+    </data>
+    <data name="Tools_ExpertMode_Text" xml:space="preserve">
+        <value>专家模式允许更改一些高级设置
+更改这些设置可能会导致游戏黑屏崩溃或Mod无法正常加载</value>
+    </data>
+    <data name="Tools_ExpertMode_Confirm" xml:space="preserve">
+        <value>启用(不推荐)</value>
+    </data>
+    <data name="Downgrade_WindowTitle" xml:space="preserve">
+        <value>降级应用</value>
+    </data>
+    <data name="Downgrade_Button" xml:space="preserve">
+        <value>一键降级</value>
+    </data>
+    <data name="Downgrade_SelectVersion" xml:space="preserve">
+        <value>选择目标版本</value>
+    </data>
+    <data name="Downgrade_Refresh" xml:space="preserve">
+        <value>刷新版本</value>
+    </data>
+    <data name="GameInstaller_WindowTitle" xml:space="preserve">
+        <value>安装游戏</value>
+    </data>
+    <data name="GameInstaller_ApkFile" xml:space="preserve">
+        <value>APK文件:</value>
+    </data>
+    <data name="GameInstaller_BrowseApk" xml:space="preserve">
+        <value>浏览APK</value>
+    </data>
+    <data name="GameInstaller_ObbFiles" xml:space="preserve">
+        <value>Obb文件(可选):</value>
+    </data>
+    <data name="GameInstaller_ObbSelectedCount" xml:space="preserve">
+        <value>已选择 {0} 个</value>
+    </data>
+    <data name="GameInstaller_SelectedObbFiles" xml:space="preserve">
+        <value>已选择的Obb文件:</value>
+    </data>
+    <data name="GameInstaller_None" xml:space="preserve">
+        <value>无</value>
+    </data>
+    <data name="GameInstaller_SelectObb" xml:space="preserve">
+        <value>选择Obb</value>
+    </data>
+    <data name="GameInstaller_ObbHint" xml:space="preserve">
+        <value>提示：1.34.2以上版本的游戏需要Obb文件才能正常运行</value>
+    </data>
+    <data name="GameInstaller_Install" xml:space="preserve">
+        <value>安装</value>
+    </data>
+    <data name="SideBarHeader_ModBrowser" xml:space="preserve">
+        <value>更多Mod</value>
+    </data>
+    <data name="SideBarHeader_About" xml:space="preserve">
+        <value>教程 &amp; 关于</value>
+    </data>
+    <data name="BrowseMod_Title" xml:space="preserve">
+        <value>更多Mod</value>
+    </data>
+    <data name="BrowseMod_BatchMode" xml:space="preserve">
+        <value>批量操作</value>
+    </data>
+    <data name="BrowseMod_Loading" xml:space="preserve">
+        <value>Mod加载中...</value>
+    </data>
+    <data name="BrowseMod_SelectAll" xml:space="preserve">
+        <value>全选 (不推荐)</value>
+    </data>
+    <data name="BrowseMod_InstallUpdate" xml:space="preserve">
+        <value>安装/更新</value>
+    </data>
+    <data name="PatchingOption_AutoDowngrade" xml:space="preserve">
+        <value>自动降级</value>
+    </data>
+    <data name="Patching_AdvancedOptions" xml:space="preserve">
+        <value>高级设置</value>
+    </data>
+    <data name="PatchingOption_InstallCoreMods" xml:space="preserve">
+        <value>安装核心Mod</value>
+    </data>
+    <data name="PatchingOption_AllowDowngrade" xml:space="preserve">
+        <value>允许降级</value>
+    </data>
+    <data name="Patching_ModLoader" xml:space="preserve">
+        <value>Mod注入器</value>
+    </data>
+    <data name="VersionSelect_Title" xml:space="preserve">
+        <value>选择版本</value>
+    </data>
+    <data name="VersionSelect_SelectDowngrade" xml:space="preserve">
+        <value>选择降级版本:</value>
+    </data>
+    <data name="VersionSelect_NoDowngrade" xml:space="preserve">
+        <value>不降级</value>
+    </data>
+    <data name="Tools_Tool_Downgrade" xml:space="preserve">
+        <value>一键降级</value>
+    </data>
+    <data name="Tools_Tool_Downgrade_Description" xml:space="preserve">
+        <value>通过差异文件来降级游戏，游戏必须为1.34.2以上版本并且未打补丁</value>
+    </data>
+    <data name="Tools_Tool_SwitchVersion_Description" xml:space="preserve">
+        <value>卸载游戏，然后安装指定的游戏APK</value>
+    </data>
+    <data name="Tools_Tool_DeleteAllMods" xml:space="preserve">
+        <value>删除所有Mod</value>
+    </data>
+    <data name="Tools_Tool_DeleteAllMods_Description" xml:space="preserve">
+        <value>可用于解决Mod出现兼容问题等原因导致的游戏闪退无法打开。把Mod删干净，重新装Mod。</value>
+    </data>
+    <data name="Tools_Option_MirrorDownload" xml:space="preserve">
+        <value>使用下载镜像</value>
+    </data>
+    <data name="Tools_Option_MirrorDownload_Description" xml:space="preserve">
+        <value>通过镜像来加速内容下载 (暂不可用)</value>
+    </data>
+    <data name="Tools_Option_ExpertMode" xml:space="preserve">
+        <value>专家模式</value>
+    </data>
+    <data name="Tools_Option_ExpertMode_Description" xml:space="preserve">
+        <value>允许更改一些高级设置</value>
+    </data>
+    <data name="ModList_CheckCoreMods" xml:space="preserve">
+        <value>检查核心Mod</value>
+    </data>
+    <data name="Tools_Option_ModSource" xml:space="preserve">
+        <value>更多Mod数据源:</value>
+    </data>
+    <data name="Tools_Option_ModSource_BSQMods" xml:space="preserve">
+        <value>mods.bsquest.xyz (国际)</value>
+    </data>
+    <data name="Tools_Option_ModSource_BSQModsCN" xml:space="preserve">
+        <value>qmods.bsaber.cn (中文)</value>
+    </data>
+    <data name="Prompt_Update_GitHub" xml:space="preserve">
+        <value>进入GitHub下载(推荐)</value>
+    </data>
+    <data name="About_Title" xml:space="preserve">
+        <value>教程/关于</value>
+    </data>
+    <data name="About_SourceCode" xml:space="preserve">
+        <value>开源地址</value>
+    </data>
+    <data name="About_OriginalSourceCode" xml:space="preserve">
+        <value>原项目地址</value>
+    </data>
+    <data name="FileCopy_QosmeticsSaber_Singular" xml:space="preserve">
+        <value>自定义光剑（.qsaber）</value>
+    </data>
+    <data name="FileCopy_QosmeticsSaber_Plural" xml:space="preserve">
+        <value>自定义光剑（.qsaber）</value>
+    </data>
+    <data name="FileCopy_QosmeticsNote_Singular" xml:space="preserve">
+        <value>自定义方块（.qbloq）</value>
+    </data>
+    <data name="FileCopy_QosmeticsNote_Plural" xml:space="preserve">
+        <value>自定义方块（.qbloq）</value>
+    </data>
+    <data name="FileCopy_QosmeticsWall_Singular" xml:space="preserve">
+        <value>自定义墙壁（.qwall）</value>
+    </data>
+    <data name="FileCopy_QosmeticsWall_Plural" xml:space="preserve">
+        <value>自定义墙壁（.qwall）</value>
+    </data>
+    <data name="FileCopy_PillowTexture_Singular" xml:space="preserve">
+        <value>枕头材质</value>
+    </data>
+    <data name="FileCopy_PillowTexture_Plural" xml:space="preserve">
+        <value>枕头材质</value>
+    </data>
+    <data name="FileCopy_PillowConstellation_Singular" xml:space="preserve">
+        <value>枕头形状</value>
+    </data>
+    <data name="FileCopy_PillowConstellation_Plural" xml:space="preserve">
+        <value>枕头形状</value>
+    </data>
+    <data name="FileCopy_Whacker_Singular" xml:space="preserve">
+        <value>光剑（.whacker）</value>
+    </data>
+    <data name="FileCopy_Whacker_Plural" xml:space="preserve">
+        <value>光剑（.whacker）</value>
+    </data>
+    <data name="FileCopy_Cyoob_Singular" xml:space="preserve">
+        <value>方块（.cyoob）</value>
+    </data>
+    <data name="FileCopy_Cyoob_Plural" xml:space="preserve">
+        <value>方块（.cyoob）</value>
+    </data>
+    <data name="FileCopy_Box_Singular" xml:space="preserve">
+        <value>墙壁（.box）</value>
+    </data>
+    <data name="FileCopy_Box_Plural" xml:space="preserve">
+        <value>墙壁（.box）</value>
     </data>
 </root>

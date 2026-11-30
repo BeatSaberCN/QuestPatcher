@@ -61,7 +61,7 @@ namespace QuestPatcher.Core
             _configManager.GetOrLoadConfig(); // Load the config file
             FilesDownloader = new ExternalFilesDownloader(Config, SpecialFolders, DownloadMirrorManager);
             DebugBridge = new AndroidDebugBridge(FilesDownloader, prompter, ExitApplication);
-            OtherFilesManager = new OtherFilesManager(DebugBridge);
+            OtherFilesManager = new OtherFilesManager(DebugBridge, GetFileCopyTypeName);
             ModManager = new ModManager(Config, DebugBridge, OtherFilesManager);
             InstallManager = new InstallManager(SpecialFolders, DebugBridge, Config, ExitApplication);
             ModManager.RegisterModProvider(new QModProvider(ModManager, Config, DebugBridge, FilesDownloader));
@@ -103,6 +103,12 @@ namespace QuestPatcher.Core
         /// Should exit the underlying application however the implementors see fit
         /// </summary>
         protected abstract void ExitApplication();
+
+        /// <summary>
+        /// Gets the display names of a built-in file copy, so that they can be localized.
+        /// Only called when a name is read.
+        /// </summary>
+        protected abstract (string Singular, string Plural) GetFileCopyTypeName(BuiltInFileCopyType type);
 
         /// <summary>
         /// Should be called upon application exit, cleans up temporary files.

@@ -10,14 +10,14 @@ namespace QuestPatcher.Core.Modding
     public class FileCopyType : INotifyPropertyChanged
     {
         /// <summary>
-        /// Name of the file copy, singular. E.g. "gorilla tag hat"
+        /// Name of the file copy, singular. E.g. "Custom Saber"
         /// </summary>
-        public string NameSingular { get; set; }
+        public string NameSingular => _getNames().Singular;
 
         /// <summary>
-        /// Name of the file copy, plural. E.g. "gorilla tag hats"
+        /// Name of the file copy, plural. E.g. "Custom Sabers"
         /// </summary>
-        public string NamePlural { get; set; }
+        public string NamePlural => _getNames().Plural;
 
         /// <summary>
         /// Path to copy files to/list files from
@@ -70,17 +70,32 @@ namespace QuestPatcher.Core.Modding
         public event PropertyChangedEventHandler? PropertyChanged;
 
         private readonly AndroidDebugBridge _debugBridge;
+        private readonly Func<(string Singular, string Plural)> _getNames;
         private bool _hasLoaded;
         private bool _loadingFailed;
 
+        /// <summary>
+        /// Creates a file copy with fixed names, e.g. one registered by a mod.
+        /// </summary>
+        public FileCopyType(AndroidDebugBridge debugBridge, string nameSingular, string namePlural, string path, List<string> supportedExtensions)
+            : this(debugBridge, () => (nameSingular, namePlural), path, supportedExtensions)
+        {
+        }
 
-        public FileCopyType(AndroidDebugBridge debugBridge, FileCopyInfo info)
+        /// <summary>
+        /// Creates a built-in file copy, its names are fetched from the provider whenever they are read.
+        /// </summary>
+        public FileCopyType(AndroidDebugBridge debugBridge, BuiltInFileCopyType type, Func<BuiltInFileCopyType, (string Singular, string Plural)> nameProvider, string path, List<string> supportedExtensions)
+            : this(debugBridge, () => nameProvider(type), path, supportedExtensions)
+        {
+        }
+
+        private FileCopyType(AndroidDebugBridge debugBridge, Func<(string Singular, string Plural)> getNames, string path, List<string> supportedExtensions)
         {
             _debugBridge = debugBridge;
-            NameSingular = info.NameSingular;
-            NamePlural = info.NamePlural;
-            Path = info.Path;
-            SupportedExtensions = info.SupportedExtensions;
+            _getNames = getNames;
+            Path = path;
+            SupportedExtensions = supportedExtensions;
         }
 
         /// <summary>

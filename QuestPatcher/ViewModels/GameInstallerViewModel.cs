@@ -9,6 +9,7 @@ using Avalonia.Platform.Storage;
 using QuestPatcher.Core;
 using QuestPatcher.Core.Modding;
 using QuestPatcher.Models;
+using QuestPatcher.Resources;
 using QuestPatcher.Services;
 using ReactiveUI;
 using Serilog;
@@ -105,8 +106,8 @@ namespace QuestPatcher.ViewModels
             {
                 DialogBuilder builder1 = new()
                 {
-                    Title = "你选择的文件有误",
-                    Text = "你选择的文件有误，请重新选择。",
+                    Title = Strings.GameInstaller_WrongFile_Title,
+                    Text = Strings.GameInstaller_WrongFile_Text,
                     HideCancelButton = true
                 };
                 await builder1.OpenDialogue(_window);
@@ -119,7 +120,7 @@ namespace QuestPatcher.ViewModels
         {
             var options = new FilePickerOpenOptions
             {
-                AllowMultiple = true, FileTypeFilter = new[] { new FilePickerFileType("Obb 文件") { Patterns = new[] { "*.obb" } } }
+                AllowMultiple = true, FileTypeFilter = new[] { new FilePickerFileType(Strings.GameInstaller_ObbFileType) { Patterns = new[] { "*.obb" } } }
             };
             var files = await _window.StorageProvider.OpenFilePickerAsync(options);
             if (files.Count == 0)
@@ -137,8 +138,8 @@ namespace QuestPatcher.ViewModels
             
             var builder1 = new DialogBuilder
             {
-                Title = "即将开始安装",
-                Text = "安装可能需要两分钟左右，该过程中将暂时无法点击软件窗口，请耐心等待，\n点击下方“好的”按钮，即可开始安装。",
+                Title = Strings.InstallApk_Starting_Title,
+                Text = Strings.InstallApk_Starting_Text,
             };
             if (!await builder1.OpenDialogue(_window)) return;
             
@@ -166,8 +167,8 @@ namespace QuestPatcher.ViewModels
                 _appInstallSucceeded = false;
                 var dialog = new DialogBuilder
                 {
-                    Title = "出错了！",
-                    Text = (IsVersionSwitching ? "更换版本的过程中" : "在安装游戏时") + "发生了意料之外的错误，检查日志以获取详细信息",
+                    Title = Strings.Generic_Error,
+                    Text = IsVersionSwitching ? Strings.GameInstaller_SwitchFailed_Text : Strings.GameInstaller_InstallFailed_Text,
                     HideCancelButton = true
                 };
                 

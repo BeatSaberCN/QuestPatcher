@@ -32,7 +32,7 @@
       <TabItem Header="{x:Static res:Strings.SideBarHeader_ModManage}" IsVisible="{Binding AppInfo.IsModded}" IsSelected="{Binding AppInfo.IsModded}" ScrollViewer.VerticalScrollBarVisibility="Disabled">
         <UserControl Content="{Binding ManageModsView}" />
       </TabItem>
-      <TabItem Header="更多Mod" IsVisible="{Binding AppInfo.IsModded}" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+      <TabItem Header="{x:Static res:Strings.SideBarHeader_ModBrowser}" IsVisible="{Binding AppInfo.IsModded}" ScrollViewer.VerticalScrollBarVisibility="Disabled">
         <UserControl Content="{Binding BrowseModView}" />
       </TabItem>
       <TabItem Header="{x:Static res:Strings.SideBarHeader_Other}" IsVisible="{Binding AppInfo.IsModded}" ScrollViewer.VerticalScrollBarVisibility="Disabled">
@@ -41,7 +41,7 @@
       <TabItem Header="{x:Static res:Strings.SideBarHeader_Options}">
         <UserControl Content="{Binding ToolsView}" />
       </TabItem>
-      <TabItem Header="教程 &amp; 关于">
+      <TabItem Header="{x:Static res:Strings.SideBarHeader_About}">
         <UserControl Content="{Binding AboutView}" />
       </TabItem>
     </TabControl>
