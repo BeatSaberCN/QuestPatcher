@@ -941,4 +941,52 @@
     <data name="About_OriginalSourceCode" xml:space="preserve">
         <value>原项目地址</value>
     </data>
+    <data name="FileCopy_QosmeticsSaber_Singular" xml:space="preserve">
+        <value>自定义光剑（.qsaber）</value>
+    </data>
+    <data name="FileCopy_QosmeticsSaber_Plural" xml:space="preserve">
+        <value>自定义光剑（.qsaber）</value>
+    </data>
+    <data name="FileCopy_QosmeticsNote_Singular" xml:space="preserve">
+        <value>自定义方块（.qbloq）</value>
+    </data>
+    <data name="FileCopy_QosmeticsNote_Plural" xml:space="preserve">
+        <value>自定义方块（.qbloq）</value>
+    </data>
+    <data name="FileCopy_QosmeticsWall_Singular" xml:space="preserve">
+        <value>自定义墙壁（.qwall）</value>
+    </data>
+    <data name="FileCopy_QosmeticsWall_Plural" xml:space="preserve">
+        <value>自定义墙壁（.qwall）</value>
+    </data>
+    <data name="FileCopy_PillowTexture_Singular" xml:space="preserve">
+        <value>枕头材质</value>
+    </data>
+    <data name="FileCopy_PillowTexture_Plural" xml:space="preserve">
+        <value>枕头材质</value>
+    </data>
+    <data name="FileCopy_PillowConstellation_Singular" xml:space="preserve">
+        <value>枕头形状</value>
+    </data>
+    <data name="FileCopy_PillowConstellation_Plural" xml:space="preserve">
+        <value>枕头形状</value>
+    </data>
+    <data name="FileCopy_Whacker_Singular" xml:space="preserve">
+        <value>光剑（.whacker）</value>
+    </data>
+    <data name="FileCopy_Whacker_Plural" xml:space="preserve">
+        <value>光剑（.whacker）</value>
+    </data>
+    <data name="FileCopy_Cyoob_Singular" xml:space="preserve">
+        <value>方块（.cyoob）</value>
+    </data>
+    <data name="FileCopy_Cyoob_Plural" xml:space="preserve">
+        <value>方块（.cyoob）</value>
+    </data>
+    <data name="FileCopy_Box_Singular" xml:space="preserve">
+        <value>墙壁（.box）</value>
+    </data>
+    <data name="FileCopy_Box_Plural" xml:space="preserve">
+        <value>墙壁（.box）</value>
+    </data>
 </root>

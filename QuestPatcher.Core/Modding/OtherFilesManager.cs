@@ -1,9 +1,14 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json;
+using System.Text.Json.Serialization;
+#if !DEBUG
+using Serilog;
+#endif
 
 namespace QuestPatcher.Core.Modding
 {
@@ -19,7 +24,9 @@ namespace QuestPatcher.Core.Modding
         /// </summary>
         public ObservableCollection<FileCopyType> CurrentDestinations { get; }
 
-        public OtherFilesManager(AndroidDebugBridge debugBridge)
+        /// <param name="debugBridge">Used to fetch the files of each type</param>
+        /// <param name="builtInNameProvider">Gets the names of the built-in file copies</param>
+        public OtherFilesManager(AndroidDebugBridge debugBridge, Func<BuiltInFileCopyType, (string Singular, string Plural)> builtInNameProvider)
         {
             // Load the file copy paths from resources
             // I put them in there to allow for easier changing, although it makes things a little messier in here
@@ -28,15 +35,49 @@ namespace QuestPatcher.Core.Modding
 
             var serializerOptions = new JsonSerializerOptions
             {
-                PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+                PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+                Converters = { new JsonStringEnumConverter(allowIntegerValues: false) }
             };
 
-            // Deserialize the FileCopyInfo for each file copy
-            var copyInfoIndex = JsonSerializer.Deserialize<List<FileCopyInfo>>(pathsStream, serializerOptions);
-            Debug.Assert(copyInfoIndex != null);
+            var entries = JsonSerializer.Deserialize<List<JsonElement>>(pathsStream, serializerOptions);
+            Debug.Assert(entries != null);
 
-            // Copy those into an ObservableCollection of FileCopyType, passing in the debug bridge to allow fetching the files of each type
-            CurrentDestinations = [.. copyInfoIndex.Select(info => new FileCopyType(debugBridge, info))];
+            // Deserialize each entry on its own, so that an invalid one can be skipped
+            CurrentDestinations = [];
+            foreach (var entry in entries)
+            {
+                FileCopyInfo? info;
+                try
+                {
+                    info = entry.Deserialize<FileCopyInfo>(serializerOptions);
+                }
+                catch (JsonException ex)
+                {
+                    HandleInvalidEntry(entry, ex);
+                    continue;
+                }
+
+                if (info == null)
+                {
+                    HandleInvalidEntry(entry, null);
+                    continue;
+                }
+
+                // Passing in the debug bridge to allow fetching the files of each type
+                CurrentDestinations.Add(new FileCopyType(debugBridge, info.Type, builtInNameProvider, info.Path, info.SupportedExtensions));
+            }
+        }
+
+        /// <summary>
+        /// Throws in debug builds while logs and skips the entry otherwise.
+        /// </summary>
+        private static void HandleInvalidEntry(JsonElement entry, Exception? exception)
+        {
+#if DEBUG
+            throw new JsonException($"Invalid built-in file copy entry: {entry.GetRawText()}", exception);
+#else
+            Log.Warning(exception, "Skipping invalid built-in file copy entry: {Entry}", entry.GetRawText());
+#endif
         }
 
         /// <summary>

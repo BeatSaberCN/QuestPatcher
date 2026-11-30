@@ -1,32 +1,28 @@
 ﻿[
   {
+    "type": "QosmeticsSaber",
     "path": "/sdcard/ModData/com.beatgames.beatsaber/Mods/Qosmetics/sabers/",
-    "nameSingular": "自定义光剑",
-    "namePlural": "自定义光剑",
     "supportedExtensions": [
       "qsaber"
     ]
   },
   {
+    "type": "QosmeticsNote",
     "path": "/sdcard/ModData/com.beatgames.beatsaber/Mods/Qosmetics/notes/",
-    "nameSingular": "自定义方块",
-    "namePlural": "自定义方块",
     "supportedExtensions": [
       "qbloq"
     ]
   },
   {
+    "type": "QosmeticsWall",
     "path": "/sdcard/ModData/com.beatgames.beatsaber/Mods/Qosmetics/walls/",
-    "nameSingular": "自定义墙",
-    "namePlural": "自定义墙",
     "supportedExtensions": [
       "qwall"
     ]
   },
   {
+    "type": "PillowTexture",
     "path": "/sdcard/ModData/com.beatgames.beatsaber/Mods/CustomPillows/images/",
-    "nameSingular": "枕头材质",
-    "namePlural": "枕头材质",
     "supportedExtensions": [
       "png",
       "jpg",
@@ -34,33 +30,29 @@
     ]
   },
   {
+    "type": "PillowConstellation",
     "path": "/sdcard/ModData/com.beatgames.beatsaber/Mods/CustomPillows/constellations/",
-    "nameSingular": "枕头形状",
-    "namePlural": "枕头形状",
     "supportedExtensions": [
       "json"
     ]
   },
   {
+    "type": "Whacker",
     "path": "/sdcard/ModData/com.beatgames.beatsaber/Mods/Qosmetics/Whackers/",
-    "nameSingular": "光剑（新版）",
-    "namePlural": "光剑（新版）",
     "supportedExtensions": [
       "whacker"
     ]
   },
   {
+    "type": "Cyoob",
     "path": "/sdcard/ModData/com.beatgames.beatsaber/Mods/Qosmetics/Cyoobs/",
-    "nameSingular": "方块（新版）",
-    "namePlural": "方块（新版）",
     "supportedExtensions": [
       "cyoob"
     ]
   },
   {
+    "type": "Box",
     "path": "/sdcard/ModData/com.beatgames.beatsaber/Mods/Qosmetics/Boxes/",
-    "nameSingular": "墙壁（新版）",
-    "namePlural": "墙壁（新版）",
     "supportedExtensions": [
       "box"
     ]

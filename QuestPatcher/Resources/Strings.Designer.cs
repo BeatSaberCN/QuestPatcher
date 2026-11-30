@@ -580,6 +580,150 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Boxes.
+        /// </summary>
+        public static string FileCopy_Box_Plural {
+            get {
+                return ResourceManager.GetString("FileCopy_Box_Plural", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Box.
+        /// </summary>
+        public static string FileCopy_Box_Singular {
+            get {
+                return ResourceManager.GetString("FileCopy_Box_Singular", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cyoobs.
+        /// </summary>
+        public static string FileCopy_Cyoob_Plural {
+            get {
+                return ResourceManager.GetString("FileCopy_Cyoob_Plural", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cyoob.
+        /// </summary>
+        public static string FileCopy_Cyoob_Singular {
+            get {
+                return ResourceManager.GetString("FileCopy_Cyoob_Singular", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pillow Constellations.
+        /// </summary>
+        public static string FileCopy_PillowConstellation_Plural {
+            get {
+                return ResourceManager.GetString("FileCopy_PillowConstellation_Plural", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pillow Constellation.
+        /// </summary>
+        public static string FileCopy_PillowConstellation_Singular {
+            get {
+                return ResourceManager.GetString("FileCopy_PillowConstellation_Singular", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pillow Textures.
+        /// </summary>
+        public static string FileCopy_PillowTexture_Plural {
+            get {
+                return ResourceManager.GetString("FileCopy_PillowTexture_Plural", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pillow Texture.
+        /// </summary>
+        public static string FileCopy_PillowTexture_Singular {
+            get {
+                return ResourceManager.GetString("FileCopy_PillowTexture_Singular", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Notes.
+        /// </summary>
+        public static string FileCopy_QosmeticsNote_Plural {
+            get {
+                return ResourceManager.GetString("FileCopy_QosmeticsNote_Plural", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Note.
+        /// </summary>
+        public static string FileCopy_QosmeticsNote_Singular {
+            get {
+                return ResourceManager.GetString("FileCopy_QosmeticsNote_Singular", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Sabers.
+        /// </summary>
+        public static string FileCopy_QosmeticsSaber_Plural {
+            get {
+                return ResourceManager.GetString("FileCopy_QosmeticsSaber_Plural", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Saber.
+        /// </summary>
+        public static string FileCopy_QosmeticsSaber_Singular {
+            get {
+                return ResourceManager.GetString("FileCopy_QosmeticsSaber_Singular", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Walls.
+        /// </summary>
+        public static string FileCopy_QosmeticsWall_Plural {
+            get {
+                return ResourceManager.GetString("FileCopy_QosmeticsWall_Plural", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Wall.
+        /// </summary>
+        public static string FileCopy_QosmeticsWall_Singular {
+            get {
+                return ResourceManager.GetString("FileCopy_QosmeticsWall_Singular", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Whackers.
+        /// </summary>
+        public static string FileCopy_Whacker_Plural {
+            get {
+                return ResourceManager.GetString("FileCopy_Whacker_Plural", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Whacker.
+        /// </summary>
+        public static string FileCopy_Whacker_Singular {
+            get {
+                return ResourceManager.GetString("FileCopy_Whacker_Singular", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to APK File:.
         /// </summary>
         public static string GameInstaller_ApkFile {

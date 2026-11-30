@@ -70,12 +70,12 @@ namespace QuestPatcher.Core.Modding
             _filesDownloader = filesDownloader;
             _modManager = modManager;
 
-            FileCopyTypes = manifest.CopyExtensions.Select(copyExt => new FileCopyType(debugBridge, new FileCopyInfo(
+            FileCopyTypes = manifest.CopyExtensions.Select(copyExt => new FileCopyType(debugBridge,
                 $"{manifest.Name} .{copyExt.Extension} file",
                 $"{manifest.Name} .{copyExt.Extension} files",
                 copyExt.Destination,
                 new List<string> { copyExt.Extension }
-            ))).ToList();
+            )).ToList();
         }
 
         public Task Install()

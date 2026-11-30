@@ -1054,4 +1054,52 @@ Changing them may cause the game to crash or mods to not load properly</value>
   <data name="About_OriginalSourceCode" xml:space="preserve">
     <value>Original Project</value>
   </data>
+  <data name="FileCopy_QosmeticsSaber_Singular" xml:space="preserve">
+    <value>Custom Saber</value>
+  </data>
+  <data name="FileCopy_QosmeticsSaber_Plural" xml:space="preserve">
+    <value>Custom Sabers</value>
+  </data>
+  <data name="FileCopy_QosmeticsNote_Singular" xml:space="preserve">
+    <value>Custom Note</value>
+  </data>
+  <data name="FileCopy_QosmeticsNote_Plural" xml:space="preserve">
+    <value>Custom Notes</value>
+  </data>
+  <data name="FileCopy_QosmeticsWall_Singular" xml:space="preserve">
+    <value>Custom Wall</value>
+  </data>
+  <data name="FileCopy_QosmeticsWall_Plural" xml:space="preserve">
+    <value>Custom Walls</value>
+  </data>
+  <data name="FileCopy_PillowTexture_Singular" xml:space="preserve">
+    <value>Pillow Texture</value>
+  </data>
+  <data name="FileCopy_PillowTexture_Plural" xml:space="preserve">
+    <value>Pillow Textures</value>
+  </data>
+  <data name="FileCopy_PillowConstellation_Singular" xml:space="preserve">
+    <value>Pillow Constellation</value>
+  </data>
+  <data name="FileCopy_PillowConstellation_Plural" xml:space="preserve">
+    <value>Pillow Constellations</value>
+  </data>
+  <data name="FileCopy_Whacker_Singular" xml:space="preserve">
+    <value>Whacker</value>
+  </data>
+  <data name="FileCopy_Whacker_Plural" xml:space="preserve">
+    <value>Whackers</value>
+  </data>
+  <data name="FileCopy_Cyoob_Singular" xml:space="preserve">
+    <value>Cyoob</value>
+  </data>
+  <data name="FileCopy_Cyoob_Plural" xml:space="preserve">
+    <value>Cyoobs</value>
+  </data>
+  <data name="FileCopy_Box_Singular" xml:space="preserve">
+    <value>Box</value>
+  </data>
+  <data name="FileCopy_Box_Plural" xml:space="preserve">
+    <value>Boxes</value>
+  </data>
 </root>

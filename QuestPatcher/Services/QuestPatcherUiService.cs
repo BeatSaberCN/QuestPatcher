@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using QuestPatcher.Core;
+using QuestPatcher.Core.Modding;
 using QuestPatcher.Core.Models;
 using QuestPatcher.Models;
 using QuestPatcher.Resources;
@@ -348,6 +349,22 @@ namespace QuestPatcher.Services
         {
             _isShuttingDown = true;
             _appLifetime.Shutdown();
+        }
+
+        protected override (string Singular, string Plural) GetFileCopyTypeName(BuiltInFileCopyType type)
+        {
+            return type switch
+            {
+                BuiltInFileCopyType.QosmeticsSaber => (Strings.FileCopy_QosmeticsSaber_Singular, Strings.FileCopy_QosmeticsSaber_Plural),
+                BuiltInFileCopyType.QosmeticsNote => (Strings.FileCopy_QosmeticsNote_Singular, Strings.FileCopy_QosmeticsNote_Plural),
+                BuiltInFileCopyType.QosmeticsWall => (Strings.FileCopy_QosmeticsWall_Singular, Strings.FileCopy_QosmeticsWall_Plural),
+                BuiltInFileCopyType.PillowTexture => (Strings.FileCopy_PillowTexture_Singular, Strings.FileCopy_PillowTexture_Plural),
+                BuiltInFileCopyType.PillowConstellation => (Strings.FileCopy_PillowConstellation_Singular, Strings.FileCopy_PillowConstellation_Plural),
+                BuiltInFileCopyType.Whacker => (Strings.FileCopy_Whacker_Singular, Strings.FileCopy_Whacker_Plural),
+                BuiltInFileCopyType.Cyoob => (Strings.FileCopy_Cyoob_Singular, Strings.FileCopy_Cyoob_Plural),
+                BuiltInFileCopyType.Box => (Strings.FileCopy_Box_Singular, Strings.FileCopy_Box_Plural),
+                _ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
+            };
         }
     }
 }
