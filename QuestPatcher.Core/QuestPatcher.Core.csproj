@@ -12,7 +12,6 @@
     <PackageReference Include="Serilog" />
     <PackageReference Include="Serilog.Sinks.Console" />
     <PackageReference Include="Serilog.Sinks.File" />
-    <PackageReference Include="Serilog.Sinks.TextWriter" />
     <PackageReference Include="SharpZipLib" />
     <PackageReference Include="System.IO.Hashing" />
   </ItemGroup>
