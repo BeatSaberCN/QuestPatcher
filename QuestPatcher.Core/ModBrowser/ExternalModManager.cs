@@ -4,6 +4,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Json;
+using System.Text.Json;
 using System.Threading.Tasks;
 using QuestPatcher.Core.ModBrowser.Models;
 using QuestPatcher.Core.Modding;
@@ -79,21 +80,31 @@ namespace QuestPatcher.Core.ModBrowser
             {
                 // id -> version -> mod
                 var modsRaw =
-                    await _httpClient.GetFromJsonAsync<Dictionary<string, Dictionary<string, ExternalMod>>>($"{VersionModUrlBase}{gameVersion}.json");
+                    await _httpClient.GetFromJsonAsync<Dictionary<string, Dictionary<string, JsonElement>>>($"{VersionModUrlBase}{gameVersion}.json");
                 mods = new List<ExternalMod>(modsRaw!.Count);
-                var latestMods = modsRaw.Values.Select(modGroup => modGroup.Values.MaxBy(mod => mod.Version)!);
-                mods.AddRange(latestMods);
+                foreach (var (id, versions) in modsRaw)
+                {
+                    // Deserialize entries one by one, so one invalid entry doesn't break the whole thing
+                    var latestMod = versions
+                        .Select(pair => ParseExternalMod(id, pair.Key, pair.Value))
+                        .OfType<ExternalMod>()
+                        .MaxBy(mod => mod.Version);
+                    if (latestMod != null)
+                    {
+                        mods.Add(latestMod);
+                    }
+                }
                 Log.Debug("Loaded {ModCount} available mods for {GameVersion}", mods.Count, gameVersion);
+            }
+            catch (HttpRequestException e) when (e.StatusCode == HttpStatusCode.NotFound)
+            {
+                // There are no mods for this version yet. Not cached, so can be re-fetched later
+                Log.Information("No mods found for {GameVersion}", gameVersion);
+                return [];
             }
             catch (HttpRequestException e)
             {
-                if (e.StatusCode == HttpStatusCode.NotFound)
-                {
-                    Log.Information("No mods found for {GameVersion}", gameVersion);
-                    // There is no mods for this version
-                    mods = new List<ExternalMod>();
-                }
-                // something went wrong with the request if it is not a 404
+                // something went wrong with the request
                 if (e.StatusCode != null)
                 {
                     Log.Warning("Fail to fetch mods, status code: {StatusCode}", e.StatusCode);
@@ -102,6 +113,11 @@ namespace QuestPatcher.Core.ModBrowser
                 {
                     Log.Warning(e, "Failed to fetch mods: {Message}", e.Message);
                 }
+            }
+            catch (TaskCanceledException e)
+            {
+                // HttpClient throws this when the request times out
+                Log.Warning(e, "Timed out fetching mods: {Message}", e.Message);
             }
             catch (Exception e)
             {
@@ -117,7 +133,31 @@ namespace QuestPatcher.Core.ModBrowser
 
             return mods;
         }
-        
+
+        /// <summary>
+        /// Deserialize an external mod.
+        /// </summary>
+        /// <returns>The deserialize external mod, or null if it is invalid</returns>
+        private static ExternalMod? ParseExternalMod(string id, string version, JsonElement element)
+        {
+            try
+            {
+                var mod = element.Deserialize<ExternalMod>(JsonSerializerOptions.Web);
+                if (mod is { Version: not null })
+                {
+                    return mod;
+                }
+
+                Log.Warning("Skipping external mod {Id}@{Version}: missing version", id, version);
+            }
+            catch (Exception e)
+            {
+                Log.Warning(e, "Failed to deserialize external mod {Id}@{Version}: {Message}", id, version, e.Message);
+            }
+
+            return null;
+        }
+
         /// <summary>
         /// Install the specified mod
         /// </summary>
