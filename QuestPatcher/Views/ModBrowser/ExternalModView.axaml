@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:modBrowserVMs="clr-namespace:QuestPatcher.ViewModels.ModBrowser"
+             xmlns:res="clr-namespace:QuestPatcher.Resources"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="QuestPatcher.Views.ModBrowser.ExternalModView">
   <Design.DataContext>
@@ -25,22 +26,35 @@
       <!--   <Image DockPanel.Dock="Left" Source="/Assets/questpatcher-logo.ico" Width="50" IsVisible="{Binding CoverImage, Converter={x:Static ObjectConverters.IsNull}}" /> -->
       <!-- </Panel> -->
       <CheckBox DockPanel.Dock="Left" Margin="0 0 4 0" VerticalAlignment="Center"
-                IsVisible="{Binding Parent.ShowBatchInstall}" IsChecked="{Binding IsChecked}"
-                IsEnabled="{Binding ShouldEnableButton}" />
+                IsVisible="{Binding Parent.ShowBatchInstall}" IsChecked="{Binding IsChecked}">
+        <CheckBox.IsEnabled>
+          <MultiBinding Converter="{x:Static BoolConverters.And}">
+            <Binding Path="Parent.Locker.IsFree" />
+            <Binding Path="!IsLatestInstalled" />
+          </MultiBinding>
+        </CheckBox.IsEnabled>
+      </CheckBox>
       <Button DockPanel.Dock="Right" Margin="4 0 0 0" MinWidth="60" VerticalAlignment="Center"
-              IsEnabled="{Binding ShouldEnableButton}" HorizontalContentAlignment="Center"
-              Command="{Binding InstallClicked}" Content="{Binding InstallButtonText}" />
+              HorizontalContentAlignment="Center" Command="{Binding InstallClicked}"
+              Content="{Binding InstallButtonText}">
+        <Button.IsEnabled>
+          <MultiBinding Converter="{x:Static BoolConverters.And}">
+            <Binding Path="Parent.Locker.IsFree" />
+            <Binding Path="!IsLatestInstalled" />
+          </MultiBinding>
+        </Button.IsEnabled>
+      </Button>
       <StackPanel VerticalAlignment="Top" HorizontalAlignment="Stretch" Spacing="5">
         <DockPanel>
           <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Spacing="4">
-            <TextBlock Text="{Binding Name}" />
-            <TextBlock Text="{Binding Version}" FontSize="10" VerticalAlignment="Bottom" />
+            <TextBlock Text="{Binding Mod.Name}" />
+            <TextBlock Text="{Binding Mod.VersionString}" FontSize="10" VerticalAlignment="Bottom" />
             <TextBlock Text="{Binding InstalledVersionText}" FontSize="10" VerticalAlignment="Bottom" />
           </StackPanel>
-          <TextBlock DockPanel.Dock="Right" Text="{Binding Author}" FontSize="10" HorizontalAlignment="Right"
-                     VerticalAlignment="Center" />
+          <TextBlock DockPanel.Dock="Right" Text="{Binding Mod.Author, StringFormat={x:Static res:Strings.Mod_Author}}"
+                     FontSize="10" HorizontalAlignment="Right" VerticalAlignment="Center" />
         </DockPanel>
-        <TextBlock Text="{Binding Description}" FontSize="10" />
+        <TextBlock Text="{Binding Mod.Description}" FontSize="10" />
       </StackPanel>
     </DockPanel>
   </Panel>

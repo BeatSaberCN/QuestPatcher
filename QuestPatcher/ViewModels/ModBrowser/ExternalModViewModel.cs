@@ -1,132 +1,112 @@
-﻿using System.Collections.Generic;
-using System.Collections.Specialized;
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
-using System.Threading;
+using System.Threading.Tasks;
 using QuestPatcher.Core.ModBrowser.Models;
 using QuestPatcher.Core.Modding;
-using QuestPatcher.Models;
 using QuestPatcher.Resources;
 using ReactiveUI;
 using Serilog;
 
 namespace QuestPatcher.ViewModels.ModBrowser
 {
-    public class ExternalModViewModel : ViewModelBase
+    public class ExternalModViewModel : ViewModelBase, IDisposable
     {
-        private readonly OperationLocker _locker;
-
         public BrowseModViewModel Parent { get; }
 
         public ExternalMod Mod { get; }
 
-        public string Id => Mod.Id;
-        public string Name => Mod.Name;
-        public string Description => Mod.Description;
-        public string Author => string.Format(Strings.Mod_Author, Mod.Author);
-        public string Version => Mod.VersionString;
-
-        private bool _isChecked;
-
         public bool IsChecked
         {
-            get => _isChecked;
+            get;
             set
             {
-                _isChecked = value;
+                field = value;
                 this.RaisePropertyChanged();
-                Parent.SetModSelection(Id, value);
+                Parent.SetModSelection(Mod.Id, value);
             }
         }
 
-        private string _installButtonText = Strings.BrowseMod_Install;
-
-        public string InstallButtonText
+        public IMod? InstalledMod
         {
-            get => _installButtonText;
+            get;
             set
             {
-                _installButtonText = value;
-                this.RaisePropertyChanged();
-            }
-        }
-
-        public bool IsLatestInstalled => _installedMod != null && Mod.Version <= _installedMod.Version;
-        
-        public bool ShouldEnableButton => _locker.IsFree && !IsLatestInstalled;
-        
-        public string InstalledVersionText => _installedMod == null ? Strings.BrowseMod_NotInstalled : string.Format(Strings.BrowseMod_InstalledVersion, _installedMod.Version);
-
-        private readonly object _installedModLock = new();
-        private IMod? _installedMod;
-
-        public ExternalModViewModel(ExternalMod mod, OperationLocker locker, BrowseModViewModel parent)
-        {
-            Mod = mod;
-            _locker = locker;
-            Parent = parent;
-
-            _locker.PropertyChanged -= OnLockerPropertyChanged;
-            _locker.PropertyChanged += OnLockerPropertyChanged;
-        }
-
-        ~ExternalModViewModel()
-        {
-            _locker.PropertyChanged -= OnLockerPropertyChanged;
-            UpdateInstallStatus(null);
-        }
-
-        private void OnLockerPropertyChanged(object? sender, PropertyChangedEventArgs args)
-        {
-            this.RaisePropertyChanged(nameof(ShouldEnableButton));
-        }
-
-        public void UpdateInstallStatus(IMod? installedMod)
-        {
-            lock (_installedModLock)
-            {
-                Log.Debug("Updating install status for external mod {Mod}: {Status}", Mod.Name, installedMod?.Version.ToString() ?? "Not installed");
-                var current = _installedMod;
-                if (!ReferenceEquals(current, installedMod))
+                if (ReferenceEquals(field, value))
                 {
-                    if (current != null)
-                    {
-                        current.PropertyChanged -= OnModPropertyChanged;
-                    }
-
-                    _installedMod = installedMod;
-                    if (_installedMod != null)
-                    {
-                        _installedMod.PropertyChanged -= OnModPropertyChanged;
-                        _installedMod.PropertyChanged += OnModPropertyChanged;
-                    }
+                    return;
                 }
 
-                current = _installedMod;
+                Log.Debug("Updating install status for external mod {Mod}: {Status}", Mod.Name,
+                    value?.Version.ToString() ?? "Not installed");
+                if (field != null)
+                {
+                    field.PropertyChanged -= OnModPropertyChanged;
+                }
 
-                InstallButtonText = current == null ? Strings.BrowseMod_Install : (Mod.Version > current.Version ? Strings.BrowseMod_Update : Strings.BrowseMod_Installed);
-                this.RaisePropertyChanged(nameof(ShouldEnableButton));
-                this.RaisePropertyChanged(nameof(IsLatestInstalled));
-                this.RaisePropertyChanged(nameof(InstalledVersionText));
+                field = value;
+                if (field != null)
+                {
+                    field.PropertyChanged -= OnModPropertyChanged;
+                    field.PropertyChanged += OnModPropertyChanged;
+                }
+
+                this.RaisePropertyChanged();
+                OnInstallStatusChanged();
             }
+        }
+
+        public string InstallButtonText => InstalledMod == null ? Strings.BrowseMod_Install :
+            Mod.Version > InstalledMod.Version ? Strings.BrowseMod_Update : Strings.BrowseMod_Installed;
+
+        public bool IsLatestInstalled => InstalledMod != null && Mod.Version <= InstalledMod.Version;
+
+        public string InstalledVersionText => InstalledMod == null
+            ? Strings.BrowseMod_NotInstalled
+            : string.Format(Strings.BrowseMod_InstalledVersion, InstalledMod.Version);
+
+        public ExternalModViewModel(ExternalMod mod, BrowseModViewModel parent)
+        {
+            Mod = mod;
+            Parent = parent;
+        }
+
+        public void Dispose()
+        {
+            InstalledMod = null;
         }
 
         private void OnModPropertyChanged(object? sender, PropertyChangedEventArgs args)
         {
-            if ((sender as IMod) != null && args.PropertyName == nameof(IMod.Version))
+            if (sender == InstalledMod && args.PropertyName == nameof(IMod.Version))
             {
-                UpdateInstallStatus((IMod) sender);
+                OnInstallStatusChanged();
             }
         }
 
-        public async void InstallClicked()
+        private void OnInstallStatusChanged()
+        {
+            this.RaisePropertyChanged(nameof(InstallButtonText));
+            this.RaisePropertyChanged(nameof(IsLatestInstalled));
+            this.RaisePropertyChanged(nameof(InstalledVersionText));
+
+            // A mod with the latest version installed can't be selected
+            if (IsLatestInstalled && IsChecked)
+            {
+                IsChecked = false;
+            }
+
+            Parent.OnModInstallStatusChanged();
+        }
+
+        public async Task InstallClicked()
         {
             await Parent.InstallSelectedMods(new List<ExternalMod> { Mod });
         }
-        
+
         public void ViewClicked()
         {
-            if (ShouldEnableButton && Parent.ShowBatchInstall)
+            if (Parent.Locker.IsFree && !IsLatestInstalled && Parent.ShowBatchInstall)
             {
                 IsChecked = !IsChecked;
             }

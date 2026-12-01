@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Diagnostics;
@@ -27,58 +26,56 @@ namespace QuestPatcher.ViewModels.ModBrowser
             ModsLoaded,
             LoadError
         }
-        
+
         private readonly Window _window;
         private readonly Config _config;
         private readonly InstallManager _installManager;
         private readonly ModManager _modManager;
         private readonly ExternalModManager _externalModManager;
 
-        // Is concurrent dict necessary here?
-        private readonly IDictionary<string, ExternalModViewModel> _modDictionary = new ConcurrentDictionary<string, ExternalModViewModel>();
-        public IReadOnlyList<ExternalModViewModel> Mods => _modDictionary.Values.OrderBy(mod => mod.Name).ToList();
+        private readonly Dictionary<string, ExternalModViewModel> _modDictionary = [];
+        public IReadOnlyList<ExternalModViewModel> Mods => _modDictionary.Values.OrderBy(mod => mod.Mod.Name).ToList();
 
         public OperationLocker Locker { get; }
         public ProgressViewModel ProgressView { get; }
 
-        private ModListState _state = ModListState.Empty;
         // do this so that the UI can bind to the state without using a long converter as below
         // Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static modBrowserVMs:ModListState.ModsLoaded}
         public bool IsModLoading => State == ModListState.Loading;
         public bool IsModListEmpty => State == ModListState.Empty;
         public bool IsModListLoaded => State == ModListState.ModsLoaded;
         public bool IsModLoadError => State == ModListState.LoadError;
-        
+
         private HashSet<string> _selectedMods = new HashSet<string>();
-        
+
         public bool IsAnyModSelected => _selectedMods.Count > 0;
-        
+
         private string? _currentGameVersion = null;
 
         public ModListState State
         {
-            get => _state;
+            get;
             private set
             {
-                _state = value;
+                field = value;
                 this.RaisePropertyChanged();
                 this.RaisePropertyChanged(nameof(IsModLoading));
                 this.RaisePropertyChanged(nameof(IsModListEmpty));
                 this.RaisePropertyChanged(nameof(IsModListLoaded));
                 this.RaisePropertyChanged(nameof(IsModLoadError));
             }
-        }
+        } = ModListState.Empty;
+
         public string EmptyMessage { get; private set; } = "";
-        
+
         public Exception? LoadError { get; private set; } = null;
-        
-        private bool _showBatchInstall = false;
+
         public bool ShowBatchInstall
         {
-            get => _showBatchInstall;
+            get;
             set
             {
-                _showBatchInstall = value;
+                field = value;
                 this.RaisePropertyChanged();
                 if (!value)
                 {
@@ -90,17 +87,21 @@ namespace QuestPatcher.ViewModels.ModBrowser
                 }
             }
         }
-        
+
         public string SelectedModsCountText => _selectedMods.Count == 0 ? "" : string.Format(Strings.BrowseMod_SelectedCount, _selectedMods.Count);
-        
+
+        // Mods with the latest version installed can't be selected, so they don't count
         public bool IsAllModsSelected
         {
-            get => _selectedMods.Count == _modDictionary.Count;
+            get => _selectedMods.Count == _modDictionary.Values.Count(mod => !mod.IsLatestInstalled);
             set
             {
                 foreach (var mod in Mods)
                 {
-                    mod.IsChecked = value;
+                    if (!value || !mod.IsLatestInstalled)
+                    {
+                        mod.IsChecked = value;
+                    }
                 }
             }
         }
@@ -121,7 +122,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
                 {
                     string? newVersion = _installManager.InstalledApp?.Version;
                     // no need to load again if the version is the same, it may because the app has just been patched
-                    if (newVersion != _currentGameVersion)  
+                    if (newVersion != _currentGameVersion)
                     {
                         _currentGameVersion = newVersion;
                         var __ = LoadMods();
@@ -141,10 +142,16 @@ namespace QuestPatcher.ViewModels.ModBrowser
             if (State == ModListState.Loading) return;
             State = ModListState.Loading;
             UnsubscribeFromModInstallEvents();
-            await Task.Delay(100); // Delay to prevent flickering, also make sure no event handler is running (hopefully)
-            _modDictionary.Clear();
+            await Task.Delay(100); // Delay to prevent flickering
             try
             {
+                foreach (var modVm in _modDictionary.Values)
+                {
+                    modVm.Dispose();
+                }
+
+                _modDictionary.Clear();
+                _selectedMods.Clear();
                 var mods = await _externalModManager.GetAvailableMods(version);
                 if (mods == null)
                 {
@@ -159,7 +166,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
                 {
                     foreach (var mod in mods)
                     {
-                        _modDictionary[mod.Id] = new ExternalModViewModel(mod, Locker, this);
+                        _modDictionary[mod.Id] = new ExternalModViewModel(mod, this);
                     }
 
                     SubscribeToModInstallEventsAndLoadInstallStatus();
@@ -175,6 +182,9 @@ namespace QuestPatcher.ViewModels.ModBrowser
             finally
             {
                 this.RaisePropertyChanged(nameof(Mods));
+                this.RaisePropertyChanged(nameof(IsAllModsSelected));
+                this.RaisePropertyChanged(nameof(IsAnyModSelected));
+                this.RaisePropertyChanged(nameof(SelectedModsCountText));
             }
 
             Debug.Assert(State != ModListState.Loading);
@@ -189,26 +199,24 @@ namespace QuestPatcher.ViewModels.ModBrowser
             this.RaisePropertyChanged(nameof(EmptyMessage));
             this.RaisePropertyChanged(nameof(LoadError));
         }
-        
+
         private void SubscribeToModInstallEventsAndLoadInstallStatus()
         {
             _modManager.Mods.CollectionChanged -= OnModListChanged;
             _modManager.Mods.CollectionChanged += OnModListChanged;
             _modManager.Libraries.CollectionChanged -= OnModListChanged;
             _modManager.Libraries.CollectionChanged += OnModListChanged;
-            
-            // clone the collection to avoid threading issues
-            // ModManager will be loading current mods in another thread
-            AddInstallStatus(_modManager.Mods.ToArray());
-            AddInstallStatus(_modManager.Libraries.ToArray());
+
+            AddInstallStatus(_modManager.Mods);
+            AddInstallStatus(_modManager.Libraries);
         }
-        
+
         private void UnsubscribeFromModInstallEvents()
         {
             _modManager.Mods.CollectionChanged -= OnModListChanged;
             _modManager.Libraries.CollectionChanged -= OnModListChanged;
         }
-        
+
         private void OnModListChanged(object? sender, NotifyCollectionChangedEventArgs args)
         {
             if (args.Action == NotifyCollectionChangedAction.Reset)
@@ -216,12 +224,12 @@ namespace QuestPatcher.ViewModels.ModBrowser
                 RemoveInstallStatus(_modDictionary.Keys);
                 return;
             }
-            
+
             if (args.Action is NotifyCollectionChangedAction.Add or NotifyCollectionChangedAction.Replace)
             {
                 AddInstallStatus(args.NewItems?.Cast<IMod>().ToArray());
             }
-            
+
             if (args.Action is NotifyCollectionChangedAction.Remove or NotifyCollectionChangedAction.Replace)
             {
                 if (args.OldItems != null)
@@ -230,7 +238,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
                 }
             }
         }
-        
+
         private void AddInstallStatus(ICollection<IMod>? mods)
         {
             if (mods == null) return;
@@ -238,7 +246,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
             {
                 if (_modDictionary.TryGetValue(mod.Id, out var modVm))
                 {
-                    modVm.UpdateInstallStatus(mod);
+                    modVm.InstalledMod = mod;
                 }
             }
         }
@@ -249,11 +257,17 @@ namespace QuestPatcher.ViewModels.ModBrowser
             {
                 if (_modDictionary.TryGetValue(modId, out var modVm))
                 {
-                    modVm.UpdateInstallStatus(null);
+                    modVm.InstalledMod = null;
                 }
             }
         }
-        
+
+        // Should only be called by ExternalModViewModel, since which mods can be selected depends on what is installed
+        internal void OnModInstallStatusChanged()
+        {
+            this.RaisePropertyChanged(nameof(IsAllModsSelected));
+        }
+
         // Should only be called by ExternalModViewModel to sync the select state
         internal void SetModSelection(string id, bool selected)
         {
@@ -275,7 +289,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
                     this.RaisePropertyChanged(nameof(IsAllModsSelected));
                 }
             }
-            
+
             this.RaisePropertyChanged(nameof(IsAnyModSelected));
             this.RaisePropertyChanged(nameof(SelectedModsCountText));
         }
@@ -297,9 +311,9 @@ namespace QuestPatcher.ViewModels.ModBrowser
         /// <returns>Whether all mods are successfully installed</returns>
         public async Task<bool> InstallSelectedMods(ICollection<ExternalMod> mods)
         {
+            Locker.StartOperation();
             try
             {
-                Locker.StartOperation();
                 if (mods.Count == 1)
                 {
                     return await InstallMod(mods.First(), true);
@@ -330,7 +344,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
                 Locker.FinishOperation();
             }
         }
-        
+
         private async Task<bool> InstallMod(ExternalMod mod, bool isSingle)
         {
             Log.Debug("Installing {Mod}", mod.Name);
