@@ -93,7 +93,8 @@ namespace QuestPatcher.Services
             MainWindowViewModel mainWindowViewModel = new(
                 new LoadedViewModel(
                     _patchingView,
-                    new ManageModsViewModel(ModManager, InstallManager, window, _operationLocker, progressViewModel, _browseManager),
+                    new ManageModsViewModel(ModManager, InstallManager, window, _operationLocker, progressViewModel,
+                        _browseManager, ExternalModManager),
                     _loggingViewModel,
                     new ToolsViewModel(Config, progressViewModel, _operationLocker, window, SpecialFolders, InstallManager, DebugBridge, this, InfoDumper,
                         _themeManager, _browseManager, ModManager, ExitApplication),

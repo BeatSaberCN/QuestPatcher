@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Media.Imaging;
 using QuestPatcher.Core;
+using QuestPatcher.Core.ModBrowser.Models;
 using QuestPatcher.Core.Modding;
 using QuestPatcher.Models;
 using QuestPatcher.Resources;
@@ -18,12 +19,12 @@ namespace QuestPatcher.ViewModels.Modding
     /// </summary>
     public class ModViewModel : ViewModelBase
     {
-        public string Name => Mod.Name;
+        public string Name => ExternalMod?.Name ?? Mod.Name;
         public string Author => Mod.Porter == null ? string.Format(Strings.Mod_Author, Mod.Author) : string.Format(Strings.Mod_AuthorWithPorter, Mod.Author, Mod.Porter);
 
         public string Version => $"v{Mod.Version}";
 
-        public string? Description => Mod.Description;
+        public string? Description => ExternalMod?.Description ?? Mod.Description;
         public Bitmap? CoverImage { get; set; }
 
         public bool IsInstalled
@@ -39,6 +40,18 @@ namespace QuestPatcher.ViewModels.Modding
         }
 
         public IMod Mod { get; }
+
+        public ExternalMod? ExternalMod
+        {
+            get;
+            internal set
+            {
+                field = value;
+                this.RaisePropertyChanged();
+                this.RaisePropertyChanged(nameof(Name));
+                this.RaisePropertyChanged(nameof(Description));
+            }
+        }
 
         public OperationLocker Locker { get; }
 

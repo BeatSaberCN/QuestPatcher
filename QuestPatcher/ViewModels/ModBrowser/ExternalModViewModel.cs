@@ -37,7 +37,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
                     return;
                 }
 
-                Log.Debug("Updating install status for external mod {Mod}: {Status}", Mod.Name,
+                Log.Verbose("Updating install status for external mod {Mod}: {Status}", Mod.Name,
                     value?.Version.ToString() ?? "Not installed");
                 if (field != null)
                 {

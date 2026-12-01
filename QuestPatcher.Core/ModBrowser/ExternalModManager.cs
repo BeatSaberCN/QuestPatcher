@@ -1,21 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
-using System.Net.Http.Json;
-using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using QuestPatcher.Core.ModBrowser.Models;
 using QuestPatcher.Core.Modding;
 using QuestPatcher.Core.Models;
-using QuestPatcher.Core.Utils;
 using Serilog;
 
 namespace QuestPatcher.Core.ModBrowser
 {
-    public class ExternalModManager
+    public class ExternalModManager : IDisposable
     {
         private const string BsqModsUrl = "https://mods.bsquest.xyz/";
         private const string BsqModsCnUrl = "https://qmods.bsaber.cn/";
@@ -28,16 +26,17 @@ namespace QuestPatcher.Core.ModBrowser
             _ => BsqModsUrl
         };
 
-        public event Action? ExternalModSourceChanged;
+        public event Action? ExternalModsLoaded;
 
         private readonly Config _config;
         private readonly ExternalFilesDownloader _filesDownloader;
         private readonly InstallManager _installManager;
         private readonly ModManager _modManager;
 
-        private readonly HttpClient _httpClient = WebUtils.HttpClient;
-        // url -> mods, cache keyed by full url
-        private readonly Dictionary<string, List<ExternalMod>> _modCache = new Dictionary<string, List<ExternalMod>>();
+        private CancellationTokenSource? _preloadCts;
+
+        // url -> loader, cache keyed by full url
+        private readonly Dictionary<string, ExternalModLoader> _loaders = [];
 
         private readonly Func<ExternalModSource> _getDefaultModSource;
 
@@ -52,54 +51,114 @@ namespace QuestPatcher.Core.ModBrowser
             _modManager = modManager;
             _getDefaultModSource = getDefaultModSource;
 
-            _config.PropertyChanged += (_, args) =>
+            _installManager.PropertyChanged += (_, args) =>
             {
-                if (args.PropertyName == nameof(_config.ExternalModSource))
+                if (string.IsNullOrEmpty(args.PropertyName) || args.PropertyName == nameof(InstallManager.InstalledApp))
                 {
-                    var action = ExternalModSourceChanged;
-                    action?.Invoke();
+                    PreLoadAvailableMods();
                 }
             };
+
+            _config.PropertyChanged += (_, args) =>
+            {
+                if (string.IsNullOrEmpty(args.PropertyName) || args.PropertyName == nameof(Config.ExternalModSource))
+                {
+                    PreLoadAvailableMods();
+                }
+            };
+        }
+
+        public void Dispose()
+        {
+            _preloadCts?.Cancel();
+            _preloadCts?.Dispose();
+            _preloadCts = null;
+
+            foreach (var loader in _loaders.Values)
+            {
+                loader.Dispose();
+            }
+
+            _loaders.Clear();
+        }
+
+        private void PreLoadAvailableMods()
+        {
+            _preloadCts?.Cancel();
+            _preloadCts?.Dispose();
+            _preloadCts = null;
+            var gameVersion = _installManager.InstalledApp?.Version;
+            if (gameVersion != null)
+            {
+                Log.Debug("Preloading available mods for {GameVersion}", gameVersion);
+                var cts = new CancellationTokenSource();
+                _preloadCts = cts;
+                _ = LoadAvailableMods(gameVersion, cts.Token);
+            }
+        }
+
+        private async Task<IDictionary<string, IDictionary<string, ExternalMod>>> LoadAvailableMods(string gameVersion,
+            CancellationToken cToken = default)
+        {
+            var url = $"{VersionModUrlBase}{gameVersion}.json";
+            if (!_loaders.TryGetValue(url, out var loader))
+            {
+                Log.Debug("Fetching mods for {GameVersion} from {Url}", gameVersion, VersionModUrlBase);
+                loader = new ExternalModLoader(url);
+                _loaders[url] = loader;
+            }
+
+            var mods = loader.Mods;
+            if (mods != null)
+            {
+                Log.Debug("Using cached mods for {GameVersion} from {Url}", gameVersion, VersionModUrlBase);
+            }
+            else
+            {
+                mods = await loader.GetAvailableMods(cToken).ConfigureAwait(true);
+            }
+
+            var action = ExternalModsLoaded;
+            action?.Invoke();
+            return mods;
+        }
+
+        public bool TryGetAllMods(string gameVersion, out IDictionary<string, IDictionary<string, ExternalMod>>? mods)
+        {
+            var url = $"{VersionModUrlBase}{gameVersion}.json";
+            if (!_loaders.TryGetValue(url, out var loader))
+            {
+                mods = null;
+                return false;
+            }
+
+            mods = loader.Mods;
+            return mods != null;
         }
 
         /// <summary>
         /// Gets the available mods for the specified game version
         /// </summary>
         /// <param name="gameVersion">The specific game version</param>
-        /// <param name="cToken">Cancels the request</param>
+        /// <param name="cToken">Stops waiting for the request. The actual request will continue for caching purposes</param>
         /// <returns>The mods available for the game version or null if http request failed</returns>
         /// <exception cref="OperationCanceledException">The request was cancelled through <paramref name="cToken"/></exception>
         /// <exception cref="Exception">Unexpected exception (not http) when loading mods</exception>
-        public async Task<IReadOnlyList<ExternalMod>?> GetAvailableMods(string gameVersion, CancellationToken cToken = default)
+        public async Task<IReadOnlyList<ExternalMod>?> GetAvailableMods(string gameVersion, CancellationToken cToken)
         {
-            var url = $"{VersionModUrlBase}{gameVersion}.json";
-            Log.Debug("Fetching mods for {GameVersion} from {Url}", gameVersion, url);
-            if (_modCache.TryGetValue(url, out var mods))
-            {
-                return mods;
-            }
-
-            mods = null;
-
             try
             {
                 // id -> version -> mod
-                var modsRaw =
-                    await _httpClient.GetFromJsonAsync<Dictionary<string, Dictionary<string, JsonElement>>>(url, cToken);
-                mods = new List<ExternalMod>(modsRaw!.Count);
-                foreach (var (id, versions) in modsRaw)
+                var mods = await LoadAvailableMods(gameVersion, cToken);
+                var latests = new List<ExternalMod>(mods.Count);
+                foreach (var (id, versions) in mods)
                 {
-                    // Deserialize entries one by one, so one invalid entry doesn't break the whole thing
-                    var latestMod = versions
-                        .Select(pair => ParseExternalMod(id, pair.Key, pair.Value))
-                        .OfType<ExternalMod>()
-                        .MaxBy(mod => mod.Version);
-                    if (latestMod != null)
-                    {
-                        mods.Add(latestMod);
-                    }
+                    var latestMod = versions.Values.MaxBy(mod => mod.Version);
+                    Debug.Assert(latestMod != null, $"No valid versions found for mod {id}");
+                    latests.Add(latestMod);
                 }
-                Log.Debug("Loaded {ModCount} available mods for {GameVersion}", mods.Count, gameVersion);
+
+                return latests;
             }
             catch (OperationCanceledException) when (cToken.IsCancellationRequested)
             {
@@ -134,35 +193,6 @@ namespace QuestPatcher.Core.ModBrowser
                 // Something unexpected happened
                 Log.Error(e, "Failed to fetch mods for {GameVersion}: {Message}", gameVersion, e.Message);
                 throw new Exception($"Failed to fetch mods for {gameVersion}", e);
-            }
-
-            if (mods != null)
-            {
-                _modCache[url] = mods;
-            }
-
-            return mods;
-        }
-
-        /// <summary>
-        /// Deserialize an external mod.
-        /// </summary>
-        /// <returns>The deserialize external mod, or null if it is invalid</returns>
-        private static ExternalMod? ParseExternalMod(string id, string version, JsonElement element)
-        {
-            try
-            {
-                var mod = element.Deserialize<ExternalMod>(JsonSerializerOptions.Web);
-                if (mod is { Version: not null })
-                {
-                    return mod;
-                }
-
-                Log.Warning("Skipping external mod {Id}@{Version}: missing version", id, version);
-            }
-            catch (Exception e)
-            {
-                Log.Warning(e, "Failed to deserialize external mod {Id}@{Version}: {Message}", id, version, e.Message);
             }
 
             return null;

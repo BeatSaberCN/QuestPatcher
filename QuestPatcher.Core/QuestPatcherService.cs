@@ -131,6 +131,7 @@ namespace QuestPatcher.Core
             CoreModManager.Dispose();
             DowngradeManger.Dispose();
             DownloadMirrorManager.Dispose();
+            ExternalModManager.Dispose();
 
             try
             {

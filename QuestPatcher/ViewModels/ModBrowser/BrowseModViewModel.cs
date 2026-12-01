@@ -132,9 +132,13 @@ namespace QuestPatcher.ViewModels.ModBrowser
                     }
                 }
             };
-            _externalModManager.ExternalModSourceChanged += () =>
+
+            _config.PropertyChanged += (_, args) =>
             {
-                _ = LoadMods();
+                if (string.IsNullOrEmpty(args.PropertyName) || args.PropertyName == nameof(Config.ExternalModSource))
+                {
+                    var __ = LoadMods();
+                }
             };
         }
 
