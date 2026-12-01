@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using QuestPatcher.Core.ModBrowser.Models;
 using QuestPatcher.Core.Modding;
@@ -35,6 +36,7 @@ namespace QuestPatcher.Core.ModBrowser
         private readonly ModManager _modManager;
 
         private readonly HttpClient _httpClient = WebUtils.HttpClient;
+        // url -> mods, cache keyed by full url
         private readonly Dictionary<string, List<ExternalMod>> _modCache = new Dictionary<string, List<ExternalMod>>();
 
         private readonly Func<ExternalModSource> _getDefaultModSource;
@@ -64,12 +66,15 @@ namespace QuestPatcher.Core.ModBrowser
         /// Gets the available mods for the specified game version
         /// </summary>
         /// <param name="gameVersion">The specific game version</param>
+        /// <param name="cToken">Cancels the request</param>
         /// <returns>The mods available for the game version or null if http request failed</returns>
+        /// <exception cref="OperationCanceledException">The request was cancelled through <paramref name="cToken"/></exception>
         /// <exception cref="Exception">Unexpected exception (not http) when loading mods</exception>
-        public async Task<IReadOnlyList<ExternalMod>?> GetAvailableMods(string gameVersion)
+        public async Task<IReadOnlyList<ExternalMod>?> GetAvailableMods(string gameVersion, CancellationToken cToken = default)
         {
-            Log.Debug("Fetching mods for {GameVersion}", gameVersion);
-            if (_modCache.TryGetValue(gameVersion, out var mods))
+            var url = $"{VersionModUrlBase}{gameVersion}.json";
+            Log.Debug("Fetching mods for {GameVersion} from {Url}", gameVersion, url);
+            if (_modCache.TryGetValue(url, out var mods))
             {
                 return mods;
             }
@@ -80,7 +85,7 @@ namespace QuestPatcher.Core.ModBrowser
             {
                 // id -> version -> mod
                 var modsRaw =
-                    await _httpClient.GetFromJsonAsync<Dictionary<string, Dictionary<string, JsonElement>>>($"{VersionModUrlBase}{gameVersion}.json");
+                    await _httpClient.GetFromJsonAsync<Dictionary<string, Dictionary<string, JsonElement>>>(url, cToken);
                 mods = new List<ExternalMod>(modsRaw!.Count);
                 foreach (var (id, versions) in modsRaw)
                 {
@@ -95,6 +100,11 @@ namespace QuestPatcher.Core.ModBrowser
                     }
                 }
                 Log.Debug("Loaded {ModCount} available mods for {GameVersion}", mods.Count, gameVersion);
+            }
+            catch (OperationCanceledException) when (cToken.IsCancellationRequested)
+            {
+                // Cancelled by the caller, not a timeout
+                throw;
             }
             catch (HttpRequestException e) when (e.StatusCode == HttpStatusCode.NotFound)
             {
@@ -128,7 +138,7 @@ namespace QuestPatcher.Core.ModBrowser
 
             if (mods != null)
             {
-                _modCache[gameVersion] = mods;
+                _modCache[url] = mods;
             }
 
             return mods;

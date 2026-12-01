@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Diagnostics;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using QuestPatcher.Core;
@@ -51,6 +52,8 @@ namespace QuestPatcher.ViewModels.ModBrowser
         public bool IsAnyModSelected => _selectedMods.Count > 0;
 
         private string? _currentGameVersion = null;
+
+        private CancellationTokenSource? _loadCts;
 
         public ModListState State
         {
@@ -137,14 +140,20 @@ namespace QuestPatcher.ViewModels.ModBrowser
 
         public async Task LoadMods()
         {
-            string? version = _currentGameVersion;
+            var version = _currentGameVersion;
             if (string.IsNullOrWhiteSpace(version)) return;
-            if (State == ModListState.Loading) return;
+
+            _loadCts?.Cancel();
+            // previous cts will be disposed by the previous load
+            var cts = new CancellationTokenSource();
+            _loadCts = cts;
+            var cToken = cts.Token;
+
             State = ModListState.Loading;
             UnsubscribeFromModInstallEvents();
-            await Task.Delay(100); // Delay to prevent flickering
             try
             {
+                await Task.Delay(100, cToken); // Delay to prevent flickering
                 foreach (var modVm in _modDictionary.Values)
                 {
                     modVm.Dispose();
@@ -152,7 +161,8 @@ namespace QuestPatcher.ViewModels.ModBrowser
 
                 _modDictionary.Clear();
                 _selectedMods.Clear();
-                var mods = await _externalModManager.GetAvailableMods(version);
+                var mods = await _externalModManager.GetAvailableMods(version, cToken);
+                cToken.ThrowIfCancellationRequested();
                 if (mods == null)
                 {
                     // network error
@@ -173,6 +183,11 @@ namespace QuestPatcher.ViewModels.ModBrowser
                     SetListState(ModListState.ModsLoaded, "");
                 }
             }
+            catch (OperationCanceledException) when (cToken.IsCancellationRequested)
+            {
+                Log.Debug("External mod loading cancelled by a newer load");
+                return;
+            }
             catch (Exception e)
             {
                 // unexpected error
@@ -181,6 +196,12 @@ namespace QuestPatcher.ViewModels.ModBrowser
             }
             finally
             {
+                if (_loadCts == cts)
+                {
+                    _loadCts = null;
+                }
+                cts.Dispose();
+
                 this.RaisePropertyChanged(nameof(Mods));
                 this.RaisePropertyChanged(nameof(IsAllModsSelected));
                 this.RaisePropertyChanged(nameof(IsAnyModSelected));
