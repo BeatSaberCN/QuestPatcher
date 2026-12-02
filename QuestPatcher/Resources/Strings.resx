@@ -772,9 +772,6 @@ Install the missing core mods?</value>
   <data name="Generic_CheckLogs" xml:space="preserve">
     <value>Check the logs for more information</value>
   </data>
-  <data name="PatchingOption_CleanUpMods" xml:space="preserve">
-    <value>Clean Up Mods</value>
-  </data>
   <data name="Patching_CurrentVersion" xml:space="preserve">
     <value>Current game version {0}</value>
   </data>
@@ -791,10 +788,6 @@ Newly released game versions may take some time before a downgrade is available<
   </data>
   <data name="Patching_SelectVersion_CoreModsUnavailable" xml:space="preserve">
     <value>Game version {0} doesn't have core mods yet, but there are multiple versions with core mods to downgrade to</value>
-  </data>
-  <data name="Patching_CleanUpModsDisabled_Text" xml:space="preserve">
-    <value>The patching option "Clean Up Mods" is not enabled
-Leftover old mods won't be cleaned up, which can stop the game from working properly.</value>
   </data>
   <data name="Patching_WrongModLoader_Text" xml:space="preserve">
     <value>Mods for game version {0} need the {1} mod loader, but you selected {2}.

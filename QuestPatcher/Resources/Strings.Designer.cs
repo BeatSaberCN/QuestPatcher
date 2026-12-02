@@ -1602,16 +1602,6 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The patching option &quot;Clean Up Mods&quot; is not enabled
-        ///Leftover old mods won&apos;t be cleaned up, which can stop the game from working properly..
-        /// </summary>
-        public static string Patching_CleanUpModsDisabled_Text {
-            get {
-                return ResourceManager.GetString("Patching_CleanUpModsDisabled_Text", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Current game version {0}.
         /// </summary>
         public static string Patching_CurrentVersion {
@@ -1831,15 +1821,6 @@ namespace QuestPatcher.Resources {
         public static string PatchingOption_BodyTracking {
             get {
                 return ResourceManager.GetString("PatchingOption_BodyTracking", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Clean Up Mods.
-        /// </summary>
-        public static string PatchingOption_CleanUpMods {
-            get {
-                return ResourceManager.GetString("PatchingOption_CleanUpMods", resourceCulture);
             }
         }
         

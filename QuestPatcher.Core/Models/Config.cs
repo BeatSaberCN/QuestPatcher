@@ -72,7 +72,6 @@ namespace QuestPatcher.Core.Models
 
                 if (!value)
                 {
-                    PatchingOptions.CleanUpMods = true;
                     PatchingOptions.AllowDowngrade = true;
                     PatchingOptions.InstallCoreMods = true;
                     AllowModDowngrade = true;

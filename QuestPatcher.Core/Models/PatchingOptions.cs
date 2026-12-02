@@ -49,16 +49,6 @@ namespace QuestPatcher.Core.Models
         /// </summary>
         public string? CustomSplashPath { get; set; }
 
-        public bool CleanUpMods
-        {
-            get;
-            set
-            {
-                field = value;
-                NotifyPropertyChanged();
-            }
-        } = true;
-
         public bool InstallCoreMods
         {
             get;

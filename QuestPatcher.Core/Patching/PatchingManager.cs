@@ -90,7 +90,7 @@ namespace QuestPatcher.Core.Patching
             var repoRoot =  _config.UseMirrorDownload
                 ? @"https://beatmods.wgzeyu.com/github/QuestUnstrippedUnity"
                 : @"https://raw.githubusercontent.com/Lauriethefish/QuestUnstrippedUnity/main";
-            
+
             // Only download the index once
             if (_libUnityIndex == null)
             {
@@ -181,7 +181,7 @@ namespace QuestPatcher.Core.Patching
                 "android.permission.WRITE_EXTERNAL_STORAGE",
                 "android.permission.MANAGE_EXTERNAL_STORAGE"
             ]);
-            
+
             var permissions = _config.PatchingOptions;
             if (permissions.Microphone)
             {
@@ -531,7 +531,7 @@ namespace QuestPatcher.Core.Patching
                 string apkPath = await _downgradeManger.PatchFiles(app, downgradeTo);
                 app = await InstallManager.LoadApkInfo(apkPath);
             }
-            
+
             bool scotland2 = _config.PatchingOptions.ModLoader == ModLoader.Scotland2;
 
             if (!app.Is64Bit)
@@ -711,7 +711,7 @@ namespace QuestPatcher.Core.Patching
                 await _modManager.UpdateModsStatus();
 
                 // Don't delete mods when it is repatch
-                if (!repatch && _config.PatchingOptions.CleanUpMods)
+                if (!repatch)
                 {
                     PatchingStage = PatchingStage.CleanUpMods;
                     await _modManager.DeleteAllMods();
@@ -736,8 +736,6 @@ namespace QuestPatcher.Core.Patching
                         }
                         else
                         {
-                            // delete all old mods to make sure there are no conflicts
-                            await _modManager.DeleteAllMods();
                             await _coreModsManager.InstallCoreModsAsync(coreMods, modLoader);
                         }
                     }

@@ -170,21 +170,6 @@ namespace QuestPatcher.ViewModels
 
             bool repatch = apk.ModLoader != null;
 
-            if (!Config.PatchingOptions.CleanUpMods)
-            {
-                var builder = new DialogBuilder
-                {
-                    Title = Strings.PatchingOption_CleanUpMods,
-                    Text = Strings.Patching_CleanUpModsDisabled_Text
-                };
-                
-                builder.OkButton.Text = Strings.Generic_ContinueAnyway;
-                if (!await builder.OpenDialogue(_mainWindow))
-                {
-                    return;
-                }
-            }
-
             var apkSemVer = apk.SemVersion;
             if (apkSemVer != null)
             {

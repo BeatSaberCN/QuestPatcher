@@ -56,7 +56,6 @@
                           Background="{DynamicResource PatchingOptionsBackground}" HorizontalAlignment="Stretch">
               <StackPanel Orientation="Horizontal" Spacing="25" Margin="10">
                 <TextBlock Text="{x:Static res:Strings.Patching_AdvancedOptions}" VerticalAlignment="Center" Padding="5 0" />
-                <ToggleSwitch IsChecked="{Binding Config.PatchingOptions.CleanUpMods}" Content="{x:Static res:Strings.PatchingOption_CleanUpMods}" />
                 <ToggleSwitch IsChecked="{Binding Config.PatchingOptions.InstallCoreMods}" Content="{x:Static res:Strings.PatchingOption_InstallCoreMods}" />
                 <ToggleSwitch IsChecked="{Binding Config.PatchingOptions.AllowDowngrade}" Content="{x:Static res:Strings.PatchingOption_AllowDowngrade}" />
                 <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">

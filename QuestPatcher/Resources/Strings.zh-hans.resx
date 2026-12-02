@@ -659,9 +659,6 @@
     <data name="Generic_CheckLogs" xml:space="preserve">
         <value>检查日志以获取更多信息</value>
     </data>
-    <data name="PatchingOption_CleanUpMods" xml:space="preserve">
-        <value>清理Mod</value>
-    </data>
     <data name="Patching_CurrentVersion" xml:space="preserve">
         <value>当前游戏版本 {0}</value>
     </data>
@@ -678,10 +675,6 @@
     </data>
     <data name="Patching_SelectVersion_CoreModsUnavailable" xml:space="preserve">
         <value>当前游戏版本 {0} 暂时还没有可用的核心MOD，但有多个有核心Mod的版本可以降级</value>
-    </data>
-    <data name="Patching_CleanUpModsDisabled_Text" xml:space="preserve">
-        <value>补丁选项 “清理Mod” 未启用
-这会跳过清理残留的旧版Mod导致游戏无法正常运行。</value>
     </data>
     <data name="Patching_WrongModLoader_Text" xml:space="preserve">
         <value>当前游戏版本 {0} 的Mod需要 {1} Mod注入器，而您选择了 {2}。
