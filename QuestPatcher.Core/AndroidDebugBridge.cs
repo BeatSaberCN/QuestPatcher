@@ -637,6 +637,11 @@ namespace QuestPatcher.Core
             await RunShellCommand($"rm -rf {path.WithForwardSlashes().EscapeBash()}");
         }
 
+        public async Task RemoveDirectories(List<string> paths)
+        {
+            await RunShellCommands(paths.Select(path => $"rm -rf {path.WithForwardSlashes().EscapeBash()}").ToList());
+        }
+
         public async Task CopyFile(string path, string destination)
         {
             await RunShellCommand(

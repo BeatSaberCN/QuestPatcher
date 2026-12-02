@@ -211,7 +211,6 @@ namespace QuestPatcher.ViewModels
             catch (Exception ex)
             {
                 Log.Error(ex, "Failed to delete all mods");
-                await _modManager.SaveMods();
             }
             finally
             {

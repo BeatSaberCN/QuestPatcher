@@ -139,24 +139,35 @@ namespace QuestPatcher.Core.Modding
             await mod.Provider.DeleteMod(mod);
         }
 
+        /// <summary>
+        /// Deletes the mod folders, including mods that QuestPatcher doesn't know about.
+        /// Files copied by mods, such as custom sabers, are kept.
+        /// </summary>
         public async Task DeleteAllMods()
         {
             Log.Warning("DELETING ALL MODS!");
-            // copy the list to prevent concurrent modification
-            foreach (var mod in AllMods.ToArray())
+            try
             {
-                try
+                await _debugBridge.RemoveDirectories([ModsPath, LibsPath, Sl2LibsPath, Sl2EarlyModsPath, Sl2LateModsPath, ModsExtractPath]);
+            }
+            finally
+            {
+                // Some mods may have been deleted even if it failed, so none of them can be trusted anymore
+                // copy the list to prevent concurrent modification
+                foreach (var mod in AllMods.ToArray())
                 {
-                    // no need to uninstall it and check dependency, because we are deleting all mods anyway
-                    await DeleteMod(mod);
+                    ModRemovedCallback(mod);
                 }
-                catch (Exception e)
+
+                foreach (var provider in _modProviders.Values)
                 {
-                    Log.Error(e, "Failed to delete {Mod}", mod.Name);
+                    provider.ClearMods();
                 }
+
+                await SaveMods();
             }
 
-            await SaveMods();
+            await CreateModDirectories();
         }
 
         /// <summary>
