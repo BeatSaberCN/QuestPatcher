@@ -422,6 +422,15 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Skip for Now.
+        /// </summary>
+        public static string CoreMods_Missing_Skip {
+            get {
+                return ResourceManager.GetString("CoreMods_Missing_Skip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Some required core mods are missing. Many mods won&apos;t work without them, since they depend on the core mods.
         ///Basic features such as custom songs are also provided by core mods.
         ///Install the missing core mods?.

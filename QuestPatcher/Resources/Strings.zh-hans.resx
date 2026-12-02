@@ -647,6 +647,9 @@
     <data name="CoreMods_Missing_Install" xml:space="preserve">
         <value>帮我补全</value>
     </data>
+    <data name="CoreMods_Missing_Skip" xml:space="preserve">
+        <value>暂不安装</value>
+    </data>
     <data name="CoreMods_InstallFailed_Text" xml:space="preserve">
         <value>安装核心Mod时发生了意料之外的错误</value>
     </data>

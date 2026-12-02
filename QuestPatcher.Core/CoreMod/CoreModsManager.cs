@@ -127,6 +127,8 @@ namespace QuestPatcher.Core.CoreMod
                 }
             }
 
+            await _modManager.SaveMods();
+
             return missingCoreMods;
         }
 

@@ -760,6 +760,9 @@ Install the missing core mods?</value>
   <data name="CoreMods_Missing_Install" xml:space="preserve">
     <value>Install Them</value>
   </data>
+  <data name="CoreMods_Missing_Skip" xml:space="preserve">
+    <value>Skip for Now</value>
+  </data>
   <data name="CoreMods_InstallFailed_Text" xml:space="preserve">
     <value>An unexpected error occurred while installing core mods</value>
   </data>

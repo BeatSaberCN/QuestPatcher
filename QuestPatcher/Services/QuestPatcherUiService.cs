@@ -80,24 +80,25 @@ namespace QuestPatcher.Services
             };
             _operationLocker = new();
             _operationLocker.StartOperation(); // Still loading
+            var coreModsChecker = new CoreModsChecker(CoreModManager, InstallManager, window);
             _browseManager = new BrowseImportManager(OtherFilesManager, ModManager, window, InstallManager,
-                _operationLocker, FilesDownloader, CoreModManager);
+                _operationLocker, FilesDownloader, coreModsChecker);
             ProgressViewModel progressViewModel = new(_operationLocker, FilesDownloader);
             _otherItemsView = new OtherItemsViewModel(OtherFilesManager, window, _browseManager, _operationLocker, progressViewModel);
             _patchingView = new PatchingViewModel(Config, _operationLocker, PatchingManager, InstallManager,
                 CoreModManager, DowngradeManger, window, progressViewModel, FilesDownloader);
             _aboutView = new AboutViewModel(progressViewModel);
             _browseModView = new BrowseModViewModel(window, Config, _operationLocker, progressViewModel, InstallManager,
-                ModManager, ExternalModManager);
+                ModManager, ExternalModManager, coreModsChecker);
 
             MainWindowViewModel mainWindowViewModel = new(
                 new LoadedViewModel(
                     _patchingView,
                     new ManageModsViewModel(ModManager, InstallManager, window, _operationLocker, progressViewModel,
-                        _browseManager, ExternalModManager),
+                        _browseManager, ExternalModManager, coreModsChecker),
                     _loggingViewModel,
                     new ToolsViewModel(Config, progressViewModel, _operationLocker, window, SpecialFolders, InstallManager, DebugBridge, this, InfoDumper,
-                        _themeManager, _browseManager, ModManager, ExitApplication),
+                        _themeManager, _browseManager, ModManager, coreModsChecker, ExitApplication),
                     _otherItemsView,
                     _aboutView,
                     Config,

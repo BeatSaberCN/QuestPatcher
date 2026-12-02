@@ -33,6 +33,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
         private readonly InstallManager _installManager;
         private readonly ModManager _modManager;
         private readonly ExternalModManager _externalModManager;
+        private readonly CoreModsChecker _coreModsChecker;
 
         private readonly Dictionary<string, ExternalModViewModel> _modDictionary = [];
         public IReadOnlyList<ExternalModViewModel> Mods => _modDictionary.Values.OrderBy(mod => mod.Mod.Name).ToList();
@@ -109,7 +110,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
             }
         }
 
-        public BrowseModViewModel(Window window, Config config, OperationLocker locker, ProgressViewModel progressView, InstallManager installManager, ModManager modManager, ExternalModManager externalModManager)
+        public BrowseModViewModel(Window window, Config config, OperationLocker locker, ProgressViewModel progressView, InstallManager installManager, ModManager modManager, ExternalModManager externalModManager, CoreModsChecker coreModsChecker)
         {
             _window = window;
             _config = config;
@@ -118,6 +119,7 @@ namespace QuestPatcher.ViewModels.ModBrowser
             _installManager = installManager;
             _modManager = modManager;
             _externalModManager = externalModManager;
+            _coreModsChecker = coreModsChecker;
 
             _installManager.PropertyChanged += (_, args) =>
             {
@@ -336,9 +338,13 @@ namespace QuestPatcher.ViewModels.ModBrowser
         /// <returns>Whether all mods are successfully installed</returns>
         public async Task<bool> InstallSelectedMods(ICollection<ExternalMod> mods)
         {
+            if (mods.Count == 0) return true;
+
             Locker.StartOperation();
             try
             {
+                if (!await _coreModsChecker.EnsureCoreModsAsync()) return false;
+
                 if (mods.Count == 1)
                 {
                     return await InstallMod(mods.First(), true);

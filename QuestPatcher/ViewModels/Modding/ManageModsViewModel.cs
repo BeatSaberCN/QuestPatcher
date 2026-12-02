@@ -17,11 +17,11 @@ namespace QuestPatcher.ViewModels.Modding
 
         public ManageModsViewModel(ModManager modManager, InstallManager installManager, Window mainWindow,
             OperationLocker locker, ProgressViewModel progressView, BrowseImportManager browseManager,
-            ExternalModManager externalModManager)
+            ExternalModManager externalModManager, CoreModsChecker coreModsChecker)
         {
             ProgressView = progressView;
             ModsList = new ModListViewModel(Strings.Mod_Section_Mods, true, modManager.Mods, modManager, installManager,
-                mainWindow, locker, browseManager, externalModManager);
+                mainWindow, locker, browseManager, externalModManager, coreModsChecker);
             // LibrariesList = new ModListViewModel(Strings.Mod_Section_Libraries, false, modManager.Libraries, modManager, installManager, mainWindow, locker, browseManager);
         }
     }

@@ -9,12 +9,9 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
 using QuestPatcher.Core;
-using QuestPatcher.Core.CoreMod;
-using QuestPatcher.Core.CoreMod.Models;
 using QuestPatcher.Core.Modding;
 using QuestPatcher.Models;
 using QuestPatcher.Resources;
-using QuestPatcher.Services;
 using Serilog;
 
 namespace QuestPatcher
@@ -31,7 +28,7 @@ namespace QuestPatcher
         private readonly InstallManager _installManager;
         private readonly ExternalFilesDownloader _filesDownloader;
         private readonly OperationLocker _locker;
-        private readonly CoreModsManager _coreModsManager;
+        private readonly CoreModsChecker _coreModsChecker;
 
         private readonly FilePickerFileType _modsFilter = new("Quest Mods")
         {
@@ -41,8 +38,8 @@ namespace QuestPatcher
         private Queue<FileImportInfo>? _currentImportQueue;
 
         public BrowseImportManager(OtherFilesManager otherFilesManager, ModManager modManager, Window mainWindow,
-            InstallManager installManager, OperationLocker locker,
-            ExternalFilesDownloader filesDownloader, CoreModsManager coreModsManager)
+            InstallManager installManager, OperationLocker locker, ExternalFilesDownloader filesDownloader,
+            CoreModsChecker coreModsChecker)
         {
             _otherFilesManager = otherFilesManager;
             _modManager = modManager;
@@ -50,7 +47,7 @@ namespace QuestPatcher
             _installManager = installManager;
             _locker = locker;
             _filesDownloader = filesDownloader;
-            _coreModsManager = coreModsManager;
+            _coreModsChecker = coreModsChecker;
         }
 
         private static FilePickerFileType GetCosmeticFilter(FileCopyType copyType)
@@ -88,7 +85,8 @@ namespace QuestPatcher
                 FileTypeFilter = filters
             });
 
-            if (files == null)
+            // The picker returns an empty list when cancelled
+            if (files == null || files.Count == 0)
             {
                 return;
             }
@@ -141,8 +139,8 @@ namespace QuestPatcher
             _locker.StartOperation();
             try
             {
-                // before attempting to import anything, check core mods
-                if (await CheckCoreMods(false))
+                // Before attempting to import anything, ensure core mods has been checked
+                if (await _coreModsChecker.EnsureCoreModsAsync())
                 {
                     await ProcessImportQueue();
                 }
@@ -468,151 +466,6 @@ namespace QuestPatcher
 
             await builder.OpenDialogue(_mainWindow);
             return selectedType;
-        }
-
-        public async Task CheckCoreMods()
-        {
-            try
-            {
-                _locker.StartOperation();
-                if (await CheckCoreMods(true))
-                {
-                    DialogBuilder builder = new()
-                    {
-                        Title = Strings.CoreMods_AllInstalled_Title, Text = Strings.CoreMods_AllInstalled_Text, HideCancelButton = true
-                    };
-                    await builder.OpenDialogue(_mainWindow);
-                }
-            }
-            catch (Exception e)
-            {
-                Log.Error(e, "Failed to check core mods");
-            }
-            finally
-            {
-                _locker.FinishOperation();
-            }
-        }
-
-        private async Task<bool> CheckCoreMods(bool manualCheck)
-        {
-            IReadOnlyList<CoreModData>? missingCoreMods;
-            try
-            {
-                missingCoreMods = await _coreModsManager.VerifyCoreModsAsync(manualCheck);
-            }
-            catch (Exception e)
-            {
-                Log.Error(e, "Failed to check core mods");
-                var builder = new DialogBuilder
-                {
-                    Title = Strings.CoreMods_CheckFailed_Title, Text = Strings.CoreMods_CheckFailed_Text, HideCancelButton = true
-                };
-                builder.WithException(e);
-                await builder.OpenDialogue(_mainWindow);
-                return false;
-            }
-
-            if (missingCoreMods == null)
-            {
-                // no core mods at all 
-                var builder = new DialogBuilder
-                {
-                    Title = Strings.CoreMods_NotAvailable_Title,
-                    Text = string.Format(Strings.CoreMods_NotAvailable_Text, _installManager.InstalledApp?.Version ?? "null"),
-                    HideCancelButton = manualCheck
-                };
-                builder.OkButton.Text = manualCheck ? Strings.CoreMods_NotAvailable_GotIt : Strings.CoreMods_NotAvailable_InstallAnyway;
-                bool accepted = await builder.OpenDialogue(_mainWindow);
-                // if manual check, always return false because there are no core mods at all
-                return !manualCheck && accepted;
-            }
-
-            if (missingCoreMods.Count == 0)
-            {
-                // all core mods are installed
-                return true;
-            }
-
-            Log.Warning("Core Mods Missing: {Mods}", missingCoreMods);
-            var builder1 = new DialogBuilder
-            {
-                Title = Strings.CoreMods_Missing_Title,
-                Text = Strings.CoreMods_Missing_Text
-            };
-            builder1.OkButton.Text = Strings.CoreMods_Missing_Install;
-
-            if (!await builder1.OpenDialogue(_mainWindow))
-            {
-                // User doesn't want to install the missing ones
-                return false;
-            }
-
-            try
-            {
-                Log.Information("Installing core mods");
-                return await InstallMissingCoreMods(missingCoreMods);
-            }
-            catch (Exception e)
-            {
-                Log.Error(e, "Failed to install core mods");
-                var builder2 = new DialogBuilder
-                {
-                    Title = Strings.Generic_Error, Text = Strings.CoreMods_InstallFailed_Text, HideCancelButton = true
-                };
-                builder2.WithException(e);
-                await builder2.OpenDialogue(_mainWindow);
-                return false;
-            }
-        }
-
-        private async Task<bool> InstallMissingCoreMods(IReadOnlyCollection<CoreModData> mods) 
-        {
-            var curModLoader = _installManager.InstalledApp?.ModLoader;
-            if (curModLoader is null)
-            {
-                return false;
-            }
-
-            try
-            {
-                await _coreModsManager.InstallCoreModsAsync(mods, curModLoader.Value);
-                return true;
-            }
-            catch (ModLoaderMismatchException e)
-            {
-                var dialog = new DialogBuilder
-                {
-                    Title = Strings.Mod_WrongModLoader_Title,
-                    Text = string.Format(Strings.Mod_WrongModLoader_Text, e.ModLoader, e.InstalledModLoader),
-                    HideCancelButton = true
-                };
-                await dialog.OpenDialogue(_mainWindow);
-                return false;
-            }
-            catch (ModDowngradeException e)
-            {
-                var dialog = new DialogBuilder
-                {
-                    Title = Strings.Mod_InstallFailed,
-                    Text = string.Format(Strings.Mod_Downgrade_Error, e.ModId, e.ExistingVersion, e.NewVersion),
-                    HideCancelButton = true
-                };
-                await dialog.OpenDialogue(_mainWindow);
-                return false;
-            }
-            catch (ModDependencyConflictException e)
-            {
-                var lines = e.Conflicts.Select(conflict => string.Format(Strings.Mod_DependencyConflict_Detail, conflict.DependantId, conflict.VersionRange, e.ModId, e.NewVersion));
-                var dialog = new DialogBuilder
-                {
-                    Title = Strings.Mod_InstallFailed,
-                    Text = string.Format(Strings.Mod_DependencyConflict_Error, e.ModId, e.NewVersion) + "\n" + string.Join("\n", lines),
-                    HideCancelButton = true
-                };
-                await dialog.OpenDialogue(_mainWindow);
-                return false;
-            }
         }
 
         /// <summary>

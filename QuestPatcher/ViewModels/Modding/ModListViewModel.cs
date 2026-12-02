@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Linq;
@@ -40,13 +41,15 @@ namespace QuestPatcher.ViewModels.Modding
 
         private readonly ExternalModManager _externalModManager;
 
+        private readonly CoreModsChecker _coreModsChecker;
+
         private readonly Window _mainWindow;
 
         private IDictionary<string, IDictionary<string, ExternalMod>>? _externalMods;
 
         public ModListViewModel(string title, bool showBrowse, ObservableCollection<IMod> mods, ModManager modManager,
             InstallManager installManager, Window mainWindow, OperationLocker locker, BrowseImportManager browseManager,
-            ExternalModManager externalModManager)
+            ExternalModManager externalModManager, CoreModsChecker coreModsChecker)
         {
             Title = title;
             ShowBrowse = showBrowse;
@@ -54,6 +57,7 @@ namespace QuestPatcher.ViewModels.Modding
             _browseManager = browseManager;
             _installManager = installManager;
             _externalModManager = externalModManager;
+            _coreModsChecker = coreModsChecker;
             _mainWindow = mainWindow;
 
             externalModManager.ExternalModsLoaded += OnExternalModsLoaded;
@@ -108,7 +112,20 @@ namespace QuestPatcher.ViewModels.Modding
 
         public async void OnCheckCoreModsClick()
         {
-            await _browseManager.CheckCoreMods();
+            if (!Locker.IsFree) return;
+            Locker.StartOperation();
+            try
+            {
+                await _coreModsChecker.CheckCoreModsAsync();
+            }
+            catch (Exception e)
+            {
+                Log.Error(e, "Failed to check core mods");
+            }
+            finally
+            {
+                Locker.FinishOperation();
+            }
         }
 
         public void OnDownloadLocalizationClick()

@@ -79,12 +79,14 @@ namespace QuestPatcher.ViewModels
         private readonly InfoDumper _dumper;
         private readonly BrowseImportManager _browseManager;
         private readonly ModManager _modManager;
+        private readonly CoreModsChecker _coreModsChecker;
         private readonly Action _quit;
 
         public ToolsViewModel(Config config, ProgressViewModel progressView, OperationLocker locker,
             Window mainWindow, SpecialFolders specialFolders, InstallManager installManager,
             AndroidDebugBridge debugBridge, QuestPatcherUiService uiService, InfoDumper dumper,
-            ThemeManager themeManager, BrowseImportManager browseManager, ModManager modManager, Action quit)
+            ThemeManager themeManager, BrowseImportManager browseManager, ModManager modManager,
+            CoreModsChecker coreModsChecker, Action quit)
         {
             Config = config;
             ProgressView = progressView;
@@ -92,6 +94,7 @@ namespace QuestPatcher.ViewModels
             ThemeManager = themeManager;
             _browseManager = browseManager;
             _modManager = modManager;
+            _coreModsChecker = coreModsChecker;
 
             _mainWindow = mainWindow;
             _specialFolders = specialFolders;
@@ -201,6 +204,7 @@ namespace QuestPatcher.ViewModels
             try
             {
                 Log.Information("Deleting all mods");
+                _coreModsChecker.InvalidateCheck();
                 //TODO Sky: Check result and prompt retry if failed
                 await _modManager.DeleteAllMods();
             }
