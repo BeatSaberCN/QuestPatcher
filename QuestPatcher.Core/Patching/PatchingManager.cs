@@ -502,9 +502,10 @@ namespace QuestPatcher.Core.Patching
 
         /// <summary>
         /// Begins patching the currently installed APK, then uninstalls it and installs the modded copy. (must be pulled before calling this)
-        /// <exception cref="FileDownloadFailedException">If downloading files necessary to mod the APK fails</exception>
         /// </summary>
-        public async Task PatchApp(AppDiff? downgradeTo = null)
+        /// <returns>Whether the app was patched. False if the user cancelled.</returns>
+        /// <exception cref="FileDownloadFailedException">If downloading files necessary to mod the APK fails</exception>
+        public async Task<bool> PatchApp(AppDiff? downgradeTo = null)
         {
             var app = _installManager.InstalledApp;
             if (app == null)
@@ -524,7 +525,7 @@ namespace QuestPatcher.Core.Patching
                 bool prepareResult = await _downgradeManger.PrepareFiles(app, downgradeTo);
                 if (!prepareResult)
                 {
-                    return;
+                    return false;
                 }
 
                 string apkPath = await _downgradeManger.PatchFiles(app, downgradeTo);
@@ -545,7 +546,7 @@ namespace QuestPatcher.Core.Patching
                     Log.Warning("App is 32 bit!");
                     if (!await _prompter.Prompt32Bit()) // Prompt the user to ask if they would like to continue, even though BS-hook doesn't work on 32 bit apps
                     {
-                        return;
+                        return false;
                     }
                 }
             }
@@ -555,7 +556,7 @@ namespace QuestPatcher.Core.Patching
                 Log.Warning("APK contains unknown modloader");
                 if (!await _prompter.PromptUnknownModLoader())
                 {
-                    return;
+                    return false;
                 }
             }
 
@@ -594,7 +595,7 @@ namespace QuestPatcher.Core.Patching
             {
                 if (!await _prompter.PromptUnstrippedUnityUnavailable())
                 {
-                    return;
+                    return false;
                 }
             }
 
@@ -743,6 +744,7 @@ namespace QuestPatcher.Core.Patching
             await _installManager.NewApkInstalled(_patchedApkPath);
 
             Log.Information("Patching complete!");
+            return true;
 
         }
     }
