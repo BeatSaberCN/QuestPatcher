@@ -42,6 +42,9 @@ resharper_formatter_tags_enabled = true
 resharper_local_function_body = block_body
 resharper_method_or_operator_body = block_body
 
+# XML doc comments: text inside a tag is not indented 
+resharper_xmldoc_indent_text = zero_indent
+
 # Attributes: one per section, on their own line (parameter attributes stay inline)
 resharper_csharp_force_attribute_style = separate
 resharper_csharp_keep_existing_attribute_arrangement = false
