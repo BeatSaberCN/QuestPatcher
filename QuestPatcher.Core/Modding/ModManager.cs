@@ -251,33 +251,53 @@ namespace QuestPatcher.Core.Modding
                 try
                 {
                     await using Stream configStream = File.OpenRead(configTemp.Path);
-                    var modConfig = await JsonSerializer.DeserializeAsync<ModConfig>(configStream, _configSerializationOptions);
-                    if (modConfig != null)
-                    {
-                        modConfig.Mods.ForEach(ModLoadedCallback);
-                        _modConfig = modConfig;
-                        Log.Debug("{ModsCount} mods loaded", AllMods.Count);
-                    }
+                    var modConfig = await JsonSerializer.DeserializeAsync<ModConfig>(configStream, _configSerializationOptions)
+                        ?? throw new JsonException("Mod config is null");
+                    modConfig.Mods.ForEach(ModLoadedCallback);
+                    _modConfig = modConfig;
+                    Log.Debug("{ModsCount} mods loaded", AllMods.Count);
                 }
                 catch (Exception ex)
                 {
-                    Log.Warning(ex, "Failed to load mods from quest config");
+                    Log.Warning(ex, "Failed to load mods from quest config, loading them from the extracted mod files instead");
+                    // Mods read before the failure are already registered with their providers
+                    Reset();
+                    await BackUpBrokenModConfig();
+                    await LoadLegacyMods();
                 }
             }
             else
             {
                 Log.Debug("No mod status config found, attempting to load legacy mods");
-
-                _modConfig = new();
-                foreach (var provider in _modProviders.Values)
-                {
-                    await provider.LoadLegacyMods();
-                }
-
-                await SaveMods();
+                await LoadLegacyMods();
             }
 
             await UpdateModsStatus();
+        }
+
+        private async Task BackUpBrokenModConfig()
+        {
+            string backupPath = $"{ConfigPath}.broken-{DateTime.Now:yyyyMMdd-HHmmss}";
+            try
+            {
+                await _debugBridge.Move(ConfigPath, backupPath);
+                Log.Information("Moved the broken mod config to {Path}", backupPath);
+            }
+            catch (AdbException ex)
+            {
+                Log.Error(ex, "Failed to back up the broken mod config");
+            }
+        }
+
+        private async Task LoadLegacyMods()
+        {
+            _modConfig = new();
+            foreach (var provider in _modProviders.Values)
+            {
+                await provider.LoadLegacyMods();
+            }
+
+            await SaveMods();
         }
 
         /// <summary>
