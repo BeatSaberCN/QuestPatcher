@@ -200,21 +200,33 @@ namespace QuestPatcher.ViewModels
             builder.CancelButton.Text = Strings.Tools_NeverMind;
             if (!await builder.OpenDialogue(_mainWindow)) return;
 
+            DialogBuilder? failed = null;
             Locker.StartOperation();
             try
             {
                 Log.Information("Deleting all mods");
                 _coreModsChecker.InvalidateCheck();
-                //TODO Sky: Check result and prompt retry if failed
                 await _modManager.DeleteAllMods();
             }
             catch (Exception ex)
             {
                 Log.Error(ex, "Failed to delete all mods");
+                failed = new DialogBuilder
+                {
+                    Title = Strings.Tools_DeleteAllMods_Failed_Title,
+                    Text = Strings.Tools_DeleteAllMods_Failed_Text,
+                    HideCancelButton = true
+                };
+                failed.WithException(ex);
             }
             finally
             {
                 Locker.FinishOperation();
+            }
+
+            if (failed != null)
+            {
+                await failed.OpenDialogue(_mainWindow);
             }
         }
 

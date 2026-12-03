@@ -2378,6 +2378,25 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Some mods may still be on the Quest.
+        ///Try again to delete them..
+        /// </summary>
+        public static string Tools_DeleteAllMods_Failed_Text {
+            get {
+                return ResourceManager.GetString("Tools_DeleteAllMods_Failed_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to delete all mods.
+        /// </summary>
+        public static string Tools_DeleteAllMods_Failed_Title {
+            get {
+                return ResourceManager.GetString("Tools_DeleteAllMods_Failed_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Afterwards, you can reinstall the core mods with the &quot;Check Core Mods&quot; button on the mod management page.
         ///Songs, models and other content won&apos;t be affected, and can be used again once mods matching your game version are installed..
         /// </summary>

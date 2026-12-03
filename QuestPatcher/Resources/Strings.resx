@@ -902,6 +902,13 @@ Songs, models and other content won't be affected, and can be used again once mo
   <data name="Tools_DeleteAllMods_Confirm" xml:space="preserve">
     <value>Yes, Delete Them</value>
   </data>
+  <data name="Tools_DeleteAllMods_Failed_Title" xml:space="preserve">
+    <value>Failed to delete all mods</value>
+  </data>
+  <data name="Tools_DeleteAllMods_Failed_Text" xml:space="preserve">
+    <value>Some mods may still be on the Quest.
+Try again to delete them.</value>
+  </data>
   <data name="Tools_ExpertMode_Title" xml:space="preserve">
     <value>Enable Expert Mode</value>
   </data>

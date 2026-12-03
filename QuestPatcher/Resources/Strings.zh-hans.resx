@@ -789,6 +789,13 @@
     <data name="Tools_DeleteAllMods_Confirm" xml:space="preserve">
         <value>好的，删掉</value>
     </data>
+    <data name="Tools_DeleteAllMods_Failed_Title" xml:space="preserve">
+        <value>删除所有Mod失败</value>
+    </data>
+    <data name="Tools_DeleteAllMods_Failed_Text" xml:space="preserve">
+        <value>部分Mod可能仍留在设备上，
+请重试以删除它们。</value>
+    </data>
     <data name="Tools_ExpertMode_Title" xml:space="preserve">
         <value>启用专家模式</value>
     </data>
