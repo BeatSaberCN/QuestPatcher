@@ -165,6 +165,18 @@ namespace QuestPatcher.Core.Modding
         /// </summary>
         public void Reset()
         {
+            // The file copies are registered again when the mods are loaded again
+            foreach (var mods in new[] { Mods, Libraries })
+            {
+                foreach (var mod in mods)
+                {
+                    foreach (var copyType in mod.FileCopyTypes)
+                    {
+                        _otherFilesManager.RemoveFileCopy(copyType);
+                    }
+                }
+            }
+
             Mods.Clear();
             Libraries.Clear();
             _modConfig = null;
