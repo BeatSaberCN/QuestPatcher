@@ -703,45 +703,52 @@ namespace QuestPatcher.Core.Patching
                 await _downgradeManger.PushObbFiles(downgradeTo.ObbDiffs);
             }
 
-            // Recreate the mod directories as they will not be present after the uninstall/backup restore
-            await _modManager.CreateModDirectories();
-            // When repatching, certain mods may have been deleted when the app was uninstalled, so we will check for this
-            await _modManager.UpdateModsStatus();
-
-            // Don't delete mods when it is repatch
-            if (!repatch && _config.PatchingOptions.CleanUpMods)
+            try
             {
-                PatchingStage = PatchingStage.CleanUpMods;
-                await _modManager.DeleteAllMods();
-            }
+                // Recreate the mod directories as they will not be present after the uninstall/backup restore
+                await _modManager.CreateModDirectories();
+                // When repatching, certain mods may have been deleted when the app was uninstalled, so we will check for this
+                await _modManager.UpdateModsStatus();
 
-            // Install core mods
-            if (!repatch && _config.PatchingOptions.InstallCoreMods)
-            {
-                PatchingStage = PatchingStage.InstallCoreMods;
-                var modLoader = scotland2 ? ModLoader.Scotland2 : ModLoader.QuestLoader;
-                if (modLoader != BeatSaberUtils.GetDefaultModLoader(app.SemVersion))
+                // Don't delete mods when it is repatch
+                if (!repatch && _config.PatchingOptions.CleanUpMods)
                 {
-                    Log.Warning("Mod loader is different from what the core mods need, not installing core mods");
+                    PatchingStage = PatchingStage.CleanUpMods;
+                    await _modManager.DeleteAllMods();
                 }
-                else
+
+                // Install core mods
+                if (!repatch && _config.PatchingOptions.InstallCoreMods)
                 {
-                    Log.Information("Installing core mods");
-                    var coreMods = await _coreModsManager.GetCoreModsAsync(app.Version);
-                    if (coreMods.Count == 0)
+                    PatchingStage = PatchingStage.InstallCoreMods;
+                    var modLoader = scotland2 ? ModLoader.Scotland2 : ModLoader.QuestLoader;
+                    if (modLoader != BeatSaberUtils.GetDefaultModLoader(app.SemVersion))
                     {
-                        Log.Debug("No core mods found");
+                        Log.Warning("Mod loader is different from what the core mods need, not installing core mods");
                     }
                     else
                     {
-                        // delete all old mods to make sure there are no conflicts
-                        await _modManager.DeleteAllMods();
-                        await _coreModsManager.InstallCoreModsAsync(coreMods, modLoader);
+                        Log.Information("Installing core mods");
+                        var coreMods = await _coreModsManager.GetCoreModsAsync(app.Version);
+                        if (coreMods.Count == 0)
+                        {
+                            Log.Debug("No core mods found");
+                        }
+                        else
+                        {
+                            // delete all old mods to make sure there are no conflicts
+                            await _modManager.DeleteAllMods();
+                            await _coreModsManager.InstallCoreModsAsync(coreMods, modLoader);
+                        }
                     }
                 }
             }
-
-            await _installManager.NewApkInstalled(_patchedApkPath);
+            finally
+            {
+                // The patched APK is installed even if setting up the mods failed.
+                // Updating the installed app switches the UI to the modded view, so it is only done at the end.
+                await _installManager.NewApkInstalled(_patchedApkPath);
+            }
 
             Log.Information("Patching complete!");
             return true;
