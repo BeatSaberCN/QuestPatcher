@@ -24,14 +24,24 @@ namespace QuestPatcher.ViewModels
         private readonly InstallManager _installManager;
         private readonly ModManager _modManager;
 
-        private readonly TaskCompletionSource<bool> _newAppInstalledTaskSource = new();
+        public enum InstallResult
+        {
+            Installed,
+            Failed,
+            Cancelled
+        }
 
-        private bool _appInstallSucceeded = false;
-        
+        private readonly TaskCompletionSource<InstallResult> _resultSource = new();
+
+        private InstallResult _result = InstallResult.Cancelled;
+
         public bool IsVersionSwitching { get; }
-        
-        public Task<bool> NewAppInstalled => _newAppInstalledTaskSource.Task;
-        
+
+        /// <summary>
+        /// Completes with the result of installing when the window is closed.
+        /// </summary>
+        public Task<InstallResult> Result => _resultSource.Task;
+
         private bool _isLoading;
         public bool IsLoading
         {
@@ -84,7 +94,7 @@ namespace QuestPatcher.ViewModels
                     return;
                 }
 
-                _newAppInstalledTaskSource.TrySetResult(_appInstallSucceeded);
+                _resultSource.TrySetResult(_result);
             };
         }
 
@@ -150,21 +160,29 @@ namespace QuestPatcher.ViewModels
             {
                 if (IsVersionSwitching)
                 {
-                    await _modManager.DeleteAllMods();
                     await _installManager.ReplaceApp(ApkPath, ObbPaths);
+                    try
+                    {
+                        await _modManager.DeleteAllMods();
+                    }
+                    catch (Exception e)
+                    {
+                        // The new version is installed, so the switch didn't fail
+                        Log.Error(e, "Failed to delete the mods of the previous version");
+                    }
                 }
                 else
                 {
                     await _installManager.InstallApp(ApkPath, ObbPaths);
                 }
 
-                _appInstallSucceeded = true;
+                _result = InstallResult.Installed;
                 // close the window after we're done, caller will handle success prompt
             }
             catch (Exception e)
             {
                 Log.Error(e, "Install game failed with exception: {Exception}", e.Message);
-                _appInstallSucceeded = false;
+                _result = InstallResult.Failed;
                 var dialog = new DialogBuilder
                 {
                     Title = Strings.Generic_Error,

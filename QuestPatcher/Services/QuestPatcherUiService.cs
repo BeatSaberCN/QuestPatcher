@@ -291,10 +291,10 @@ namespace QuestPatcher.Services
 
         /// <summary>
         /// Open the game installer menu to install a new version of the game.
-        /// Will reload QuestPatcher if the installation is successful.
+        /// Reloads QuestPatcher when the game was installed or a version switch failed.
         /// </summary>
         /// <param name="isVersionSwitching">Whether we are switching versions or freshly installing</param>
-        /// <returns>Whether new apk is successfully installed</returns>
+        /// <returns>Whether QuestPatcher was reloaded</returns>
         public async Task<bool> OpenGameInstallerMenu(bool isVersionSwitching)
         {
             Window downgradeWindow = new GameInstallerWindow();
@@ -302,8 +302,8 @@ namespace QuestPatcher.Services
             downgradeWindow.DataContext = vm;
             downgradeWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
             _ = downgradeWindow.ShowDialog(_mainWindow);
-            bool succeeded = await vm.NewAppInstalled;
-            if (succeeded)
+            var result = await vm.Result;
+            if (result == GameInstallerViewModel.InstallResult.Installed)
             {
                 DialogBuilder builder1 = new()
                 {
@@ -312,10 +312,17 @@ namespace QuestPatcher.Services
                     HideCancelButton = true
                 };
                 await builder1.OpenDialogue(_mainWindow);
+            }
+
+            // A failed version switch may have uninstalled the original app
+            bool reload = result == GameInstallerViewModel.InstallResult.Installed
+                          || (isVersionSwitching && result == GameInstallerViewModel.InstallResult.Failed);
+            if (reload)
+            {
                 await Reload();
             }
 
-            return succeeded;
+            return reload;
         }
 
         private async Task Reload()
