@@ -227,8 +227,9 @@ namespace QuestPatcher.Core
         /// <summary>
         /// Creates a backup of the /sdcard/Android/data/... directory for the current app.
         /// </summary>
-        /// <returns>The path to the backup on the quest</returns>
-        public async Task<string?> CreateDataBackup()
+        /// <returns>The path to the backup on the quest, or null if the app has no data directory</returns>
+        /// <exception cref="PatchingException">When the save data couldn't be backed up</exception>
+        private async Task<string?> CreateDataBackup()
         {
             string backupPath = string.Format(DataBackupTemplate, _config.AppId);
 
@@ -241,8 +242,20 @@ namespace QuestPatcher.Core
             // Remove the backup path if it already exists and then recreate it
             await _debugBridge.RemoveDirectory(backupPath);
             await _debugBridge.CreateDirectory(backupPath);
-            // Copy all the files to the data backup
-            await _debugBridge.Move(DataPath, backupPath);
+
+            var saveDataNames = (await _debugBridge.ListDirectoryFiles(DataPath, true))
+                .Where(name => name.EndsWith(".dat"))
+                .ToList();
+
+            try
+            {
+                // Copied rather than moved, so the data is untouched until the original app is uninstalled
+                await CopyDataDirectory(DataPath, Path.Combine(backupPath, "files"), saveDataNames);
+            }
+            catch (AdbException ex)
+            {
+                throw new PatchingException("Failed to back up the save data", ex);
+            }
 
             return backupPath;
         }
@@ -250,12 +263,12 @@ namespace QuestPatcher.Core
         /// <summary>
         /// Creates a backup of the /sdcard/Android/obb/... directory for the current app.
         /// </summary>
-        /// <returns>The path to the backup on the quest</returns>
-        public async Task<string?> CreateObbBackup()
+        /// <returns>The path to the backup on the quest, or null if the app has no obb directory</returns>
+        private async Task<string?> CreateObbBackup()
         {
             string backupPath = string.Format(ObbBackupTemplate, _config.AppId);
 
-            // Check if the data directory exists and skip if it doesn't.
+            // Check if the obb directory exists and skip if it doesn't.
             if (!await _debugBridge.Exists(ObbPath))
             {
                 return null;
@@ -263,41 +276,97 @@ namespace QuestPatcher.Core
 
             // Remove the backup path if it already exists
             await _debugBridge.RemoveDirectory(backupPath);
-            // Copy all the files to the data backup
-            await _debugBridge.Move(ObbPath, backupPath);
+            // Copied rather than moved, so the obb files are untouched until the original app is uninstalled
+            await _debugBridge.CopyDirectory(ObbPath, backupPath);
 
             return backupPath;
         }
 
         /// <summary>
         /// Restores a data backup created with CreateDataBackup.
-        /// Will delete any mod/lib files in the backup to avoid old mods causing crashes.
         /// </summary>
         /// <param name="backupPath">The path to the backup on the quest</param>
-        public async Task RestoreDataBackup(string backupPath)
+        /// <param name="removeOldMods">Whether to delete the restored mod/lib files to avoid old mods causing crashes</param>
+        /// <exception cref="PatchingException">When the save data couldn't be restored</exception>
+        private async Task RestoreDataBackup(string backupPath, bool removeOldMods = true)
         {
             string dataParentPath = Path.GetDirectoryName(DataPath)!;
             await _debugBridge.CreateDirectory(dataParentPath); // This is deleted upon uninstall
 
-            // Move the "files" folder within the backup to the "data" folder for the app.
-            await _debugBridge.Move(Path.Combine(backupPath, "files"), dataParentPath);
-            // Delete mod/library files to avoid old mods causing crashes
-            await _debugBridge.RemoveDirectory(Path.Combine(DataPath, "libs"));
-            await _debugBridge.RemoveDirectory(Path.Combine(DataPath, "mods"));
+            // Copy the "files" folder within the backup to the "data" folder for the app.
+            string copiedPath = Path.Combine(backupPath, "files");
+            var saveDataNames = (await _debugBridge.ListDirectoryFiles(copiedPath, true))
+                .Where(name => name.EndsWith(".dat"))
+                .ToList();
+            AdbException? copyError = null;
+            try
+            {
+                await CopyDataDirectory(copiedPath, DataPath, saveDataNames);
+            }
+            catch (AdbException ex)
+            {
+                copyError = ex;
+            }
+
+            try
+            {
+                if (removeOldMods)
+                {
+                    await _debugBridge.RemoveDirectory(Path.Combine(DataPath, "libs"));
+                    await _debugBridge.RemoveDirectory(Path.Combine(DataPath, "mods"));
+                }
+            }
+            finally
+            {
+                // The copies belong to adb's shell user, and the game can get stuck on a black screen if it can't write to them
+                await _debugBridge.MakeWritableRecursively(DataPath);
+            }
+
+            if (copyError != null)
+            {
+                throw new PatchingException("Failed to restore the save data", copyError);
+            }
+        }
+
+        /// <summary>
+        /// Copies a data directory, only failing if the save data in it couldn't be copied.
+        /// </summary>
+        /// <param name="saveDataNames">The names of the save data files in <paramref name="from"/></param>
+        private async Task CopyDataDirectory(string from, string to, List<string> saveDataNames)
+        {
+            try
+            {
+                await _debugBridge.CopyDirectory(from, to);
+            }
+            catch (AdbException ex)
+            {
+                // Some of the game's own caches can't be copied, which doesn't matter as long as the save data is
+                Log.Warning(ex, "Some files couldn't be copied");
+            }
+
+            // Copied again, so an error means the save data itself couldn't be copied
+            await _debugBridge.CopyFiles(PairFiles(saveDataNames, from, to));
+        }
+
+        private static List<KeyValuePair<string, string>> PairFiles(IEnumerable<string> names, string fromDirectory, string toDirectory)
+        {
+            return names.Select(name => new KeyValuePair<string, string>(Path.Combine(fromDirectory, name), Path.Combine(toDirectory, name))).ToList();
         }
 
         /// <summary>
         /// Restores a obb backup created with CreateObbBackup.
         /// </summary>
         /// <param name="backupPath">The path to the backup on the quest</param>
-        public async Task RestoreObbBackup(string backupPath)
+        private async Task RestoreObbBackup(string backupPath)
         {
-            // Remove the backup obb path if it already exists
+            // Remove the obb directory if it already exists
             await _debugBridge.RemoveDirectory(ObbPath);
-            // Move the obb backup to the original path.
-            await _debugBridge.Move(backupPath, ObbPath);
+            // Copied rather than moved, so the backup stays complete until the restore has worked
+            await _debugBridge.CopyDirectory(backupPath, ObbPath);
+            // The copies belong to adb's shell user, so make sure the game can use them
+            await _debugBridge.MakeWritableRecursively(ObbPath);
         }
-        
+
         public async Task<string?> DownloadObbFile(string obbName, string destinationFolder)
         {
             string obbPath = Path.Combine(ObbPath, obbName);
@@ -305,12 +374,12 @@ namespace QuestPatcher.Core
             {
                 return null;
             }
-            
+
             string destinationPath = Path.Combine(destinationFolder, obbName);
             await _debugBridge.DownloadFile(obbPath, destinationPath);
             return destinationPath;
         }
-        
+
         public async Task ReplaceObbFile(string oldObbName, string newObbName, string sourcePath)
         {
             string oldPath = Path.Combine(ObbPath, oldObbName);
@@ -318,56 +387,156 @@ namespace QuestPatcher.Core
             {
                 await _debugBridge.DeleteFile(oldPath);
             }
-            
+
             string newPath = Path.Combine(ObbPath, newObbName);
             await _debugBridge.UploadFile(sourcePath, newPath);
         }
-                
+
         /// <summary>
-        /// Uninstalls the current app if installed and then install a new app
+        /// Replaces the installed app with the given APK, keeping its data.
+        /// If the APK can't be installed, the original app is installed again.
         /// </summary>
-        /// <param name="path">The path to the apk to install</param>
-        public async Task ReplaceApp(string path, IReadOnlyCollection<string>? obbPaths = null)
+        /// <param name="path">The path to the APK to install</param>
+        /// <param name="obbPaths">Obb files that replace the current ones. If null, the current obb files are kept.</param>
+        /// <param name="onUninstalled">Called after the original app is uninstalled, before the APK is installed</param>
+        public async Task ReplaceApp(string path, IReadOnlyCollection<string>? obbPaths = null, Action? onUninstalled = null)
         {
+            string? originalApkPath = InstalledApp?.Path;
+            await _debugBridge.ForceStop(_config.AppId);
+
+            // The backups are copies, so the original app keeps all its files until it is uninstalled,
+            // and nothing has to be restored if anything fails before that
             Log.Information("Backing up data directory");
-            string? dataBackupPath = null;
+            string? dataBackupPath = await CreateDataBackup();
+            Log.Information("Backing up obb directory");
+            string? obbBackupPath = await CreateObbBackup();
+
             try
             {
-                dataBackupPath = await CreateDataBackup();
+                Log.Information("Uninstalling the original APK");
+                if (!await _debugBridge.UninstallApp(_config.AppId))
+                {
+                    Log.Warning("APK was already uninstalled");
+                }
             }
             catch (Exception ex)
             {
-                Log.Warning(ex, "Failed to create data backup");
-                dataBackupPath = null; // Indicate that the backup failed
+                if (await IsAppInstalled() != false)
+                {
+                    Log.Error(ex, "Failed to uninstall the original APK");
+                    throw;
+                }
+
+                // e.g. the connection dropped after the Quest had uninstalled it
+                Log.Warning(ex, "Uninstalling the original APK reported an error, but it is uninstalled");
             }
-            
+
+            onUninstalled?.Invoke();
             try
             {
-                if (InstalledApp != null)
+                Log.Information("Installing the new APK . . .");
+                await _debugBridge.InstallApp(path);
+                if (obbPaths != null)
                 {
-                    await _debugBridge.UninstallApp(_config.AppId);
-                    InstalledApp = null;
+                    await PushObbFiles(obbPaths);
                 }
             }
-            catch (Exception e)
+            catch (Exception ex)
             {
-                Log.Warning(e, "Failed to uninstall app: {Message}", e.GetType().Name + e.Message);
-                Log.Warning("Continuing with installation");
+                Log.Error(ex, "Failed to install the new APK, reinstalling the original one");
+                await ReinstallOriginalApp(originalApkPath, dataBackupPath, obbBackupPath);
+                throw;
             }
-            
-            await InstallApp(path, obbPaths);
-            
+
             if (dataBackupPath != null)
             {
                 Log.Information("Restoring data backup");
-                try
-                {
-                    await RestoreDataBackup(dataBackupPath);
-                }
-                catch (Exception ex)
-                {
-                    Log.Warning(ex, "Failed to restore data backup");
-                }
+                await TryRestoreDataBackup(dataBackupPath, true);
+            }
+
+            if (obbBackupPath == null) return;
+
+            if (obbPaths == null)
+            {
+                Log.Information("Restoring obb backup");
+                await RestoreObbBackup(obbBackupPath);
+                await DeleteObbBackup(obbBackupPath);
+                return;
+            }
+
+            // The new obb files have replaced the old ones
+            await DeleteObbBackup(obbBackupPath);
+        }
+
+        /// <returns>Whether the app is installed, or null if that can't be checked</returns>
+        private async Task<bool?> IsAppInstalled()
+        {
+            try
+            {
+                return await _debugBridge.IsPackageInstalled(_config.AppId);
+            }
+            catch (Exception ex)
+            {
+                Log.Warning(ex, "Failed to check whether the game is installed");
+                return null;
+            }
+        }
+
+        private async Task ReinstallOriginalApp(string? originalApkPath, string? dataBackupPath, string? obbBackupPath)
+        {
+            if (originalApkPath == null)
+            {
+                Log.Error("No original APK to reinstall");
+                return;
+            }
+
+            try
+            {
+                // Remove whatever part of the new app did get installed
+                await _debugBridge.UninstallApp(_config.AppId);
+            }
+            catch (Exception ex)
+            {
+                Log.Warning(ex, "Failed to uninstall the new APK, reinstalling the original one anyway");
+            }
+
+            await _debugBridge.InstallApp(originalApkPath);
+
+            if (dataBackupPath != null)
+            {
+                // The backups belong to the original app, so its mod files are kept
+                await TryRestoreDataBackup(dataBackupPath, false);
+            }
+
+            if (obbBackupPath != null)
+            {
+                await RestoreObbBackup(obbBackupPath);
+                await DeleteObbBackup(obbBackupPath);
+            }
+        }
+
+        private async Task TryRestoreDataBackup(string dataBackupPath, bool removeOldMods)
+        {
+            try
+            {
+                await RestoreDataBackup(dataBackupPath, removeOldMods);
+            }
+            catch (Exception ex)
+            {
+                // The game still works without its save data
+                Log.Error(ex, "Failed to restore data backup");
+            }
+        }
+
+        private async Task DeleteObbBackup(string obbBackupPath)
+        {
+            try
+            {
+                await _debugBridge.RemoveDirectory(obbBackupPath);
+            }
+            catch (Exception ex)
+            {
+                Log.Warning(ex, "Failed to delete the obb backup");
             }
         }
 
@@ -384,18 +553,23 @@ namespace QuestPatcher.Core
             InstalledApp = null;
             _quit();
         }
-        
-        public async Task InstallApp(string path, IReadOnlyCollection<string>? obbPaths = null)
+
+        /// <summary>
+        /// Installs the given APK and obb files when no app is installed.
+        /// </summary>
+        public async Task InstallApp(string path, IReadOnlyCollection<string> obbPaths)
         {
             await _debugBridge.InstallApp(path);
-            if (obbPaths != null)
+            await PushObbFiles(obbPaths);
+        }
+
+        private async Task PushObbFiles(IReadOnlyCollection<string> obbPaths)
+        {
+            await _debugBridge.CreateDirectory(ObbPath);
+            foreach (string obbPath in obbPaths)
             {
-                await _debugBridge.CreateDirectory(ObbPath);
-                foreach (string obbPath in obbPaths)
-                {
-                    string obbPathOnQuest = Path.Combine(ObbPath, Path.GetFileName(obbPath));
-                    await _debugBridge.UploadFile(obbPath, obbPathOnQuest);
-                }
+                string obbPathOnQuest = Path.Combine(ObbPath, Path.GetFileName(obbPath));
+                await _debugBridge.UploadFile(obbPath, obbPathOnQuest);
             }
         }
 

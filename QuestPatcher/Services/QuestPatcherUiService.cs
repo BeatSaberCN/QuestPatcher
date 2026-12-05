@@ -314,7 +314,7 @@ namespace QuestPatcher.Services
                 await builder1.OpenDialogue(_mainWindow);
             }
 
-            // A failed version switch may have uninstalled the original app
+            // A failed version switch may have reinstalled the original app
             bool reload = result == GameInstallerViewModel.InstallResult.Installed
                           || (isVersionSwitching && result == GameInstallerViewModel.InstallResult.Failed);
             if (reload)

@@ -65,8 +65,7 @@ namespace QuestPatcher.Core
             ModManager = new ModManager(Config, DebugBridge, OtherFilesManager);
             InstallManager = new InstallManager(SpecialFolders, DebugBridge, Config, ExitApplication);
             ModManager.RegisterModProvider(new QModProvider(ModManager, Config, DebugBridge, FilesDownloader));
-            DowngradeManger = new DowngradeManger(Config, InstallManager, FilesDownloader, DebugBridge, SpecialFolders,
-                Prompter);
+            DowngradeManger = new DowngradeManger(Config, InstallManager, FilesDownloader, SpecialFolders, Prompter);
             CoreModManager = new CoreModsManager(FilesDownloader, ModManager, InstallManager);
             PatchingManager = new PatchingManager(Config, DebugBridge, SpecialFolders, FilesDownloader, Prompter,
                 ModManager, InstallManager, DowngradeManger, CoreModManager);
