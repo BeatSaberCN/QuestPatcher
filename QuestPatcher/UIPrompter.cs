@@ -192,9 +192,13 @@ namespace QuestPatcher
             return builder.OpenDialogue(_mainWindow);
         }
 
-        public Task<bool> PromptGameBroken(bool uninstalled, Exception cause)
+        public Task<bool> PromptGameBroken(bool uninstalled, string? saveDataBackupPath, Exception cause)
         {
             var text = uninstalled ? Strings.Prompt_GameBroken_Uninstalled_Text : Strings.Prompt_GameBroken_NotUninstalled_Text;
+            if (saveDataBackupPath != null)
+            {
+                text += "\n\n" + string.Format(Strings.Prompt_GameBroken_SaveDataBackup, saveDataBackupPath);
+            }
 
             var builder = new DialogBuilder
             {

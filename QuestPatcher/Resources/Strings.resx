@@ -1127,4 +1127,9 @@ Please uninstall the game on your headset, then install it again.</value>
   <data name="Prompt_GameBroken_Quit" xml:space="preserve">
     <value>Quit QuestPatcher</value>
   </data>
+  <data name="Prompt_GameBroken_SaveDataBackup" xml:space="preserve">
+    <value>A copy of your save data (the .dat files) is kept on your headset in
+{0}
+Copy it somewhere safe before installing the game again, as patching again overwrites it.</value>
+  </data>
 </root>

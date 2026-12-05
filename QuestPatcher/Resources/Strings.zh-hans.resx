@@ -1014,4 +1014,9 @@ QuestPatcher 也无法将其卸载。
     <data name="Prompt_GameBroken_Quit" xml:space="preserve">
         <value>退出 QuestPatcher</value>
     </data>
+    <data name="Prompt_GameBroken_SaveDataBackup" xml:space="preserve">
+        <value>你的存档（.dat 文件）已备份在头显上的
+{0}
+请在重新安装游戏前将其复制到安全的位置，再次打补丁会覆盖它。</value>
+    </data>
 </root>

@@ -2153,6 +2153,17 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to A copy of your save data (the .dat files) is kept on your headset in
+        ///{0}
+        ///Copy it somewhere safe before installing the game again, as patching again overwrites it..
+        /// </summary>
+        public static string Prompt_GameBroken_SaveDataBackup {
+            get {
+                return ResourceManager.GetString("Prompt_GameBroken_SaveDataBackup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The Game Is Broken.
         /// </summary>
         public static string Prompt_GameBroken_Title {

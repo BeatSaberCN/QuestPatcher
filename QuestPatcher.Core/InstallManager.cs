@@ -40,6 +40,8 @@ namespace QuestPatcher.Core
         private const string ObbDirectoryTemplate = "/sdcard/Android/obb/{0}";
         private const string DataBackupTemplate = "/sdcard/QuestPatcher/{0}/backup";
         private const string ObbBackupTemplate = "/sdcard/QuestPatcher/{0}/obb";
+        private const string SaveDataBackupTemplate = "/sdcard/QuestPatcher/{0}/SaveData";
+        private const string DatakeeperTemplate = "/sdcard/ModData/{0}/Mods/datakeeper";
 
         /// <summary>
         /// The APK currently installed on the quest
@@ -230,16 +232,19 @@ namespace QuestPatcher.Core
         /// <summary>
         /// Creates a backup of the /sdcard/Android/data/... directory for the current app.
         /// </summary>
-        /// <returns>The path to the backup on the quest, or null if the app has no data directory</returns>
+        /// <remarks>
+        /// The backup isn't restored after installing. The restored files would belong to adb's shell user,
+        /// and datakeeper, which restores its own copies whenever the game starts, crashes the game when it can't replace them.
+        /// </remarks>
         /// <exception cref="PatchingException">When the save data couldn't be backed up</exception>
-        private async Task<string?> CreateDataBackup()
+        private async Task CreateDataBackup()
         {
             string backupPath = string.Format(DataBackupTemplate, _config.AppId);
 
             // Check if the data directory exists and skip if it doesn't.
             if (!await _debugBridge.Exists(DataPath))
             {
-                return null;
+                return;
             }
 
             // Remove the backup path if it already exists and then recreate it
@@ -250,6 +255,51 @@ namespace QuestPatcher.Core
                 .Where(name => name.EndsWith(".dat"))
                 .ToList();
 
+            // Let datakeeper restore the save data if it hasn't backed it up yet.
+            // This is the only way the save data comes back after installing, e.g. when modding the game for the first time.
+            try
+            {
+                var datakeeperPath = string.Format(DatakeeperTemplate, _config.AppId);
+                foreach (var name in saveDataNames)
+                {
+                    var datakeeperFile = Path.Combine(datakeeperPath, name);
+                    if (await _debugBridge.Exists(datakeeperFile)) continue;
+
+                    await _debugBridge.CreateDirectory(datakeeperPath);
+                    await _debugBridge.CopyFile(Path.Combine(DataPath, name), datakeeperFile);
+                }
+            }
+            catch (AdbException ex)
+            {
+                throw new PatchingException("Failed to copy the save data for datakeeper", ex);
+            }
+
+            // Copy the save data outside the data directory as an extra backup.
+            // Old copies are removed first, so a failed copy doesn't leave a mix of old and new copies.
+            if (saveDataNames.Count > 0)
+            {
+                var saveDataBackupPath = string.Format(SaveDataBackupTemplate, _config.AppId);
+                try
+                {
+                    await _debugBridge.RemoveDirectory(saveDataBackupPath);
+                    await _debugBridge.CreateDirectory(saveDataBackupPath);
+                    await _debugBridge.CopyFiles(PairFiles(saveDataNames, DataPath, saveDataBackupPath));
+                }
+                catch (Exception ex)
+                {
+                    Log.Warning(ex, "Failed to make the extra copy of the save data");
+                    try
+                    {
+                        // Otherwise the user would be pointed to an incomplete copy
+                        await _debugBridge.RemoveDirectory(saveDataBackupPath);
+                    }
+                    catch (Exception removeEx)
+                    {
+                        Log.Warning(removeEx, "Failed to remove the incomplete copy of the save data");
+                    }
+                }
+            }
+
             try
             {
                 // Copied rather than moved, so the data is untouched until the original app is uninstalled
@@ -259,8 +309,6 @@ namespace QuestPatcher.Core
             {
                 throw new PatchingException("Failed to back up the save data", ex);
             }
-
-            return backupPath;
         }
 
         /// <summary>
@@ -284,53 +332,6 @@ namespace QuestPatcher.Core
 
             return backupPath;
         }
-
-        /// <summary>
-        /// Restores a data backup created with CreateDataBackup.
-        /// </summary>
-        /// <param name="backupPath">The path to the backup on the quest</param>
-        /// <param name="removeOldMods">Whether to delete the restored mod/lib files to avoid old mods causing crashes</param>
-        /// <exception cref="PatchingException">When the save data couldn't be restored</exception>
-        private async Task RestoreDataBackup(string backupPath, bool removeOldMods = true)
-        {
-            string dataParentPath = Path.GetDirectoryName(DataPath)!;
-            await _debugBridge.CreateDirectory(dataParentPath); // This is deleted upon uninstall
-
-            // Copy the "files" folder within the backup to the "data" folder for the app.
-            string copiedPath = Path.Combine(backupPath, "files");
-            var saveDataNames = (await _debugBridge.ListDirectoryFiles(copiedPath, true))
-                .Where(name => name.EndsWith(".dat"))
-                .ToList();
-            AdbException? copyError = null;
-            try
-            {
-                await CopyDataDirectory(copiedPath, DataPath, saveDataNames);
-            }
-            catch (AdbException ex)
-            {
-                copyError = ex;
-            }
-
-            try
-            {
-                if (removeOldMods)
-                {
-                    await _debugBridge.RemoveDirectory(Path.Combine(DataPath, "libs"));
-                    await _debugBridge.RemoveDirectory(Path.Combine(DataPath, "mods"));
-                }
-            }
-            finally
-            {
-                // The copies belong to adb's shell user, and the game can get stuck on a black screen if it can't write to them
-                await _debugBridge.MakeWritableRecursively(DataPath);
-            }
-
-            if (copyError != null)
-            {
-                throw new PatchingException("Failed to restore the save data", copyError);
-            }
-        }
-
         /// <summary>
         /// Copies a data directory, only failing if the save data in it couldn't be copied.
         /// </summary>
@@ -396,7 +397,7 @@ namespace QuestPatcher.Core
         }
 
         /// <summary>
-        /// Replaces the installed app with the given APK, keeping its data.
+        /// Replaces the installed app with the given APK, keeping a backup of its data and its obb files.
         /// If the APK can't be installed, the original app is installed again.
         /// </summary>
         /// <param name="path">The path to the APK to install</param>
@@ -411,7 +412,7 @@ namespace QuestPatcher.Core
             // The backups are copies, so the original app keeps all its files until it is uninstalled,
             // and nothing has to be restored if anything fails before that
             Log.Information("Backing up data directory");
-            string? dataBackupPath = await CreateDataBackup();
+            await CreateDataBackup();
             Log.Information("Backing up obb directory");
             string? obbBackupPath = await CreateObbBackup();
 
@@ -448,16 +449,11 @@ namespace QuestPatcher.Core
             catch (Exception ex)
             {
                 Log.Error(ex, "Failed to install the new APK, reinstalling the original one");
-                await ReinstallOriginalApp(originalApkPath, dataBackupPath, obbBackupPath, ex);
+                await ReinstallOriginalApp(originalApkPath, obbBackupPath, ex);
                 throw;
             }
 
-            if (dataBackupPath != null)
-            {
-                Log.Information("Restoring data backup");
-                await TryRestoreDataBackup(dataBackupPath, true);
-            }
-
+            // The data backup must not be restored, see CreateDataBackup
             if (obbBackupPath == null) return;
 
             if (obbPaths == null)
@@ -490,7 +486,7 @@ namespace QuestPatcher.Core
                 uninstalled = await IsAppInstalled() == false;
             }
 
-            if (await _prompter.PromptGameBroken(uninstalled, cause))
+            if (await _prompter.PromptGameBroken(uninstalled, await FindSaveDataBackup(), cause))
             {
                 _quit();
             }
@@ -512,8 +508,22 @@ namespace QuestPatcher.Core
             }
         }
 
-        private async Task ReinstallOriginalApp(string? originalApkPath, string? dataBackupPath, string? obbBackupPath,
-            Exception installException)
+        /// <returns>The folder with the copy of the save data, or null if there is none</returns>
+        private async Task<string?> FindSaveDataBackup()
+        {
+            string path = string.Format(SaveDataBackupTemplate, _config.AppId);
+            try
+            {
+                return await _debugBridge.Exists(path) ? path : null;
+            }
+            catch (Exception ex)
+            {
+                Log.Warning(ex, "Failed to check for the save data backup");
+                return null;
+            }
+        }
+
+        private async Task ReinstallOriginalApp(string? originalApkPath, string? obbBackupPath, Exception installException)
         {
             if (originalApkPath == null)
             {
@@ -542,28 +552,10 @@ namespace QuestPatcher.Core
                 throw await GiveUpBrokenApp("Failed to reinstall the original APK", new AggregateException(installException, ex));
             }
 
-            if (dataBackupPath != null)
-            {
-                // The backups belong to the original app, so its mod files are kept
-                await TryRestoreDataBackup(dataBackupPath, false);
-            }
-
+            // The data backup must not be restored, see CreateDataBackup
             if (obbBackupPath != null)
             {
                 await RestoreObbBackupOrGiveUp(obbBackupPath);
-            }
-        }
-
-        private async Task TryRestoreDataBackup(string dataBackupPath, bool removeOldMods)
-        {
-            try
-            {
-                await RestoreDataBackup(dataBackupPath, removeOldMods);
-            }
-            catch (Exception ex)
-            {
-                // The game still works without its save data
-                Log.Error(ex, "Failed to restore data backup");
             }
         }
 
