@@ -86,7 +86,7 @@ namespace QuestPatcher.Services
             ProgressViewModel progressViewModel = new(_operationLocker, FilesDownloader);
             _otherItemsView = new OtherItemsViewModel(OtherFilesManager, window, _browseManager, _operationLocker, progressViewModel);
             _patchingView = new PatchingViewModel(Config, _operationLocker, PatchingManager, InstallManager,
-                CoreModManager, DowngradeManger, window, progressViewModel, FilesDownloader);
+                CoreModManager, DowngradeManger, window, progressViewModel, FilesDownloader, this);
             _aboutView = new AboutViewModel(progressViewModel);
             _browseModView = new BrowseModViewModel(window, Config, _operationLocker, progressViewModel, InstallManager,
                 ModManager, ExternalModManager, coreModsChecker);
@@ -283,7 +283,7 @@ namespace QuestPatcher.Services
         {
             Window downgradeWindow = new DowngradeWindow();
             var vm = new DowngradeViewModel(downgradeWindow, _mainWindow, Config, InstallManager, DowngradeManger,
-                _operationLocker!);
+                _operationLocker!, this);
             downgradeWindow.DataContext = vm;
             downgradeWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
             _ = downgradeWindow.ShowDialog(_mainWindow);
@@ -291,7 +291,7 @@ namespace QuestPatcher.Services
 
         /// <summary>
         /// Open the game installer menu to install a new version of the game.
-        /// Reloads QuestPatcher when the game was installed or a version switch failed.
+        /// Reloads QuestPatcher when the game was installed, a version switch failed, or the game was broken beyond repair.
         /// </summary>
         /// <param name="isVersionSwitching">Whether we are switching versions or freshly installing</param>
         /// <returns>Whether QuestPatcher was reloaded</returns>
@@ -314,8 +314,10 @@ namespace QuestPatcher.Services
                 await builder1.OpenDialogue(_mainWindow);
             }
 
-            // A failed version switch may have reinstalled the original app
+            // A failed version switch may have reinstalled the original app.
+            // When the game is broken, the user has already been told.
             bool reload = result == GameInstallerViewModel.InstallResult.Installed
+                          || result == GameInstallerViewModel.InstallResult.GameBroken
                           || (isVersionSwitching && result == GameInstallerViewModel.InstallResult.Failed);
             if (reload)
             {
@@ -325,8 +327,11 @@ namespace QuestPatcher.Services
             return reload;
         }
 
-        private async Task Reload()
+        public async Task Reload()
         {
+            // e.g. the user chose to quit in a prompt during the operation that asks for a reload
+            if (_isShuttingDown) return;
+
             if (_loggingViewModel != null)
             {
                 _loggingViewModel.LoggedText = ""; // Avoid confusing people by not showing existing logs

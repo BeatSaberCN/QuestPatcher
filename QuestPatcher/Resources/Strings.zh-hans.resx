@@ -995,4 +995,23 @@
     <data name="FileCopy_Box_Plural" xml:space="preserve">
         <value>墙壁（.box）</value>
     </data>
+    <data name="Prompt_GameBroken_Title" xml:space="preserve">
+        <value>游戏已损坏</value>
+    </data>
+    <data name="Prompt_GameBroken_Uninstalled_Text" xml:space="preserve">
+        <value>安装游戏时出现问题，游戏将无法运行。
+QuestPatcher 已将其卸载。
+请重新安装游戏。</value>
+    </data>
+    <data name="Prompt_GameBroken_NotUninstalled_Text" xml:space="preserve">
+        <value>安装游戏时出现问题，游戏将无法运行。
+QuestPatcher 也无法将其卸载。
+请先在头显上卸载游戏，然后重新安装。</value>
+    </data>
+    <data name="Prompt_GameBroken_Reload" xml:space="preserve">
+        <value>重新加载</value>
+    </data>
+    <data name="Prompt_GameBroken_Quit" xml:space="preserve">
+        <value>退出 QuestPatcher</value>
+    </data>
 </root>

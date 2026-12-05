@@ -8,6 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using QuestPatcher.Core.Downgrading.Models;
 using QuestPatcher.Core.Models;
+using QuestPatcher.Core.Patching;
 using QuestPatcher.Core.Utils;
 using Serilog;
 
@@ -84,6 +85,7 @@ namespace QuestPatcher.Core.Downgrading
         /// <returns>True if downgrade succeed, false if canceled</returns>
         /// <exception cref="FileDownloadFailedException">When necessary files needed for downgrade failed to download</exception>
         /// <exception cref="DowngradeException">When downgrade failed</exception>
+        /// <exception cref="GameBrokenException">When the game is broken beyond repair</exception>
         public async Task<bool> DowngradeApp(AppDiff appDiff)
         {
             var apk = _installManager.InstalledApp;
@@ -236,37 +238,34 @@ namespace QuestPatcher.Core.Downgrading
         {
             Log.Information("Installing downgraded APK");
             await _installManager.ReplaceApp(apkPath);
-
-            try
-            {
-                // Push patched obb files
-                Log.Information("Pushing patched obb files");
-                await PushObbFiles(obbDiffs);
-            }
-            catch (Exception e)
-            {
-                Log.Error("Failed to push obb files");
-                throw new DowngradeException("Failed to push patched obb files", e);
-            }
-            
+            await PushObbFiles(obbDiffs);
             await _installManager.NewApkInstalled(apkPath);
 
             Log.Information("App Downgraded successfully");
         }
 
         /// <summary>
-        ///     Push
+        /// Replaces the installed obb files with the patched ones.
         /// </summary>
-        /// <param name="obbDiffs"></param>
-        /// <exception cref="DowngradeException"></exception>
+        /// <exception cref="GameBrokenException">When an obb file can't be replaced</exception>
         internal async Task PushObbFiles(IList<FileDiff> obbDiffs)
         {
-            foreach (var obbDiff in obbDiffs)
+            Log.Information("Pushing patched obb files");
+            try
             {
-                string obbPath = Path.Combine(_outputFolder, obbDiff.OutputFileName);
-                string obbName = Path.GetFileName(obbPath);
-                Log.Debug("Pushing patched obb file {ObbName}", obbName);
-                await _installManager.ReplaceObbFile(obbDiff.FileName, obbDiff.OutputFileName, obbPath);
+                foreach (var obbDiff in obbDiffs)
+                {
+                    string obbPath = Path.Combine(_outputFolder, obbDiff.OutputFileName);
+                    string obbName = Path.GetFileName(obbPath);
+                    Log.Debug("Pushing patched obb file {ObbName}", obbName);
+                    await _installManager.ReplaceObbFile(obbDiff.FileName, obbDiff.OutputFileName, obbPath);
+                }
+            }
+            catch (Exception e)
+            {
+                // The old obb files are deleted before the new ones are pushed, so the downgraded game is left without some of them
+                Log.Error(e, "Failed to push patched obb files");
+                throw await _installManager.GiveUpBrokenApp("Failed to push patched obb files", e);
             }
         }
 

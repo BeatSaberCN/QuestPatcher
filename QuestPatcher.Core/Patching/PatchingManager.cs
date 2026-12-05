@@ -505,6 +505,7 @@ namespace QuestPatcher.Core.Patching
         /// </summary>
         /// <returns>Whether the app was patched. False if the user cancelled.</returns>
         /// <exception cref="FileDownloadFailedException">If downloading files necessary to mod the APK fails</exception>
+        /// <exception cref="GameBrokenException">If the game is broken beyond repair</exception>
         public async Task<bool> PatchApp(AppDiff? downgradeTo = null)
         {
             var app = _installManager.InstalledApp;

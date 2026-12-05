@@ -13,6 +13,7 @@ using QuestPatcher.Core.Patching;
 using QuestPatcher.Core.Utils;
 using QuestPatcher.Models;
 using QuestPatcher.Resources;
+using QuestPatcher.Services;
 using ReactiveUI;
 using Serilog;
 
@@ -49,11 +50,14 @@ namespace QuestPatcher.ViewModels
         private readonly CoreModsManager _coreModsManager;
         private readonly DowngradeManger _downgradeManger;
         private readonly Window _mainWindow;
+        private readonly QuestPatcherUiService _uiService;
 
         public PatchingViewModel(Config config, OperationLocker locker, PatchingManager patchingManager,
             InstallManager installManager, CoreModsManager coreModsManager, DowngradeManger downgradeManger,
-            Window mainWindow, ProgressViewModel progressBarView, ExternalFilesDownloader filesDownloader)
+            Window mainWindow, ProgressViewModel progressBarView, ExternalFilesDownloader filesDownloader,
+            QuestPatcherUiService uiService)
         {
+            _uiService = uiService;
             Config = config;
             Locker = locker;
             ProgressBarView = progressBarView;
@@ -204,6 +208,7 @@ namespace QuestPatcher.ViewModels
             IsPatchingInProgress = true;
             Locker.StartOperation();
             var patched = false;
+            var gameBroken = false;
             try
             {
                 var selection = new SelectionData { Proceed = true, Downgrade = null };
@@ -224,6 +229,12 @@ namespace QuestPatcher.ViewModels
                 {
                     Log.Debug("Not proceed with patching");
                 }
+            }
+            catch (GameBrokenException ex)
+            {
+                // The user has already been told
+                Log.Error(ex, "Patching left the game broken");
+                gameBroken = true;
             }
             catch (FileDownloadFailedException ex)
             {
@@ -256,6 +267,12 @@ namespace QuestPatcher.ViewModels
             {
                 IsPatchingInProgress = false;
                 Locker.FinishOperation();
+            }
+
+            if (gameBroken)
+            {
+                await _uiService.Reload();
+                return;
             }
 
             if (patched)

@@ -8,6 +8,7 @@ using Avalonia.Controls;
 using Avalonia.Platform.Storage;
 using QuestPatcher.Core;
 using QuestPatcher.Core.Modding;
+using QuestPatcher.Core.Patching;
 using QuestPatcher.Models;
 using QuestPatcher.Resources;
 using QuestPatcher.Services;
@@ -28,7 +29,8 @@ namespace QuestPatcher.ViewModels
         {
             Installed,
             Failed,
-            Cancelled
+            Cancelled,
+            GameBroken
         }
 
         private readonly TaskCompletionSource<InstallResult> _resultSource = new();
@@ -178,6 +180,12 @@ namespace QuestPatcher.ViewModels
 
                 _result = InstallResult.Installed;
                 // close the window after we're done, caller will handle success prompt
+            }
+            catch (GameBrokenException e)
+            {
+                // The user has already been told
+                Log.Error(e, "Installing left the game broken");
+                _result = InstallResult.GameBroken;
             }
             catch (Exception e)
             {

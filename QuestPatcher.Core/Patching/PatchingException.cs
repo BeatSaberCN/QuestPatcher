@@ -12,4 +12,12 @@ namespace QuestPatcher.Core.Patching
     {
         public GameIsCrackedException(string message) : base(message) { }
     }
+
+    /// <summary>
+    /// Thrown when installing left the game broken beyond repair, after the user has been told about it.
+    /// </summary>
+    public class GameBrokenException : PatchingException
+    {
+        public GameBrokenException(string message, Exception cause) : base(message, cause) { }
+    }
 }

@@ -62,13 +62,16 @@ namespace QuestPatcher.Core
         private readonly string _currentlyInstalledPath;
         private readonly AndroidDebugBridge _debugBridge;
         private readonly Config _config;
+        private readonly IUserPrompter _prompter;
         private readonly Action _quit;
 
-        public InstallManager(SpecialFolders specialFolders, AndroidDebugBridge debugBridge, Config config, Action quit)
+        public InstallManager(SpecialFolders specialFolders, AndroidDebugBridge debugBridge, Config config,
+            IUserPrompter prompter, Action quit)
         {
             _currentlyInstalledPath = Path.Combine(specialFolders.PatchingFolder, "currentlyInstalled.apk");
             _debugBridge = debugBridge;
             _config = config;
+            _prompter = prompter;
             _quit = quit;
         }
 
@@ -399,6 +402,7 @@ namespace QuestPatcher.Core
         /// <param name="path">The path to the APK to install</param>
         /// <param name="obbPaths">Obb files that replace the current ones. If null, the current obb files are kept.</param>
         /// <param name="onUninstalled">Called after the original app is uninstalled, before the APK is installed</param>
+        /// <exception cref="GameBrokenException">When the game is broken beyond repair</exception>
         public async Task ReplaceApp(string path, IReadOnlyCollection<string>? obbPaths = null, Action? onUninstalled = null)
         {
             string? originalApkPath = InstalledApp?.Path;
@@ -444,7 +448,7 @@ namespace QuestPatcher.Core
             catch (Exception ex)
             {
                 Log.Error(ex, "Failed to install the new APK, reinstalling the original one");
-                await ReinstallOriginalApp(originalApkPath, dataBackupPath, obbBackupPath);
+                await ReinstallOriginalApp(originalApkPath, dataBackupPath, obbBackupPath, ex);
                 throw;
             }
 
@@ -459,13 +463,39 @@ namespace QuestPatcher.Core
             if (obbPaths == null)
             {
                 Log.Information("Restoring obb backup");
-                await RestoreObbBackup(obbBackupPath);
-                await DeleteObbBackup(obbBackupPath);
+                await RestoreObbBackupOrGiveUp(obbBackupPath);
                 return;
             }
 
             // The new obb files have replaced the old ones
             await DeleteObbBackup(obbBackupPath);
+        }
+
+        /// <summary>
+        /// Uninstalls the broken app and tells the user to install it again. Quits if the user chooses to.
+        /// </summary>
+        /// <returns>The exception for the caller to throw</returns>
+        internal async Task<GameBrokenException> GiveUpBrokenApp(string message, Exception cause)
+        {
+            Log.Error("The game is broken beyond repair, uninstalling it");
+            bool uninstalled;
+            try
+            {
+                await _debugBridge.UninstallApp(_config.AppId);
+                uninstalled = true;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Failed to uninstall the broken game");
+                uninstalled = await IsAppInstalled() == false;
+            }
+
+            if (await _prompter.PromptGameBroken(uninstalled, cause))
+            {
+                _quit();
+            }
+
+            return new GameBrokenException(message, cause);
         }
 
         /// <returns>Whether the app is installed, or null if that can't be checked</returns>
@@ -482,12 +512,13 @@ namespace QuestPatcher.Core
             }
         }
 
-        private async Task ReinstallOriginalApp(string? originalApkPath, string? dataBackupPath, string? obbBackupPath)
+        private async Task ReinstallOriginalApp(string? originalApkPath, string? dataBackupPath, string? obbBackupPath,
+            Exception installException)
         {
             if (originalApkPath == null)
             {
                 Log.Error("No original APK to reinstall");
-                return;
+                throw await GiveUpBrokenApp("Failed to install the APK", installException);
             }
 
             try
@@ -500,7 +531,16 @@ namespace QuestPatcher.Core
                 Log.Warning(ex, "Failed to uninstall the new APK, reinstalling the original one anyway");
             }
 
-            await _debugBridge.InstallApp(originalApkPath);
+            try
+            {
+                await _debugBridge.InstallApp(originalApkPath);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Failed to reinstall the original APK");
+                // The install's error explains why the game had to be reinstalled
+                throw await GiveUpBrokenApp("Failed to reinstall the original APK", new AggregateException(installException, ex));
+            }
 
             if (dataBackupPath != null)
             {
@@ -510,8 +550,7 @@ namespace QuestPatcher.Core
 
             if (obbBackupPath != null)
             {
-                await RestoreObbBackup(obbBackupPath);
-                await DeleteObbBackup(obbBackupPath);
+                await RestoreObbBackupOrGiveUp(obbBackupPath);
             }
         }
 
@@ -526,6 +565,22 @@ namespace QuestPatcher.Core
                 // The game still works without its save data
                 Log.Error(ex, "Failed to restore data backup");
             }
+        }
+
+        private async Task RestoreObbBackupOrGiveUp(string obbBackupPath)
+        {
+            try
+            {
+                await RestoreObbBackup(obbBackupPath);
+            }
+            catch (Exception ex)
+            {
+                // The game doesn't work without its obb files, and rolling back would need them as well
+                Log.Error(ex, "Failed to restore obb backup");
+                throw await GiveUpBrokenApp("Failed to restore the obb backup", ex);
+            }
+
+            await DeleteObbBackup(obbBackupPath);
         }
 
         private async Task DeleteObbBackup(string obbBackupPath)
@@ -557,10 +612,19 @@ namespace QuestPatcher.Core
         /// <summary>
         /// Installs the given APK and obb files when no app is installed.
         /// </summary>
+        /// <exception cref="GameBrokenException">When the APK was installed, but the obb files couldn't be</exception>
         public async Task InstallApp(string path, IReadOnlyCollection<string> obbPaths)
         {
             await _debugBridge.InstallApp(path);
-            await PushObbFiles(obbPaths);
+            try
+            {
+                await PushObbFiles(obbPaths);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Failed to push obb files");
+                throw await GiveUpBrokenApp("Failed to push obb files", ex);
+            }
         }
 
         private async Task PushObbFiles(IReadOnlyCollection<string> obbPaths)
