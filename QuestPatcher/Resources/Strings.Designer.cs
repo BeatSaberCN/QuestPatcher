@@ -2124,6 +2124,66 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Something went wrong while installing the game, so it won&apos;t work.
+        ///QuestPatcher couldn&apos;t uninstall it either.
+        ///Please uninstall the game on your headset, then install it again..
+        /// </summary>
+        public static string Prompt_GameBroken_NotUninstalled_Text {
+            get {
+                return ResourceManager.GetString("Prompt_GameBroken_NotUninstalled_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quit QuestPatcher.
+        /// </summary>
+        public static string Prompt_GameBroken_Quit {
+            get {
+                return ResourceManager.GetString("Prompt_GameBroken_Quit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reload.
+        /// </summary>
+        public static string Prompt_GameBroken_Reload {
+            get {
+                return ResourceManager.GetString("Prompt_GameBroken_Reload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A copy of your save data (the .dat files) is kept on your headset in
+        ///{0}
+        ///Copy it somewhere safe before installing the game again, as patching again overwrites it..
+        /// </summary>
+        public static string Prompt_GameBroken_SaveDataBackup {
+            get {
+                return ResourceManager.GetString("Prompt_GameBroken_SaveDataBackup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Game Is Broken.
+        /// </summary>
+        public static string Prompt_GameBroken_Title {
+            get {
+                return ResourceManager.GetString("Prompt_GameBroken_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Something went wrong while installing the game, so it won&apos;t work.
+        ///QuestPatcher has uninstalled it.
+        ///Please install the game again..
+        /// </summary>
+        public static string Prompt_GameBroken_Uninstalled_Text {
+            get {
+                return ResourceManager.GetString("Prompt_GameBroken_Uninstalled_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The file
         ///{0}
         ///cannot be verified because its CRC data is missing.

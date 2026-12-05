@@ -8,8 +8,10 @@ using QuestPatcher.Core;
 using QuestPatcher.Core.Downgrading;
 using QuestPatcher.Core.Downgrading.Models;
 using QuestPatcher.Core.Models;
+using QuestPatcher.Core.Patching;
 using QuestPatcher.Models;
 using QuestPatcher.Resources;
+using QuestPatcher.Services;
 using ReactiveUI;
 using Serilog;
 
@@ -23,6 +25,7 @@ namespace QuestPatcher.ViewModels
         private readonly DowngradeManger _downgradeManger;
         private readonly InstallManager _installManager;
         private readonly OperationLocker _locker;
+        private readonly QuestPatcherUiService _uiService;
 
         private bool _isLoading = true;
 
@@ -41,8 +44,9 @@ namespace QuestPatcher.ViewModels
         }
 
         public DowngradeViewModel(Window window, Window mainWindow, Config config, InstallManager installManager,
-            DowngradeManger downgradeManger, OperationLocker locker)
+            DowngradeManger downgradeManger, OperationLocker locker, QuestPatcherUiService uiService)
         {
+            _uiService = uiService;
             _window = window;
             _mainWindow = mainWindow;
             _config = config;
@@ -134,6 +138,7 @@ namespace QuestPatcher.ViewModels
 
             IsLoading = true;
             DialogBuilder? dialog = null;
+            var gameBroken = false;
             try
             {
                 _locker.StartOperation();
@@ -142,6 +147,12 @@ namespace QuestPatcher.ViewModels
                 {
                     dialog = new DialogBuilder { Title = Strings.Downgrade_Success_Title, Text = Strings.Downgrade_Success_Text, HideCancelButton = true };
                 }
+            }
+            catch (GameBrokenException e)
+            {
+                // The user has already been told
+                Log.Error(e, "Downgrading left the game broken");
+                gameBroken = true;
             }
             catch (FileDownloadFailedException e)
             {
@@ -175,6 +186,12 @@ namespace QuestPatcher.ViewModels
                     _ = dialog.OpenDialogue(_mainWindow);
                     _window.Close();
                 }
+            }
+
+            if (gameBroken)
+            {
+                _window.Close();
+                await _uiService.Reload();
             }
         }
     }

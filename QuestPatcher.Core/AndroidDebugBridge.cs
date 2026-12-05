@@ -632,6 +632,24 @@ namespace QuestPatcher.Core
                 $"mv {from.WithForwardSlashes().EscapeBash()} {to.WithForwardSlashes().EscapeBash()}");
         }
 
+        /// <summary>
+        /// Copies <paramref name="from"/> to exactly <paramref name="to"/>, merging into it if it already exists.
+        /// </summary>
+        public async Task CopyDirectory(string from, string to)
+        {
+            // -T stops cp from copying into to/<name of from> when to exists, e.g. when RunCommand runs it again after reconnecting
+            await RunShellCommand(
+                $"cp -rT {from.WithForwardSlashes().EscapeBash()} {to.WithForwardSlashes().EscapeBash()}");
+        }
+
+        /// <summary>
+        /// Makes all files and directories in <paramref name="path"/> readable and writable by everyone.
+        /// </summary>
+        public async Task MakeWritableRecursively(string path)
+        {
+            await RunShellCommand($"chmod -R a+rwX {path.WithForwardSlashes().EscapeBash()}");
+        }
+
         public async Task DeleteFile(string path)
         {
             await RunShellCommand($"rm -f {path.WithForwardSlashes().EscapeBash()}");

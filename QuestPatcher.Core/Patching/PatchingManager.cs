@@ -505,6 +505,7 @@ namespace QuestPatcher.Core.Patching
         /// </summary>
         /// <returns>Whether the app was patched. False if the user cancelled.</returns>
         /// <exception cref="FileDownloadFailedException">If downloading files necessary to mod the APK fails</exception>
+        /// <exception cref="GameBrokenException">If the game is broken beyond repair</exception>
         public async Task<bool> PatchApp(AppDiff? downgradeTo = null)
         {
             var app = _installManager.InstalledApp;
@@ -625,77 +626,9 @@ namespace QuestPatcher.Core.Patching
                 await apk.DisposeAsync();
             }
 
-            // Close any running instance of the app.
-            await _debugBridge.ForceStop(_config.AppId);
-
-            Log.Information("Uninstalling the default APK . . .");
-            Log.Information("Backing up data directory");
-            string? dataBackupPath;
-            try
-            {
-                dataBackupPath = await _installManager.CreateDataBackup();
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex, "Failed to create data backup");
-                dataBackupPath = null; // Indicate that the backup failed
-            }
-
-            Log.Information("Backing up obb directory");
-            string? obbBackupPath;
-            try
-            {
-                obbBackupPath = await _installManager.CreateObbBackup();
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex, "Failed to create obb backup");
-                obbBackupPath = null; // Indicate that the backup failed
-            }
-
             PatchingStage = PatchingStage.UninstallingOriginal;
-            try
-            {
-                if(!await _debugBridge.UninstallApp(_config.AppId))
-                {
-                    Log.Warning("APK was already uninstalled");
-                }
-            }
-            catch (AdbException)
-            {
-                Log.Warning("Failed to remove the original APK, likely because it was already removed in a previous patching attempt");
-                Log.Warning("Will continue with modding anyway");
-            }
-
-            Log.Information("Installing the modded APK . . .");
-            PatchingStage = PatchingStage.InstallingModded;
-            await _debugBridge.InstallApp(_patchedApkPath);
-
-            if (dataBackupPath != null)
-            {
-                Log.Information("Restoring data backup");
-                try
-                {
-                    await _installManager.RestoreDataBackup(dataBackupPath);
-                }
-                catch (Exception ex)
-                {
-                    Log.Error(ex, "Failed to restore data backup");
-                }
-            }
-
-            if (obbBackupPath != null)
-            {
-                Log.Information("Restoring obb backup");
-                try
-                {
-                    await _installManager.RestoreObbBackup(obbBackupPath);
-                }
-                catch (Exception ex)
-                {
-                    Log.Error(ex, "Failed to restore obb backup");
-                }
-            }
+            await _installManager.ReplaceApp(_patchedApkPath,
+                onUninstalled: () => PatchingStage = PatchingStage.InstallingModded);
 
             if (!repatch && downgradeTo != null)
             {
@@ -705,7 +638,7 @@ namespace QuestPatcher.Core.Patching
 
             try
             {
-                // Recreate the mod directories as they will not be present after the uninstall/backup restore
+                // Recreate the mod directories as they will not be present after the uninstall
                 await _modManager.CreateModDirectories();
                 // When repatching, certain mods may have been deleted when the app was uninstalled, so we will check for this
                 await _modManager.UpdateModsStatus();

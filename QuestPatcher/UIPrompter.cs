@@ -191,5 +191,28 @@ namespace QuestPatcher
 
             return builder.OpenDialogue(_mainWindow);
         }
+
+        public Task<bool> PromptGameBroken(bool uninstalled, string? saveDataBackupPath, Exception cause)
+        {
+            var text = uninstalled ? Strings.Prompt_GameBroken_Uninstalled_Text : Strings.Prompt_GameBroken_NotUninstalled_Text;
+            if (saveDataBackupPath != null)
+            {
+                text += "\n\n" + string.Format(Strings.Prompt_GameBroken_SaveDataBackup, saveDataBackupPath);
+            }
+
+            var builder = new DialogBuilder
+            {
+                Title = Strings.Prompt_GameBroken_Title,
+                Text = text
+            };
+            builder.WithException(cause);
+            // Closing the dialog returns false, which reloads
+            builder.OkButton.Text = Strings.Prompt_GameBroken_Reload;
+            builder.OkButton.ReturnValue = false;
+            builder.CancelButton.Text = Strings.Prompt_GameBroken_Quit;
+            builder.CancelButton.ReturnValue = true;
+
+            return builder.OpenDialogue(_mainWindow);
+        }
     }
 }

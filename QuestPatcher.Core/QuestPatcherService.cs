@@ -63,10 +63,9 @@ namespace QuestPatcher.Core
             DebugBridge = new AndroidDebugBridge(FilesDownloader, prompter, ExitApplication);
             OtherFilesManager = new OtherFilesManager(DebugBridge, GetFileCopyTypeName);
             ModManager = new ModManager(Config, DebugBridge, OtherFilesManager);
-            InstallManager = new InstallManager(SpecialFolders, DebugBridge, Config, ExitApplication);
+            InstallManager = new InstallManager(SpecialFolders, DebugBridge, Config, Prompter, ExitApplication);
             ModManager.RegisterModProvider(new QModProvider(ModManager, Config, DebugBridge, FilesDownloader));
-            DowngradeManger = new DowngradeManger(Config, InstallManager, FilesDownloader, DebugBridge, SpecialFolders,
-                Prompter);
+            DowngradeManger = new DowngradeManger(Config, InstallManager, FilesDownloader, SpecialFolders, Prompter);
             CoreModManager = new CoreModsManager(FilesDownloader, ModManager, InstallManager);
             PatchingManager = new PatchingManager(Config, DebugBridge, SpecialFolders, FilesDownloader, Prompter,
                 ModManager, InstallManager, DowngradeManger, CoreModManager);

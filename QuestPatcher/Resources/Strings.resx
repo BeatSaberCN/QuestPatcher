@@ -1108,4 +1108,28 @@ Changing them may cause the game to crash or mods to not load properly</value>
   <data name="FileCopy_Box_Plural" xml:space="preserve">
     <value>Boxes</value>
   </data>
+  <data name="Prompt_GameBroken_Title" xml:space="preserve">
+    <value>The Game Is Broken</value>
+  </data>
+  <data name="Prompt_GameBroken_Uninstalled_Text" xml:space="preserve">
+    <value>Something went wrong while installing the game, so it won't work.
+QuestPatcher has uninstalled it.
+Please install the game again.</value>
+  </data>
+  <data name="Prompt_GameBroken_NotUninstalled_Text" xml:space="preserve">
+    <value>Something went wrong while installing the game, so it won't work.
+QuestPatcher couldn't uninstall it either.
+Please uninstall the game on your headset, then install it again.</value>
+  </data>
+  <data name="Prompt_GameBroken_Reload" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="Prompt_GameBroken_Quit" xml:space="preserve">
+    <value>Quit QuestPatcher</value>
+  </data>
+  <data name="Prompt_GameBroken_SaveDataBackup" xml:space="preserve">
+    <value>A copy of your save data (the .dat files) is kept on your headset in
+{0}
+Copy it somewhere safe before installing the game again, as patching again overwrites it.</value>
+  </data>
 </root>
