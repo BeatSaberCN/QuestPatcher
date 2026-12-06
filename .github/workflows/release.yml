@@ -1,0 +1,87 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - '*'
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    name: Check the version and write the release notes
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: pwsh
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        # The release notes link the changes since the previous tag
+        fetch-depth: 0
+    - name: Check the version
+      id: version
+      env:
+        TAG: ${{ github.ref_name }}
+      run: ./.github/scripts/Test-ReleaseVersion.ps1 -Tag $env:TAG
+    - name: Write the release notes
+      env:
+        TAG: ${{ github.ref_name }}
+        VERSION: ${{ steps.version.outputs.version }}
+      run: ./.github/scripts/New-ReleaseNotes.ps1 -Tag $env:TAG -Version $env:VERSION -Repository $env:GITHUB_REPOSITORY -OutFile ./release-notes.md
+    - name: Release Notes Upload
+      uses: actions/upload-artifact@v7
+      with:
+        name: release-notes
+        path: ./release-notes.md
+
+  standalone:
+    needs: prepare
+    uses: ./.github/workflows/standalone.yml
+
+  macos-dmg:
+    needs: prepare
+    uses: ./.github/workflows/macos-dmg.yml
+
+  windows-installer:
+    needs: prepare
+    uses: ./.github/workflows/windows-installer.yml
+
+  draft:
+    name: Create the draft release
+    needs: [prepare, standalone, macos-dmg, windows-installer]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+    - name: Release Assets Download
+      uses: actions/download-artifact@v8
+      with:
+        pattern: QuestPatcher-*
+        merge-multiple: true
+        # The standalone assets are zip files themselves
+        skip-decompress: true
+        path: ./assets
+    - name: Release Notes Download
+      uses: actions/download-artifact@v8
+      with:
+        name: release-notes
+    - name: Create the draft release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        TAG: ${{ github.ref_name }}
+        VERSION: ${{ needs.prepare.outputs.version }}
+        PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
+      run: |
+        args=(--draft --verify-tag --title "QuestPatcher $VERSION" --notes-file ./release-notes.md)
+        if [ "$PRERELEASE" = true ]; then
+          args+=(--prerelease)
+        fi
+        gh release create "$TAG" "${args[@]}" ./assets/*

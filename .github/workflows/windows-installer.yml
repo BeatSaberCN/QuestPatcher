@@ -1,10 +1,11 @@
 name: Windows Installer
 
 on:
-  release:
-    types:
-      - published
   workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -17,28 +18,14 @@ jobs:
       uses: actions/setup-dotnet@v6
       with:
         dotnet-version: 10.0.x
-    - name: Set version
-      if: ${{ github.event_name == 'release' }}
-      run: '"${{ github.event.release.tag_name }}" | Out-File -NoNewline -FilePath ./VERSION'
     - name: Build QuestPatcher
       run: dotnet publish QuestPatcher/QuestPatcher.csproj -c Release -r win-x64 --self-contained
     - name: Compile Installer
       # Inno Setup 6 is preinstalled on the Windows runners
       run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /f installer/installer.iss'
     - name: Artifact Upload
-      if: ${{ github.event_name != 'release' }}
       uses: actions/upload-artifact@v7
       with:
-        name: QuestPatcher-windows.exe
+        # Uploads the installer as is, named after the file
+        archive: false
         path: ./installer/QuestPatcher-windows.exe
-    - name: Upload Release Asset
-      id: upload-release-asset
-      if: ${{ github.event_name == 'release' }}
-      uses: actions/upload-release-asset@v1
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      with:
-        upload_url: ${{ github.event.release.upload_url }}
-        asset_path: ./installer/QuestPatcher-windows.exe
-        asset_name: QuestPatcher-windows.exe
-        asset_content_type: application/octet-stream
