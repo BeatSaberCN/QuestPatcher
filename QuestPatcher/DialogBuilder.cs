@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using System.Windows.Input;
 using Avalonia.Controls;
 using Avalonia.Media;
+using Markdown.Avalonia;
+using QuestPatcher.Utils;
 using QuestPatcher.Views;
 
 namespace QuestPatcher
@@ -48,6 +51,11 @@ namespace QuestPatcher
         /// Text to display in the dialogue, underlined
         /// </summary>
         public string? Text { get; set; }
+
+        /// <summary>
+        /// Markdown to display below the text in a scrollable viewer, or null to show none.
+        /// </summary>
+        public string? MarkdownText { get; set; }
 
         /// <summary>
         /// The default OK button.
@@ -121,6 +129,20 @@ namespace QuestPatcher
 
             dialogue.Title = Title ?? "Placeholder Text";
 
+            var markdownViewer = dialogue.FindControl<MarkdownScrollViewer>("MarkdownViewer")!;
+            if (MarkdownText == null)
+            {
+                dialogue.FindControl<Border>("MarkdownBorder")!.IsVisible = false;
+            }
+            else
+            {
+                if (markdownViewer.Engine is IMarkdownEngine engine)
+                {
+                    engine.HyperlinkCommand = new OpenWebpageCommand();
+                }
+                markdownViewer.Markdown = MarkdownText;
+            }
+
             var stackTraceText = dialogue.FindControl<TextBox>("StackTraceText")!;
             if (_stackTrace == null)
             {
@@ -188,6 +210,27 @@ namespace QuestPatcher
 
             // This task will complete when a button is clicked that is set to complete the task
             return completionSource.Task;
+        }
+
+        /// <summary>
+        /// Opens clicked markdown links in the browser. Only absolute http and https links are opened.
+        /// </summary>
+        private class OpenWebpageCommand : ICommand
+        {
+            public event EventHandler? CanExecuteChanged { add { } remove { } }
+
+            public bool CanExecute(object? parameter) =>
+                parameter is string url
+                && Uri.TryCreate(url, UriKind.Absolute, out var uri)
+                && uri.Scheme is "http" or "https";
+
+            public void Execute(object? parameter)
+            {
+                if (CanExecute(parameter))
+                {
+                    Util.OpenWebpage((string) parameter!);
+                }
+            }
         }
     }
 }

@@ -45,6 +45,7 @@
     <PackageReference Include="Avalonia.Themes.Fluent" />
     <PackageReference Include="Avalonia.Controls.DataGrid" />
     <PackageReference Include="Dotnet.Bundle" />
+    <PackageReference Include="Markdown.Avalonia.Tight" />
   </ItemGroup>
 
   <ItemGroup>

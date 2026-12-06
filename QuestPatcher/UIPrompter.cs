@@ -25,10 +25,15 @@ namespace QuestPatcher
 
         public async Task PromptUpdateAvailable(string latest)
         {
+            var changes = SemanticVersioning.Version.TryParse(latest, out var latestVersion)
+                ? await ChangelogLoader.TryLoadChanges(VersionUtil.QuestPatcherVersion, latestVersion)
+                : null;
+
             DialogBuilder builder = new()
             {
                 Title = Strings.Prompt_Update_Title,
                 Text = string.Format(Strings.Prompt_Update_Text, VersionUtil.QuestPatcherVersion, latest),
+                MarkdownText = changes,
                 HideOkButton = true,
                 HideCancelButton = true
             };

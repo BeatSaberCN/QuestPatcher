@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:mdxaml="https://github.com/whistyun/Markdown.Avalonia.Tight"
         mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="200"
         SizeToContent="WidthAndHeight"
         CanResize="False"
@@ -19,6 +20,24 @@
               </Panel>
               <StackPanel DockPanel.Dock="Bottom" Orientation="Vertical" Spacing="15" Margin="10 0 10 10">
                 <TextBlock Name="MessageText" TextAlignment="Center" FontSize="14" MaxWidth="450" TextWrapping="Wrap"/>
+                <Border Name="MarkdownBorder" Width="450" Padding="10 4"
+                        BorderBrush="{DynamicResource TextControlBorderBrush}"
+                        BorderThickness="{DynamicResource TextControlBorderThemeThickness}"
+                        CornerRadius="{DynamicResource ControlCornerRadius}">
+                  <mdxaml:MarkdownScrollViewer Name="MarkdownViewer" MarkdownStyleName="FluentTheme" MaxHeight="300">
+                    <mdxaml:MarkdownScrollViewer.Resources>
+                      <!-- The markdown style scales all its font sizes from this -->
+                      <!-- ReSharper disable once Xaml.RedundantResource -->
+                      <x:Double x:Key="ControlContentThemeFontSize">12</x:Double>
+                    </mdxaml:MarkdownScrollViewer.Resources>
+                    <mdxaml:MarkdownScrollViewer.Styles>
+                      <!-- Halves the markdown style's list indent -->
+                      <Style Selector="Grid.List">
+                        <Setter Property="Margin" Value="20,0,0,0" />
+                      </Style>
+                    </mdxaml:MarkdownScrollViewer.Styles>
+                  </mdxaml:MarkdownScrollViewer>
+                </Border>
                 <TextBox Name="StackTraceText" FontSize="12" IsReadOnly="true" MaxWidth="450" MaxHeight="300" MinHeight="120" ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Name="ButtonsPanel" />
               </StackPanel>

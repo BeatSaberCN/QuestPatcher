@@ -20,6 +20,7 @@
     <PackageVersion Include="BsDiff" Version="1.1.0" />
     <PackageVersion Include="Dotnet.Bundle" Version="0.9.13" />
     <PackageVersion Include="JetBrains.Annotations" Version="2026.2.0" />
+    <PackageVersion Include="Markdown.Avalonia.Tight" Version="11.0.3" />
     <PackageVersion Include="QuestPatcher.QMod" Version="2.2.1" />
     <PackageVersion Include="SemanticVersioning" Version="3.0.0" />
     <PackageVersion Include="Serilog" Version="4.4.1" />
