@@ -40,7 +40,7 @@ ArchitecturesInstallIn64BitMode=x64
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
-Name: "chinesesimplified"; MessagesFile: ".\ChineseSimplified.isl"; InfoBeforeFile: ".\information-chinesesimplified.rtf"
+Name: "chinesesimplified"; MessagesFile: ".\ChineseSimplified.isl"; InfoBeforeFile: ".\information-chinesesimplified.txt"
 
 [Files]
 Source: "..\QuestPatcher\bin\Release\net10.0\win-x64\publish\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
