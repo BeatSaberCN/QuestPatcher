@@ -1,5 +1,42 @@
 # 更新日志
 
+## 2.13.0 - 2026-12-06
+
+* 恢复了界面语言选项，所有功能均已支持多语言 [#49](https://github.com/BeatSaberCN/QuestPatcher/pull/49)
+* 打过补丁的游戏不再触发“恢复应用”提示 [#47](https://github.com/BeatSaberCN/QuestPatcher/pull/47)
+* 打补丁或降级时安装游戏失败，现在会恢复到之前的状态 [#50](https://github.com/BeatSaberCN/QuestPatcher/pull/50)
+* 新增跟随界面语言的默认Mod数据源
+* 重做了存档的备份和恢复
+* 更新提示新增显示更新内容
+* 已安装的Mod现在会显示Mod数据源中的名称和描述 [#37](https://github.com/BeatSaberCN/QuestPatcher/issues/37)
+* 新增缺少核心Mod时暂不安装的选项
+* Mod浏览器新增安装Mod前的核心Mod检查
+* 专家模式新增可以禁止降级Mod的选项
+* 打补丁（不包括重新打补丁）时现在总是会删除所有Mod
+* Mod注入器不匹配的提示改为引导在工具中使用“重新打补丁”
+* 支持在Mod列表文件无法读取时，从已安装的Mod中恢复Mod列表
+* “删除所有Mod”改为直接删除Mod文件夹
+* “下载汉化Mod”按钮改为“下载社区翻译”，游戏版本为1.40.8及以上时引导
+  安装 [Loqolizer](https://github.com/BeatSaberCN/Loqolizer/releases)
+* 移除了Icey安装器
+* 补全了缺失的中文翻译
+* 升级到.NET 10 [#41](https://github.com/BeatSaberCN/QuestPatcher/pull/41)
+* 诸多代码和错误处理的改进
+* 问题修复
+    - 修复了下载失败时会保存错误的数据的问题
+    - 修复了过时的下载缓存不会被更新的问题 [#44](https://github.com/BeatSaberCN/QuestPatcher/pull/44)
+    - 修复了偶尔找不到adb的问题
+    - 修复了重新加载后Mod文件复制类型重复的问题
+    - 修复了安装失败后推送到设备的APK没有被删除的问题
+    - 修复了ADB出错后旧版Mod被删除的问题
+    - 修复了APK中的补丁标记损坏时无法启动的问题
+    - 修复了重新打补丁失败或取消后仍然提示成功的问题
+    - 修复了在操作进行时拖入链接会解锁界面的问题
+    - 修复了打补丁或降级失败后游戏信息过时的问题 [#30](https://github.com/BeatSaberCN/QuestPatcher/issues/30)
+    - 修复了无法正确检查Quest上的文件是否存在的问题
+    - 修复了设备断开连接时命令被误认为成功的问题
+    - 修复了切换Mod数据源后Mod浏览器没有更新的问题
+
 ## 2.12.2 - 2026-02-07
 
 * 给软件安装包添加了中文
