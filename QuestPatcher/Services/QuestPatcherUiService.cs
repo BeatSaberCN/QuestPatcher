@@ -346,8 +346,9 @@ namespace QuestPatcher.Services
 
         protected override void SetLoggingOptions(LoggerConfiguration configuration)
         {
+            LogFileUtil.DeleteOld(SpecialFolders.LogsFolder);
             configuration.MinimumLevel.Verbose()
-                .WriteTo.File(Path.Combine(SpecialFolders.LogsFolder, "log.log"), LogEventLevel.Verbose, "[{Timestamp:yyyy-MM-dd HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}")
+                .WriteTo.File(LogFileUtil.GetNewLogPath(SpecialFolders.LogsFolder), LogEventLevel.Verbose, "[{Timestamp:yyyy-MM-dd HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}")
                 .WriteTo.Console()
                 .WriteTo.Sink(
                 new StringDelegateSink(str =>

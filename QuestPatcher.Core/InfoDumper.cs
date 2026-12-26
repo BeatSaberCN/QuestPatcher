@@ -139,9 +139,13 @@ namespace QuestPatcher.Core
         private async Task SaveQuestPatcherLogs(ZipArchive dump)
         {
             Log.Information("Saving QP logs to dump . . .");
-            string qpLogPath = Path.Combine(_specialFolders.LogsFolder, "log.log");
+            // A problem often happened in an earlier launch, e.g. before a crash
+            foreach (var log in LogFileUtil.Find(_specialFolders.LogsFolder).Take(3).ToList())
+            {
+                await CreateLogEntry(dump, log.FullName, LogsDirectory);
+            }
+
             string adbLogPath = Path.Combine(_specialFolders.LogsFolder, "adb.log");
-            await CreateLogEntry(dump, qpLogPath, LogsDirectory);
             await CreateLogEntry(dump, adbLogPath, LogsDirectory);
         }
 
