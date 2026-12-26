@@ -42,6 +42,8 @@ namespace QuestPatcher.Services
         private bool _isShuttingDown;
         private bool _updateChecked;
 
+        public Window MainWindow => _mainWindow;
+
         public QuestPatcherUiService(IClassicDesktopStyleApplicationLifetime appLifetime) : base(new UIPrompter())
         {
             _appLifetime = appLifetime;
@@ -359,7 +361,7 @@ namespace QuestPatcher.Services
             );
         }
 
-        protected override void ExitApplication()
+        public override void ExitApplication()
         {
             _isShuttingDown = true;
             _appLifetime.Shutdown();

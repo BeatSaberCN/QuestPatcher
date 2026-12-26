@@ -1048,6 +1048,15 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Quit QuestPatcher.
+        /// </summary>
+        public static string Generic_Quit_QP {
+            get {
+                return ResourceManager.GetString("Generic_Quit_QP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Try Again.
         /// </summary>
         public static string Generic_Retry {
@@ -2131,15 +2140,6 @@ namespace QuestPatcher.Resources {
         public static string Prompt_GameBroken_NotUninstalled_Text {
             get {
                 return ResourceManager.GetString("Prompt_GameBroken_NotUninstalled_Text", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Quit QuestPatcher.
-        /// </summary>
-        public static string Prompt_GameBroken_Quit {
-            get {
-                return ResourceManager.GetString("Prompt_GameBroken_Quit", resourceCulture);
             }
         }
         

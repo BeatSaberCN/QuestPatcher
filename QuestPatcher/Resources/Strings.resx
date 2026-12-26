@@ -772,6 +772,9 @@ Install the missing core mods?</value>
   <data name="Generic_CheckLogs" xml:space="preserve">
     <value>Check the logs for more information</value>
   </data>
+  <data name="Generic_Quit_QP" xml:space="preserve">
+    <value>Quit QuestPatcher</value>
+  </data>
   <data name="Patching_CurrentVersion" xml:space="preserve">
     <value>Current game version {0}</value>
   </data>
@@ -1123,9 +1126,6 @@ Please uninstall the game on your headset, then install it again.</value>
   </data>
   <data name="Prompt_GameBroken_Reload" xml:space="preserve">
     <value>Reload</value>
-  </data>
-  <data name="Prompt_GameBroken_Quit" xml:space="preserve">
-    <value>Quit QuestPatcher</value>
   </data>
   <data name="Prompt_GameBroken_SaveDataBackup" xml:space="preserve">
     <value>A copy of your save data (the .dat files) is kept on your headset in

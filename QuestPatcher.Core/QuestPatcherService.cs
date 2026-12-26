@@ -101,7 +101,7 @@ namespace QuestPatcher.Core
         /// <summary>
         /// Should exit the underlying application however the implementors see fit
         /// </summary>
-        protected abstract void ExitApplication();
+        public abstract void ExitApplication();
 
         /// <summary>
         /// Gets the display names of a built-in file copy, so that they can be localized.

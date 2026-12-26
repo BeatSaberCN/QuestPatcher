@@ -1,20 +1,27 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Logging;
 using Avalonia.Markup.Xaml;
+using Avalonia.Threading;
 using QuestPatcher.Core;
 using QuestPatcher.Models;
 using QuestPatcher.Resources;
 using QuestPatcher.Services;
 using Serilog;
+using LogEventLevel = Serilog.Events.LogEventLevel;
 
 namespace QuestPatcher
 {
     public class App : Application
     {
+        private QuestPatcherUiService? _questPatcherService;
+        private bool _isShowingError;
+
         public override void Initialize()
         {
             AvaloniaXamlLoader.Load(this);
@@ -63,7 +70,70 @@ namespace QuestPatcher
 
         private void OnUnobservedTaskException(object? sender, UnobservedTaskExceptionEventArgs args)
         {
-            LogCriticalError(args.Exception);
+            // The app keeps running, this isn't a crash
+            Log.Error(args.Exception, "Unobserved task exception");
+        }
+
+        private void OnDispatcherUnhandledException(object? sender, DispatcherUnhandledExceptionEventArgs args)
+        {
+            Log.Error(args.Exception, "Unhandled exception on the UI thread");
+            args.Handled = true;
+
+            var exception = args.Exception;
+            Dispatcher.UIThread.Post(() => _ = ShowUnhandledError(exception));
+        }
+
+        /// <summary>
+        /// Shows a dialog for an unhandled exception, then quits once it is closed. Does nothing if one is already open.
+        /// </summary>
+        private async Task ShowUnhandledError(Exception ex)
+        {
+            if (_isShowingError) return;
+            _isShowingError = true;
+            try
+            {
+                var dialog = new DialogBuilder
+                {
+                    Title = Strings.Generic_Error,
+                    Text = Strings.Generic_CheckLogs,
+                    HideCancelButton = true
+                };
+                dialog.OkButton.Text = Strings.Generic_Quit_QP;
+                dialog.WithException(ex);
+
+                var parent = FindTopWindow();
+                await dialog.OpenDialogue(parent,
+                    parent == null ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner);
+            }
+            catch (Exception dialogEx)
+            {
+                Log.Error(dialogEx, "Failed to show the error dialog");
+                LogCriticalError(ex); // Otherwise the user wouldn't know why the app quit
+            }
+
+            if (_questPatcherService != null)
+            {
+                _questPatcherService.ExitApplication();
+            }
+            else
+            {
+                // Failed during early startup
+                (ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown();
+            }
+        }
+
+        /// <returns>The main window or the innermost dialog open on it, or null if the main window isn't visible</returns>
+        private Window? FindTopWindow()
+        {
+            var window = _questPatcherService?.MainWindow;
+            if (window is not { IsVisible: true }) return null;
+
+            while (window.OwnedWindows.LastOrDefault(owned => owned.IsVisible) is { } owned)
+            {
+                window = owned;
+            }
+
+            return window;
         }
 
         public override void OnFrameworkInitializationCompleted()
@@ -72,19 +142,20 @@ namespace QuestPatcher
             {
                 AppDomain.CurrentDomain.UnhandledException += OnAppDomainUnhandledException;
                 TaskScheduler.UnobservedTaskException += OnUnobservedTaskException;
+                Dispatcher.UIThread.UnhandledException += OnDispatcherUnhandledException;
 
                 try
                 {
-                    var questPatcherService = new QuestPatcherUiService(desktop);
-                    Avalonia.Logging.Logger.Sink = new SerilogSink
+                    _questPatcherService = new QuestPatcherUiService(desktop);
+                    Logger.Sink = new SerilogSink
                     {
                         Logger = Log.Logger,
-                        LogLevel = Serilog.Events.LogEventLevel.Warning
+                        LogLevel = LogEventLevel.Warning
                     };
 
                     desktop.Exit += (_, _) =>
                     {
-                        questPatcherService.CleanUp();
+                        _questPatcherService.CleanUp();
                     };
                 }
                 catch (Exception ex)

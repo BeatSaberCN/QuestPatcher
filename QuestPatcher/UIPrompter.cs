@@ -214,7 +214,7 @@ namespace QuestPatcher
             // Closing the dialog returns false, which reloads
             builder.OkButton.Text = Strings.Prompt_GameBroken_Reload;
             builder.OkButton.ReturnValue = false;
-            builder.CancelButton.Text = Strings.Prompt_GameBroken_Quit;
+            builder.CancelButton.Text = Strings.Generic_Quit_QP;
             builder.CancelButton.ReturnValue = true;
 
             return builder.OpenDialogue(_mainWindow);

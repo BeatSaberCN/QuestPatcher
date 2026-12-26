@@ -659,6 +659,9 @@
     <data name="Generic_CheckLogs" xml:space="preserve">
         <value>检查日志以获取更多信息</value>
     </data>
+    <data name="Generic_Quit_QP" xml:space="preserve">
+        <value>退出 QuestPatcher</value>
+    </data>
     <data name="Patching_CurrentVersion" xml:space="preserve">
         <value>当前游戏版本 {0}</value>
     </data>
@@ -1010,9 +1013,6 @@ QuestPatcher 也无法将其卸载。
     </data>
     <data name="Prompt_GameBroken_Reload" xml:space="preserve">
         <value>重新加载</value>
-    </data>
-    <data name="Prompt_GameBroken_Quit" xml:space="preserve">
-        <value>退出 QuestPatcher</value>
     </data>
     <data name="Prompt_GameBroken_SaveDataBackup" xml:space="preserve">
         <value>你的存档（.dat 文件）已备份在头显上的
