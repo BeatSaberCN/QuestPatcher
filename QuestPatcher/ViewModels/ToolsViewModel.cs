@@ -10,6 +10,7 @@ using QuestPatcher.Core.Models;
 using QuestPatcher.Models;
 using QuestPatcher.Resources;
 using QuestPatcher.Services;
+using QuestPatcher.Utils;
 using ReactiveUI;
 using Serilog;
 
@@ -233,12 +234,7 @@ namespace QuestPatcher.ViewModels
 
         public void OpenLogsFolder()
         {
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = _specialFolders.LogsFolder,
-                UseShellExecute = true,
-                Verb = "open"
-            });
+            Util.OpenFolder(_specialFolders.LogsFolder);
         }
 
         public async void QuickFix()
@@ -299,12 +295,7 @@ namespace QuestPatcher.ViewModels
                 if (dumpFolder != null)
                 {
                     // Open the dump's directory for convenience
-                    Process.Start(new ProcessStartInfo
-                    {
-                        FileName = dumpFolder,
-                        UseShellExecute = true,
-                        Verb = "open"
-                    });
+                    Util.OpenFolder(dumpFolder);
                 }
             }
             catch (Exception ex)
@@ -363,12 +354,7 @@ namespace QuestPatcher.ViewModels
 
         public void OpenThemesFolder()
         {
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = ThemeManager.ThemesDirectory,
-                UseShellExecute = true,
-                Verb = "open"
-            });
+            Util.OpenFolder(ThemeManager.ThemesDirectory);
         }
 
         private async void ShowLanguageChangeDialog()

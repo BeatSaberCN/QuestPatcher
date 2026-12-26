@@ -26,4 +26,22 @@ public static class Util
             Log.Error(e, "Failed to open webpage: {Url}", url);
         }
     }
+
+    public static void OpenFolder(string path)
+    {
+        ProcessStartInfo psi = new()
+        {
+            FileName = path,
+            UseShellExecute = true,
+            Verb = "open"
+        };
+        try
+        {
+            Process.Start(psi);
+        }
+        catch (Exception e)
+        {
+            Log.Error(e, "Failed to open folder: {Path}", path);
+        }
+    }
 }
