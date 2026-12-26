@@ -68,9 +68,9 @@ namespace QuestPatcher.ViewModels
             }
         }
 
-        public string AdbButtonText => _isAdbLogging ? Strings.Tools_Tool_ToggleADB_Stop : Strings.Tools_Tool_ToggleADB_Start;
+        public string AdbButtonText => _debugBridge.IsLogging ? Strings.Tools_Tool_ToggleADB_Stop : Strings.Tools_Tool_ToggleADB_Start;
 
-        private bool _isAdbLogging;
+        private bool _isTogglingAdbLog;
 
         private readonly Window _mainWindow;
         private readonly SpecialFolders _specialFolders;
@@ -108,7 +108,6 @@ namespace QuestPatcher.ViewModels
             _debugBridge.StoppedLogging += (_, _) =>
             {
                 Log.Information("ADB log exited");
-                _isAdbLogging = false;
                 this.RaisePropertyChanged(nameof(AdbButtonText));
             };
 
@@ -267,18 +266,29 @@ namespace QuestPatcher.ViewModels
 
         public async void ToggleAdbLog()
         {
-            if (_isAdbLogging)
+            if (_isTogglingAdbLog) return;
+            _isTogglingAdbLog = true;
+            try
             {
-                _debugBridge.StopLogging();
+                if (_debugBridge.IsLogging)
+                {
+                    _debugBridge.StopLogging();
+                }
+                else
+                {
+                    await _debugBridge.RunCommand("logcat -c");
+                    Log.Information("Starting ADB log");
+                    await _debugBridge.StartLogging(Path.Combine(_specialFolders.LogsFolder, "adb.log"));
+                    this.RaisePropertyChanged(nameof(AdbButtonText));
+                }
             }
-            else
+            catch (Exception ex)
             {
-                await _debugBridge.RunCommand("logcat -c");
-                Log.Information("Starting ADB log");
-                await _debugBridge.StartLogging(Path.Combine(_specialFolders.LogsFolder, "adb.log"));
-
-                _isAdbLogging = true;
-                this.RaisePropertyChanged(nameof(AdbButtonText));
+                Log.Error(ex, "Failed to start or stop the ADB log");
+            }
+            finally
+            {
+                _isTogglingAdbLog = false;
             }
         }
 

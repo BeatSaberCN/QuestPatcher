@@ -108,6 +108,11 @@ namespace QuestPatcher.Core
         private DateTime _lastDaemonCheck; // The last time at which QP checked for existing ADB daemons
         private Process? _logcatProcess;
 
+        /// <summary>
+        /// Whether an ADB log is currently running
+        /// </summary>
+        public bool IsLogging => _logcatProcess is { HasExited: false };
+
         private string? _selectedDevice;
 
         public AndroidDebugBridge(ExternalFilesDownloader filesDownloader, IUserPrompter prompter, Action quit)
@@ -835,23 +840,23 @@ namespace QuestPatcher.Core
             }
             Debug.Assert(_adbPath != null);
 
-            TextWriter outputWriter = new StreamWriter(File.OpenWrite(logFile));
-
             string chosenDevice = await GetAdbDeviceId();
+
+            TextWriter outputWriter = new StreamWriter(File.OpenWrite(logFile));
 
             // We can't just use RunCommand, that would be very inefficient as we'd store the whole log in memory before saving
             // Instead, we redirect the standard output to the file as it is written
-            _logcatProcess = new Process();
-            var startInfo = _logcatProcess.StartInfo;
+            var process = new Process();
+            var startInfo = process.StartInfo;
             startInfo.FileName = _adbPath;
             startInfo.Arguments = $"-s {chosenDevice} logcat";
             startInfo.RedirectStandardOutput = true;
             startInfo.UseShellExecute = false;
             startInfo.CreateNoWindow = true;
 
-            _logcatProcess.EnableRaisingEvents = true;
+            process.EnableRaisingEvents = true;
 
-            _logcatProcess.OutputDataReceived += (_, args) =>
+            process.OutputDataReceived += (_, args) =>
             {
                 // Sometimes ADB attempts to send data after the process exists for whatever reason, so we need to handle that
                 try
@@ -864,14 +869,25 @@ namespace QuestPatcher.Core
                 }
             };
 
-            _logcatProcess.Start();
-            _logcatProcess.BeginOutputReadLine();
-
-            _logcatProcess.Exited += (_, args) =>
+            // Must be added before starting, otherwise it's missed if ADB exits immediately
+            process.Exited += (_, args) =>
             {
                 outputWriter.Close();
                 StoppedLogging?.Invoke(this, args); // Used to tell the UI to change back to normal instead of "Stop ADB log"
             };
+
+            try
+            {
+                process.Start();
+            }
+            catch (Exception)
+            {
+                outputWriter.Close(); // Otherwise the file stays locked and logging can't be started again
+                throw;
+            }
+
+            _logcatProcess = process;
+            process.BeginOutputReadLine();
         }
 
         /// <summary>
