@@ -118,12 +118,24 @@ namespace QuestPatcher.ViewModels
 
         public void OpenLogsFolder()
         {
-            Process.Start(new ProcessStartInfo
+            OpenFolder(_specialFolders.LogsFolder);
+        }
+
+        private static void OpenFolder(string path)
+        {
+            try
             {
-                FileName = _specialFolders.LogsFolder,
-                UseShellExecute = true,
-                Verb = "open"
-            });
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = path,
+                    UseShellExecute = true,
+                    Verb = "open"
+                });
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Failed to open folder: {Path}", path);
+            }
         }
 
         public async void QuickFix()
@@ -182,12 +194,7 @@ namespace QuestPatcher.ViewModels
                 if (dumpFolder != null)
                 {
                     // Open the dump's directory for convenience
-                    Process.Start(new ProcessStartInfo
-                    {
-                        FileName = dumpFolder,
-                        UseShellExecute = true,
-                        Verb = "open"
-                    });
+                    OpenFolder(dumpFolder);
                 }
             }
             catch (Exception ex)
@@ -255,12 +262,7 @@ namespace QuestPatcher.ViewModels
 
         public void OpenThemesFolder()
         {
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = ThemeManager.ThemesDirectory,
-                UseShellExecute = true,
-                Verb = "open"
-            });
+            OpenFolder(ThemeManager.ThemesDirectory);
         }
         
         private async void ShowLanguageChangeDialog()
