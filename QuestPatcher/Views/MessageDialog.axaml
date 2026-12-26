@@ -12,8 +12,8 @@
         ExtendClientAreaToDecorationsHint="true"
         ExtendClientAreaTitleBarHeightHint="-1"
         RequestedThemeVariant="{DynamicResource ThemeVariant}">
-    <DockPanel HorizontalAlignment="Stretch">
-        <ExperimentalAcrylicBorder DockPanel.Dock="Bottom" Material="{DynamicResource MainBackgroundMaterial}">
+    <Panel>
+        <ExperimentalAcrylicBorder Material="{DynamicResource MainBackgroundMaterial}">
             <DockPanel Margin="0 20 0 0">
               <Panel DockPanel.Dock="Top">
                 <TextBlock Name="TitleText" Padding="8" HorizontalAlignment="Center" TextDecorations="Underline"/>
@@ -43,5 +43,7 @@
               </StackPanel>
             </DockPanel>
         </ExperimentalAcrylicBorder>
-    </DockPanel>
+        <!-- Separates the dialog from windows below it, which have the same background -->
+        <Border BorderBrush="{DynamicResource TextControlBorderBrush}" BorderThickness="1" Opacity="0.5" IsHitTestVisible="False"/>
+    </Panel>
 </Window>
