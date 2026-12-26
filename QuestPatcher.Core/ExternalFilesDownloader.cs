@@ -12,6 +12,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Threading;
 using System.Threading.Tasks;
 using ICSharpCode.SharpZipLib.Tar;
 using Serilog;
@@ -103,6 +104,11 @@ namespace QuestPatcher.Core
         /// Index for file downloads. Used by default, but if it fails QP will fallback to resources
         /// </summary>
         private const string DownloadsUrl = "https://raw.githubusercontent.com/Lauriethefish/QuestPatcher/main/QuestPatcher.Core/Resources/file-downloads.json";
+
+        /// <summary>
+        /// How long fetching the index can take before falling back to resources
+        /// </summary>
+        private static readonly TimeSpan DownloadsUrlTimeout = TimeSpan.FromSeconds(15);
 
         private readonly Dictionary<ExternalFileType, FileInfo> _fileTypes = new()
         {
@@ -342,9 +348,10 @@ namespace QuestPatcher.Core
         private async Task<List<DownloadSet>> LoadDownloadSetsFromWeb()
         {
             Log.Debug("Getting download URLs from {DownloadsUrl} . . .", DownloadsUrl);
-            using var jsonStream = await _httpClient.GetStreamAsync(DownloadsUrl);
+            using var timeout = new CancellationTokenSource(DownloadsUrlTimeout);
+            using var jsonStream = await _httpClient.GetStreamAsync(DownloadsUrl, timeout.Token);
 
-            var result = await JsonSerializer.DeserializeAsync<List<DownloadSet>>(jsonStream, SerializerOptions);
+            var result = await JsonSerializer.DeserializeAsync<List<DownloadSet>>(jsonStream, SerializerOptions, timeout.Token);
             if (result == null)
             {
                 throw new NullReferenceException("No download sets found in web pulled file");
