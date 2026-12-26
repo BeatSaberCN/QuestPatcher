@@ -842,7 +842,7 @@ namespace QuestPatcher.Core
 
             string chosenDevice = await GetAdbDeviceId();
 
-            TextWriter outputWriter = new StreamWriter(File.OpenWrite(logFile));
+            TextWriter outputWriter = new StreamWriter(File.Create(logFile));
 
             // We can't just use RunCommand, that would be very inefficient as we'd store the whole log in memory before saving
             // Instead, we redirect the standard output to the file as it is written
