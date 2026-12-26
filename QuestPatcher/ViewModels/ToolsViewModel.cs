@@ -200,6 +200,7 @@ namespace QuestPatcher.ViewModels
             builder.CancelButton.Text = Strings.Tools_NeverMind;
             if (!await builder.OpenDialogue(_mainWindow)) return;
 
+            if (!Locker.IsFree) return;
             DialogBuilder? failed = null;
             Locker.StartOperation();
             try
@@ -242,6 +243,7 @@ namespace QuestPatcher.ViewModels
 
         public async void QuickFix()
         {
+            if (!Locker.IsFree) return;
             Locker.StartOperation(true); // ADB is not available during a quick fix, as we redownload platform-tools
             try
             {
@@ -286,6 +288,7 @@ namespace QuestPatcher.ViewModels
 
         public async void CreateDump()
         {
+            if (!Locker.IsFree) return;
             Locker.StartOperation();
             try
             {
@@ -331,10 +334,11 @@ namespace QuestPatcher.ViewModels
 
         public async void RestartApp()
         {
+            if (!Locker.IsFree) return;
+            Locker.StartOperation();
             try
             {
                 Log.Information("Restarting app");
-                Locker.StartOperation();
                 await _debugBridge.ForceStop(Config.AppId);
                 await _debugBridge.StartApp(Config.AppId);
             }

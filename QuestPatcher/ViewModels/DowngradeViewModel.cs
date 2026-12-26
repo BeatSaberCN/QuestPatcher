@@ -136,12 +136,13 @@ namespace QuestPatcher.ViewModels
                 return;
             }
 
+            if (!_locker.IsFree) return;
+            _locker.StartOperation();
             IsLoading = true;
             DialogBuilder? dialog = null;
             var gameBroken = false;
             try
             {
-                _locker.StartOperation();
                 bool result = await _downgradeManger.DowngradeApp(SelectedPath);
                 if (result)
                 {

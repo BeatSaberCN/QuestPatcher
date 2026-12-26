@@ -205,6 +205,7 @@ namespace QuestPatcher.ViewModels
                 }
             }
 
+            if (!Locker.IsFree) return;
             IsPatchingInProgress = true;
             Locker.StartOperation();
             var patched = false;

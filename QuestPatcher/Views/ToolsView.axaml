@@ -46,7 +46,7 @@
           <TextBlock VerticalAlignment="Center" FontSize="12" Text="{x:Static res:Strings.Tools_Tool_ToggleADB_Description}"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="10">
-          <Button IsEnabled="{Binding Locker.IsAdbAvailable}" Command="{Binding CreateDump}" Content="{x:Static res:Strings.Tools_Tool_CreateDump}"/>
+          <Button IsEnabled="{Binding Locker.IsFree}" Command="{Binding CreateDump}" Content="{x:Static res:Strings.Tools_Tool_CreateDump}"/>
           <TextBlock VerticalAlignment="Center" FontSize="12" Text="{x:Static res:Strings.Tools_Tool_CreateDump_Description}"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="10">

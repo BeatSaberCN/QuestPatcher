@@ -102,6 +102,7 @@ namespace QuestPatcher.ViewModels.Modding
 
         private async void OnToggle(bool installed)
         {
+            if (!Locker.IsFree) return;
             Locker.StartOperation();
             try
             {
@@ -246,6 +247,7 @@ namespace QuestPatcher.ViewModels.Modding
 
         public async void OnDelete()
         {
+            if (!Locker.IsFree) return;
             Locker.StartOperation();
             try
             {
