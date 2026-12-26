@@ -504,7 +504,7 @@ namespace QuestPatcher.Core
                 succeeded = true;
                 Log.Information("Downloaded {Name}", fileInfo.Name);
             }
-            catch (Exception ex) when (ex is HttpRequestException or InvalidDataException)
+            catch (Exception ex)
             {
                 Log.Warning(ex, "Failed to download {Name} from {Source}", fileInfo.Name, downloadUrl);
             }
@@ -704,7 +704,7 @@ namespace QuestPatcher.Core
                 await using var fileStream = File.Open(saveName, FileMode.Create);
                 return await DownloadToStreamWithProgressAsync(url, fileStream);
             }
-            catch (HttpRequestException ex)
+            catch (Exception ex)
             {
                 throw new FileDownloadFailedException($"Failed to download {DownloadingFileName}", ex);
             }
