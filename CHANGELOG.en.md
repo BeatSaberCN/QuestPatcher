@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.13.1 - 2026-12-26
+
+* Updated Scotland2 for Beat Saber 1.47.0 and later
+* Added an error dialog for unexpected crashes
+* Each launch now has its own log file, and old logs are deleted automatically
+* Bug fixes
+    - Fixed "Restart App" not working on newer game versions
+    - Fixed the game installer accepting APKs of other apps
+    - Fixed creating a dump during another operation crashing the app
+    - Fixed crashes when starting the ADB log, saving mods, or opening a folder fails
+    - Fixed old content staying in the ADB log
+    - Fixed startup taking too long when GitHub can't be reached
+    - Fixed interrupted downloads not being handled properly
+    - Fixed dialogs being hard to see on top of other windows
+
 ## 2.13.0 - 2026-12-06
 
 * Restored the UI language option and localized all the
