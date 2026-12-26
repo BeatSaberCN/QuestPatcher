@@ -300,7 +300,7 @@ namespace QuestPatcher.Services
         public async Task<bool> OpenGameInstallerMenu(bool isVersionSwitching)
         {
             Window downgradeWindow = new GameInstallerWindow();
-            var vm = new GameInstallerViewModel(isVersionSwitching, downgradeWindow, this, _operationLocker!, InstallManager, ModManager);
+            var vm = new GameInstallerViewModel(isVersionSwitching, Config, downgradeWindow, this, _operationLocker!, InstallManager, ModManager);
             downgradeWindow.DataContext = vm;
             downgradeWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
             _ = downgradeWindow.ShowDialog(_mainWindow);

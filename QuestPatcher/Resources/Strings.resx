@@ -829,7 +829,7 @@ Newly released game versions may take some time before a downgrade is available<
     <value>Wrong File Selected</value>
   </data>
   <data name="GameInstaller_WrongFile_Text" xml:space="preserve">
-    <value>The file you selected is not an APK, please select again.</value>
+    <value>The file you selected is not a valid Beat Saber APK ({0}), please select again.</value>
   </data>
   <data name="GameInstaller_ObbFileType" xml:space="preserve">
     <value>OBB Files</value>

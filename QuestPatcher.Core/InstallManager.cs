@@ -136,14 +136,33 @@ namespace QuestPatcher.Core
         /// <returns>The version of the APK</returns>
         private static async Task<string> GetApkVersion(ApkZip apk)
         {
+            var manifest = await LoadManifest(apk);
+            return (string) manifest.Attributes.Single(attr => attr.Name == "versionName").Value;
+        }
+
+        /// <summary>
+        /// Finds the package ID of an APK, as specified in its manifest.
+        /// </summary>
+        /// <param name="apkPath">The path of the APK</param>
+        /// <returns>The package ID of the APK</returns>
+        public static async Task<string> GetPackageId(string apkPath)
+        {
+            await using var apkStream = File.OpenRead(apkPath);
+            await using var apk = await ApkZip.OpenAsync(apkStream);
+
+            var manifest = await LoadManifest(apk);
+            return (string) manifest.Attributes.Single(attr => attr.Name == "package").Value;
+        }
+
+        private static async Task<AxmlElement> LoadManifest(ApkZip apk)
+        {
             // Need a seekable stream to load AXML
             using var memStream = new MemoryStream();
             using var manifestStream = await apk.OpenReaderAsync(ManifestPath);
             await manifestStream.CopyToAsync(memStream);
             memStream.Position = 0;
 
-            var manifest = AxmlLoader.LoadDocument(memStream);
-            return (string) manifest.Attributes.Single(attr => attr.Name == "versionName").Value;
+            return AxmlLoader.LoadDocument(memStream);
         }
 
 

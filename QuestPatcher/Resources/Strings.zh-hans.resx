@@ -716,7 +716,7 @@
         <value>你选择的文件有误</value>
     </data>
     <data name="GameInstaller_WrongFile_Text" xml:space="preserve">
-        <value>你选择的文件有误，请重新选择。</value>
+        <value>你选择的文件不是有效的Beat Saber APK（{0}），请重新选择。</value>
     </data>
     <data name="GameInstaller_ObbFileType" xml:space="preserve">
         <value>Obb 文件</value>

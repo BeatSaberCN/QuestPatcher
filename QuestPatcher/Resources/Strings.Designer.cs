@@ -859,7 +859,7 @@ namespace QuestPatcher.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The file you selected is not an APK, please select again..
+        ///   Looks up a localized string similar to The file you selected is not a valid Beat Saber APK ({0}), please select again..
         /// </summary>
         public static string GameInstaller_WrongFile_Text {
             get {

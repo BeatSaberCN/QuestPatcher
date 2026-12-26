@@ -8,6 +8,7 @@ using Avalonia.Controls;
 using Avalonia.Platform.Storage;
 using QuestPatcher.Core;
 using QuestPatcher.Core.Modding;
+using QuestPatcher.Core.Models;
 using QuestPatcher.Core.Patching;
 using QuestPatcher.Models;
 using QuestPatcher.Resources;
@@ -19,6 +20,7 @@ namespace QuestPatcher.ViewModels
 {
     public class GameInstallerViewModel : ViewModelBase
     {
+        private readonly Config _config;
         private readonly Window _window;
         private readonly QuestPatcherUiService _uiService;
         private readonly OperationLocker _locker;
@@ -79,9 +81,10 @@ namespace QuestPatcher.ViewModels
 
         public bool ObbSelected => ObbPaths.Count > 0;
 
-        public GameInstallerViewModel(bool isVersionSwitching, Window window, QuestPatcherUiService uiService, OperationLocker locker, InstallManager installManager, ModManager modManager)
+        public GameInstallerViewModel(bool isVersionSwitching, Config config, Window window, QuestPatcherUiService uiService, OperationLocker locker, InstallManager installManager, ModManager modManager)
         {
             IsVersionSwitching = isVersionSwitching;
+            _config = config;
             _window = window;
             _uiService = uiService;
             _locker = locker;
@@ -114,18 +117,36 @@ namespace QuestPatcher.ViewModels
                 return;
             }
             string file = files[0].Path.LocalPath;
-            if (!file.EndsWith(".apk"))
+            if (!await IsValidApk(file))
             {
                 DialogBuilder builder1 = new()
                 {
                     Title = Strings.GameInstaller_WrongFile_Title,
-                    Text = Strings.GameInstaller_WrongFile_Text,
+                    Text = string.Format(Strings.GameInstaller_WrongFile_Text, _config.AppId),
                     HideCancelButton = true
                 };
                 await builder1.OpenDialogue(_window);
                 return;
             }
             ApkPath = file;
+        }
+
+        /// <returns>Whether the file is an APK of the app being modded</returns>
+        private async Task<bool> IsValidApk(string path)
+        {
+            try
+            {
+                var packageId = await InstallManager.GetPackageId(path);
+                if (packageId == _config.AppId) return true;
+
+                Log.Warning("The selected APK is for another app: {PackageId}", packageId);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Failed to read the selected APK");
+            }
+
+            return false;
         }
 
         public async Task SelectObb()
