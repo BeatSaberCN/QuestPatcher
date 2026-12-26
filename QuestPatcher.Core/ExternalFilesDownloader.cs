@@ -28,7 +28,14 @@ namespace QuestPatcher.Core
         Modloader64,
         Main32,
         Main64,
+        /// <summary>
+        /// Scotland2 for Beat Saber versions before 1.47.0.
+        /// </summary>
         Scotland2,
+        /// <summary>
+        /// Scotland2 for Beat Saber 1.47.0 and later
+        /// </summary>
+        Scotland2Bs147,
         LibMainLoader,
         PlatformTools
     }
@@ -36,7 +43,7 @@ namespace QuestPatcher.Core
     /// <summary>
     /// Manages the downloading and verification of external files that QuestPatcher needs.
     /// For instance, the mod loader, libmain.so and platform-tools.
-    /// 
+    ///
     /// Uses a file called completedDownloads.dat to store which files have fully downloaded - this avoids files partially downloading becoming corrupted.
     /// </summary>
     public class ExternalFilesDownloader : INotifyPropertyChanged
@@ -49,7 +56,7 @@ namespace QuestPatcher.Core
             /// <summary>
             /// Name of the file when saved.
             /// Tools folder relative if RequiresExtraction is true, otherwise extraction folder relative.
-            /// 
+            ///
             /// If RequiresExtraction is true, this should be the name of a file within the ZIP
             /// May depend on operating system
             /// </summary>
@@ -159,6 +166,13 @@ namespace QuestPatcher.Core
                 new FileInfo
                 {
                     SaveName = "libsl2.so".ForAllSystems()
+                }
+            },
+            {
+                ExternalFileType.Scotland2Bs147,
+                new FileInfo
+                {
+                    SaveName = "libsl2-bs147.so".ForAllSystems()
                 }
             },
             {
@@ -294,7 +308,7 @@ namespace QuestPatcher.Core
             var downloadUrls = new Dictionary<ExternalFileType, List<DownloadSource>>();
 
             var qpVersion = VersionUtil.QuestPatcherVersion;
-            // filter the compatible sets  
+            // filter the compatible sets
             downloadSets = downloadSets.Where(set => set.SupportedVersions.IsSatisfied(qpVersion));
             // Download sets are in order, highest priority comes first
             foreach (var downloadSet in downloadSets)

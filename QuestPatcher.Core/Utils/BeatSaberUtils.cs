@@ -38,5 +38,13 @@ namespace QuestPatcher.Core.Utils
                 ? ModLoader.Scotland2
                 : ModLoader.QuestLoader;
         }
+
+        public static ExternalFileType GetScotland2FileType(Version? version)
+        {
+            // unknown version gets the newer sl2
+            return version == null || version >= SharedConstants.BeatSaberNewScotland2Version
+                ? ExternalFileType.Scotland2Bs147
+                : ExternalFileType.Scotland2;
+        }
     }
 }

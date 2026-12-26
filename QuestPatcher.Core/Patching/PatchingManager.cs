@@ -19,6 +19,7 @@ using QuestPatcher.Core.Models;
 using QuestPatcher.Core.Utils;
 using QuestPatcher.Zip;
 using Serilog;
+using Version = SemanticVersioning.Version;
 
 namespace QuestPatcher.Core.Patching
 {
@@ -480,12 +481,12 @@ namespace QuestPatcher.Core.Patching
         }
 
         /// <summary>
-        /// Saves the scotland2 modloader to the appropriate location for the currently installed app.
+        /// Saves the scotland2 modloader for the given game version to the appropriate location on the quest.
         /// Only replaces an existing copy if it differs from the downloaded one, unless <paramref name="replaceIfPresent"/> is true.
         /// </summary>
-        public async Task SaveScotland2(bool replaceIfPresent)
+        public async Task SaveScotland2(Version? gameVersion, bool replaceIfPresent)
         {
-            string sl2Path = await _filesDownloader.GetFileLocation(ExternalFileType.Scotland2);
+            string sl2Path = await _filesDownloader.GetFileLocation(BeatSaberUtils.GetScotland2FileType(gameVersion));
             string sl2SavePath = string.Format(Scotland2LocationTemplate, _config.AppId);
 
             await _debugBridge.CreateDirectory(Path.GetDirectoryName(sl2SavePath)!);
@@ -575,7 +576,7 @@ namespace QuestPatcher.Core.Patching
                 modloaderPath = null;
 
                 // Scotland2 itself lives outside the APK, so save it to the required location
-                await SaveScotland2(true); // As we patch the APK, we should update the sl2 version, in case some old version is breaking things
+                await SaveScotland2(app.SemVersion, true); // As we patch the APK, we should update the sl2 version, in case some old version is breaking things
             }
             else
             {

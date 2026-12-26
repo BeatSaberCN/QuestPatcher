@@ -174,7 +174,7 @@ namespace QuestPatcher.Core
 
             if (InstallManager.InstalledApp!.ModLoader == ModLoader.Scotland2)
             {
-                await PatchingManager.SaveScotland2(false); // Make sure that Scotland2 is saved to the right location
+                await PatchingManager.SaveScotland2(InstallManager.InstalledApp.SemVersion, false); // Make sure that Scotland2 is saved to the right location
             }
             await ModManager.LoadModsForCurrentApp();
             HasLoaded = true;
@@ -250,7 +250,7 @@ namespace QuestPatcher.Core
             if (InstallManager.InstalledApp?.ModLoader == ModLoader.Scotland2)
             {
                 // Force a reupload of sl2
-                await PatchingManager.SaveScotland2(true);
+                await PatchingManager.SaveScotland2(InstallManager.InstalledApp.SemVersion, true);
             }
         }
 

@@ -20,6 +20,9 @@
       "Scotland2": {
         "any": "https://github.com/sc2ad/scotland2/releases/download/v0.1.7/libsl2.so"
       },
+      "Scotland2Bs147": {
+        "any": "https://github.com/sc2ad/scotland2/releases/download/v0.2.0/libsl2.so"
+      },
       "PlatformTools": {
         "windows": "https://dl.google.com/android/repository/platform-tools-latest-windows.zip",
         "mac": "https://dl.google.com/android/repository/platform-tools-latest-darwin.zip",
@@ -44,6 +47,9 @@
       },
       "Scotland2": {
         "any": "3c34627ede42c9281a0d28147bc222424c5dc451263a14c7a9ab6a88331890fe"
+      },
+      "Scotland2Bs147": {
+        "any": "acd57242db737ab59e838b045e4c68e479bc50103447cd242e87d5a24e2ed7b8"
       }
     }
   }
