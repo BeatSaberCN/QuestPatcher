@@ -336,12 +336,7 @@ namespace QuestPatcher.ViewModels
                 Log.Information("Restarting app");
                 Locker.StartOperation();
                 await _debugBridge.ForceStop(Config.AppId);
-
-                // Run the app once, wait, and run again.
-                // This bypasses the restore app prompt
-                await _debugBridge.RunUnityPlayerActivity(Config.AppId);
-                await Task.Delay(1000);
-                await _debugBridge.RunUnityPlayerActivity(Config.AppId);
+                await _debugBridge.StartApp(Config.AppId);
             }
             catch (Exception ex)
             {

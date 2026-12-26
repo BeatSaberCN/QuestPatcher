@@ -576,12 +576,12 @@ namespace QuestPatcher.Core
         }
 
         /// <summary>
-        /// Starts the given app by running the unity player activity.
+        /// Starts the given app.
         /// </summary>
         /// <param name="appId">The app to start</param>
-        public async Task RunUnityPlayerActivity(string appId)
+        public async Task StartApp(string appId)
         {
-            await RunShellCommand($"am start {appId}/com.unity3d.player.UnityPlayerActivity");
+            await RunShellCommand($"monkey -p {appId} -c android.intent.category.LAUNCHER 1");
         }
 
         public async Task InstallApp(string apkPath)
