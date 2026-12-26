@@ -10,6 +10,7 @@ using QuestPatcher.Core.Modding;
 using QuestPatcher.Models;
 using QuestPatcher.Resources;
 using ReactiveUI;
+using Serilog;
 
 namespace QuestPatcher.ViewModels.Modding
 {
@@ -116,6 +117,11 @@ namespace QuestPatcher.ViewModels.Modding
                     await UninstallSafely();
                 }
                 await _modManager.SaveMods();
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Failed to save the mods after toggling {ModId}", Mod.Id);
+                await ShowFailDialog(Strings.Generic_Error, ex);
             }
             finally
             {
